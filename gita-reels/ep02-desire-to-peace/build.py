@@ -184,7 +184,7 @@ def render():
     fc.append(f"{prev}subtitles={sub}[vout]")
     # 3. audio: voice (sped up) + bansuri bed looped, ducked
     voice = os.path.join(A, "audio/vo-take2.mp3")
-    music = os.path.join(HERE, "..", "ep01-lust-vs-love/assets/audio/music-bansuri-89s.mp3")
+    music = os.path.join(HERE, "..", "music/gita-bansuri-89s.mp3")
     n = len(clips)
     fc.append(f"[{n}:a]atempo={TEMPO},apad,atrim=0:{END:.2f},loudnorm=I=-16:TP=-1.5:LRA=11[vo]")
     fc.append(f"[{n+1}:a]atrim=0:{END:.2f},volume=0.16,"

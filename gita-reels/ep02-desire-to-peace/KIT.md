@@ -27,7 +27,7 @@ It keeps the same idea (the energy you suppressed or chased can become peace, in
 - Stage titles sit at the top. On Stage 8 the title sits over the water so Krishna's face stays clear.
 - The voice is sped up 1.06× (≈158 wpm). Music is the EP01 bansuri bed at low volume.
 
-**Music source:** `../ep01-lust-vs-love/assets/audio/music-bansuri-89s.mp3`. mp asked for it to be made with **ElevenLabs Music**, in the same batch as the Tao- and Buddhism-themed background tracks. Source as reported by mp (not recorded in this repo when it was added). ElevenLabs grants commercial use of music on paid plans, so the reel is clear for monetized posting if the account was on a paid plan when it was generated.
+**Music source:** `../music/gita-bansuri-89s.mp3`. mp asked for it to be made with **ElevenLabs Music**, in the same batch as the Tao- and Buddhism-themed background tracks. Source as reported by mp (not recorded in this repo when it was added). ElevenLabs grants commercial use of music on paid plans, so the reel is clear for monetized posting if the account was on a paid plan when it was generated.
 
 ---
 
