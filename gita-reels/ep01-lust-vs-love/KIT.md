@@ -119,6 +119,7 @@ VO = voice-over · 🗨 = character line · TEXT = on-screen caption (big, cente
 
 ## 5. Music & sound
 - Bed: soft bansuri (flute) + low cello pad, 70 BPM. Silence at 0:27 (phone thrown) makes the flute entrance hit hard.
+- **Source of `assets/audio/music-bansuri-89s.mp3`:** generated with **ElevenLabs Music** at mp's request, in the same batch as the Tao- and Buddhism-themed background tracks (source as reported by mp; added later). Commercial use is covered on a paid ElevenLabs plan.
 - Signature sound: **one flute note every time Krishna appears** (reuse in every episode = brand sound).
 - SFX: heartbeat, phone taps, clock tick, thud, hospital beep.
 - Use only licensed/royalty-free or AI-generated music (ElevenLabs Music, Epidemic, YouTube Audio Library). Avoid film songs: Content ID will mute/claim.
