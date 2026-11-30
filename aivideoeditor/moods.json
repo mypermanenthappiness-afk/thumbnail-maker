@@ -1,0 +1,287 @@
+{
+  "_about": "Music-mood rules for bgmusic.py. Edit freely; paths in library are relative to this folder.",
+  "themes": {
+    "gita": {
+      "preferred_moods": [
+        "devotional-calm",
+        "inner-conflict",
+        "awakening",
+        "hopeful-resolve"
+      ],
+      "palette": "Indian classical colour: bansuri lead, soft tanpura drone, light tabla or none"
+    },
+    "tao": {
+      "preferred_moods": [
+        "flowing-stillness",
+        "devotional-calm",
+        "awakening"
+      ],
+      "palette": "East Asian colour: guzheng or xiao flute, soft wind textures, sparse"
+    },
+    "buddhism": {
+      "preferred_moods": [
+        "meditative",
+        "flowing-stillness",
+        "hopeful-resolve"
+      ],
+      "palette": "Himalayan colour: singing bowls, soft low strings, airy pads"
+    },
+    "general": {
+      "preferred_moods": [
+        "hopeful-resolve",
+        "reflective-piano",
+        "inner-conflict"
+      ],
+      "palette": "Neutral cinematic colour: piano, warm strings, soft pads"
+    }
+  },
+  "styles": {
+    "story": {
+      "volume_db": -16,
+      "duck": true,
+      "note": "Animated story: music can carry emotion; let it swell in gaps between lines."
+    },
+    "talking-head": {
+      "volume_db": -24,
+      "duck": true,
+      "note": "Talking head: keep the bed quiet and steady under speech; no melody changes mid-sentence."
+    },
+    "explainer": {
+      "volume_db": -22,
+      "duck": true,
+      "note": "Explainer: steady, low-energy bed; avoid builds that compete with the point."
+    },
+    "montage": {
+      "volume_db": -10,
+      "duck": false,
+      "note": "Montage without speech: music leads, cut on the beat."
+    }
+  },
+  "moods": {
+    "devotional-calm": {
+      "description": "warm, peaceful, devotional calm",
+      "instruments": [
+        "bansuri flute",
+        "tanpura drone",
+        "soft strings"
+      ],
+      "bpm": [
+        60,
+        72
+      ],
+      "keywords": [
+        "krishna",
+        "peace",
+        "calm",
+        "devotion",
+        "love",
+        "gita",
+        "verse",
+        "faith",
+        "surrender"
+      ],
+      "good_for": [
+        "story",
+        "talking-head",
+        "explainer"
+      ]
+    },
+    "inner-conflict": {
+      "description": "tense, restless inner conflict",
+      "instruments": [
+        "low cello",
+        "pulsing synth bass",
+        "heartbeat-like frame drum"
+      ],
+      "bpm": [
+        70,
+        90
+      ],
+      "keywords": [
+        "anger",
+        "lust",
+        "fear",
+        "conflict",
+        "jealous",
+        "night",
+        "phone",
+        "restless",
+        "doubt",
+        "attachment",
+        "ego"
+      ],
+      "good_for": [
+        "story"
+      ]
+    },
+    "awakening": {
+      "description": "luminous awakening, a quiet moment of realisation",
+      "instruments": [
+        "solo flute note",
+        "shimmering pads",
+        "soft bells"
+      ],
+      "bpm": [
+        60,
+        76
+      ],
+      "keywords": [
+        "realise",
+        "realize",
+        "truth",
+        "twist",
+        "light",
+        "awaken",
+        "wisdom",
+        "answer",
+        "feather"
+      ],
+      "good_for": [
+        "story",
+        "explainer"
+      ]
+    },
+    "hopeful-resolve": {
+      "description": "gentle, hopeful resolution",
+      "instruments": [
+        "warm piano",
+        "light strings",
+        "bansuri flute"
+      ],
+      "bpm": [
+        72,
+        88
+      ],
+      "keywords": [
+        "hope",
+        "sorry",
+        "kind",
+        "resolve",
+        "change",
+        "better",
+        "growth",
+        "discipline",
+        "morning"
+      ],
+      "good_for": [
+        "story",
+        "talking-head",
+        "explainer"
+      ]
+    },
+    "meditative": {
+      "description": "slow, spacious, meditative stillness",
+      "instruments": [
+        "singing bowls",
+        "airy pad",
+        "low drone"
+      ],
+      "bpm": [
+        50,
+        64
+      ],
+      "keywords": [
+        "breath",
+        "meditate",
+        "mindful",
+        "present",
+        "silence",
+        "suffering",
+        "buddha",
+        "dharma"
+      ],
+      "good_for": [
+        "talking-head",
+        "explainer",
+        "story"
+      ]
+    },
+    "flowing-stillness": {
+      "description": "soft, flowing, water-like stillness",
+      "instruments": [
+        "guzheng",
+        "xiao flute",
+        "gentle wind texture"
+      ],
+      "bpm": [
+        56,
+        70
+      ],
+      "keywords": [
+        "tao",
+        "flow",
+        "water",
+        "nature",
+        "effortless",
+        "wu",
+        "balance",
+        "yin",
+        "yang"
+      ],
+      "good_for": [
+        "story",
+        "talking-head",
+        "explainer"
+      ]
+    },
+    "reflective-piano": {
+      "description": "reflective, intimate solo-piano mood",
+      "instruments": [
+        "felt piano",
+        "soft room ambience"
+      ],
+      "bpm": [
+        64,
+        80
+      ],
+      "keywords": [
+        "memory",
+        "lonely",
+        "reflect",
+        "regret",
+        "past",
+        "letter"
+      ],
+      "good_for": [
+        "talking-head",
+        "explainer",
+        "story"
+      ]
+    }
+  },
+  "library": [
+    {
+      "path": "../gita-reels/music/gita-bansuri-89s.mp3",
+      "themes": [
+        "gita"
+      ],
+      "styles": [
+        "story",
+        "explainer"
+      ],
+      "note": "Default bed for Gita-message reels (ElevenLabs Music, made at mp's request). 89 s. Biggest flute swell at 0:36 of the track."
+    },
+    {
+      "path": "../gita-reels/music/talking-head-tanpura-sunrise-118s.mp3",
+      "themes": [
+        "gita"
+      ],
+      "styles": [
+        "talking-head"
+      ],
+      "note": "Calm tanpura/sitar bed for talking head + Gita (vidIQ music generator, royalty-free). 118 s."
+    },
+    {
+      "path": "../gita-reels/music/talking-head-lofi-dharma-115s.mp3",
+      "themes": [
+        "gita",
+        "general"
+      ],
+      "styles": [
+        "talking-head",
+        "explainer"
+      ],
+      "note": "Lo-fi piano + soft tabla bed for practical talking-head topics (vidIQ music generator, royalty-free). 115 s. Beat drops out 0:48-1:09."
+    }
+  ]
+}

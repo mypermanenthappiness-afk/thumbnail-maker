@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "ep03-anger-music",
+  "theme": "gita",
+  "style": "story",
+  "reel": "reels/ep03-anger-final.mp4",
+  "output_dir": "exports",
+  "reel_volume_db": 0,
+  "music": {
+    "file": "../../gita-reels/music/gita-bansuri-89s.mp3",
+    "track_start": 0,
+    "at": 0,
+    "until": null,
+    "volume_db": -16,
+    "fade_in": 1.0,
+    "fade_out": 2.0,
+    "duck": "medium",
+    "loop": true
+  },
+  "mood": "anger at night, Krishna appears, calm resolve",
+  "notes": "Example only; the reel file does not exist. Paths are relative to this plan file. From projects/<episode>/music.json the bansuri track is ../../../gita-reels/music/gita-bansuri-89s.mp3"
+}
