@@ -282,6 +282,16 @@
         "explainer"
       ],
       "note": "Lo-fi piano + soft tabla bed for practical talking-head topics (vidIQ music generator, royalty-free). 115 s. Beat drops out 0:48-1:09."
+    },
+    {
+      "path": "../gita-reels/music/ep02-fire-to-ocean-85s.mp3",
+      "themes": [
+        "gita"
+      ],
+      "styles": [
+        "story"
+      ],
+      "note": "Scored for EP02 'Desire to Peace' (ElevenLabs Music v2.5, made by mp 2026-11-30). 85 s: dark fire/pulse 0-43, hush ~45, full warm entry 0:54, natural fade 80-84."
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "ep02-desire-to-peace-fire-to-ocean",
+  "theme": "gita",
+  "style": "story",
+  "mood": "restless fire becomes a still ocean; Krishna turning point; love, giving, peace",
+  "reel": "ep02-voice-only.mp4",
+  "output_dir": "exports",
+  "reel_volume_db": 0,
+  "music": {
+    "file": "../../../gita-reels/music/ep02-fire-to-ocean-85s.mp3",
+    "track_start": 0,
+    "at": 10.7,
+    "until": null,
+    "volume_db": -14,
+    "fade_in": 2.0,
+    "fade_out": 1.5,
+    "duck": "light",
+    "loop": false
+  },
+  "notes": "Only the music is edited. Music enters on 'A restless heat' (10.7 s); the track's full warm entry (0:54) lands on 'Stage six: love'; its natural fade ends under the call to action. Hook stays voice only. Approved by mp 2026-11-30."
+}
