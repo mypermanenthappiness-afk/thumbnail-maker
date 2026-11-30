@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "ep03-anger",
+  "theme": "gita",
+  "style": "story",
+  "formats": ["9x16", "16x9"],
+  "fps": 30,
+  "output_dir": "exports",
+  "encoder": "libx264",
+  "crf": 18,
+  "clips": [
+    {"source": "clips/01-phone-at-night.mp4", "in": 0.0, "out": 3.2, "label": "hook: phone at night"},
+    {"source": "clips/02-krishna-appears.mp4", "in": 1.0, "out": 7.5, "label": "krishna appears", "crop_x": 0.4},
+    {"source": "clips/03-staircase.mp4", "in": 0.0, "out": 9.0, "label": "ladder of falling", "framing_9x16": "blur-pad"},
+    {"source": "clips/04-resolve.mp4", "in": 0.5, "out": 6.0, "label": "resolve", "volume_db": -3}
+  ],
+  "music": {
+    "file": "../../gita-reels/ep01-lust-vs-love/assets/audio/music-bansuri-89s.mp3",
+    "volume_db": -16,
+    "start": 0,
+    "fade_in": 1.0,
+    "fade_out": 2.0,
+    "duck": true
+  },
+  "captions": {"srt": "captions.srt", "burn": true, "font": "Helvetica", "font_size": 16},
+  "notes": "Example only; the clips/ files do not exist. Paths are relative to this plan file. In projects/<episode>/edit.json the bansuri track is ../../../gita-reels/ep01-lust-vs-love/assets/audio/music-bansuri-89s.mp3"
+}
