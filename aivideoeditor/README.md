@@ -96,6 +96,8 @@ Exit codes: `0` ok, `1` doctor found a problem, `2` the plan is invalid,
 
 **House style (mp, from the EP02 original mix):** music from the first frame (`at: 0`), `fade_in` 1.5 s, `fade_out` 2.5 s, story bed at −16 dB with no ducking, `loop: true`. `init` drafts plans this way, and `review` warns when a plan starts late or fades in slowly. Details in `skill/reel-music/SKILL.md`.
 
+**Style 2, tension → solution:** for scripts with a clear problem → solution turn, start with a tense bed and add a `switch` to the calm solution bed (bansuri by default) on the first word of the solution. See the skill for when to use which style.
+
 `examples/music.example.json` is a complete example. Paths are relative to the plan file.
 
 | Field | Meaning |
@@ -113,6 +115,7 @@ Exit codes: `0` ok, `1` doctor found a problem, `2` the plan is invalid,
 | `music.fade_in`, `music.fade_out` | Fade lengths in seconds |
 | `music.duck` | How far the music dips under speech: `light`, `medium`, `strong` or `false` |
 | `music.loop` | Loop the track if it's shorter than the span (default `true`) |
+| `switch` | Optional **tension → solution** change: `file`, `at` (first word of the solution), `crossfade` (default 1.5), `volume_db`, `track_start`, `loop`. The first bed crossfades into this one so it's fully in at `at`; `music.until` must stay `null` |
 
 `review` blocks: missing files, times past the end of the reel or the track,
 `until` before `at`, a plan that would overwrite the source reel, and any

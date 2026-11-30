@@ -207,3 +207,32 @@ def test_music_times_checked_against_reel(workdir):
     p = write_plan(workdir, music={"at": 0.2, "until": 4})
     with pytest.raises(b.PlanError, match="past the end of the reel"):
         b.validate(b.load_plan(p), TOOLS)
+
+
+@needs_ffmpeg
+def test_switch_crossfades_tension_into_solution(workdir, monkeypatch, capsys):
+    make_reel(workdir / "reel.mp4", secs=4.0)
+    ff("-f", "lavfi", "-i", "sine=frequency=110:duration=5", str(workdir / "m.mp3"))     # tense bed
+    ff("-f", "lavfi", "-i", "sine=frequency=660:duration=1.5", str(workdir / "s.mp3"))   # solution bed, must loop
+    p = write_plan(workdir, music={"at": 0, "fade_in": 0.2, "duck": False},
+                   switch={"at": 2.0, "file": "s.mp3", "crossfade": 0.5, "volume_db": -16})
+    plan = b.load_plan(p)
+    warnings, d = b.validate(plan, TOOLS)
+    assert d["until"] == 2.0 and d["switch"]["start"] == 1.5
+    assert any("switch track" in w and "loop" in w for w in warnings)
+    answers(monkeypatch)
+    assert b.main(["export", str(p), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "Switch: at 2.0s" in out and "[mus1][mus2]amix" in out
+    answers(monkeypatch, "y")
+    assert b.main(["export", str(p)]) == 0
+    res = workdir / "exports" / "out1.mp4"
+    assert stream_md5(workdir / "reel.mp4", "0:v") == stream_md5(res, "0:v")
+
+
+def test_switch_rejects_music_until(workdir):
+    for f in ("reel.mp4", "m.mp3", "s.mp3"):
+        (workdir / f).write_bytes(b"")
+    p = write_plan(workdir, music={"until": 3}, switch={"at": 2, "file": "s.mp3"})
+    with pytest.raises(b.PlanError, match="leave music.until null"):
+        b.validate(b.load_plan(p))

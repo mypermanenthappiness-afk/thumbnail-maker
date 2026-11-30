@@ -349,6 +349,27 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
     if not isinstance(m.get("loop", True), bool):
         errors.append("music.loop must be true or false")
 
+    sw = plan.get("switch")
+    swtrack = None
+    if sw is not None:
+        if not isinstance(sw, dict) or not isinstance(sw.get("file"), str) or "at" not in sw:
+            errors.append("switch needs at least 'file' and 'at' (the time the solution starts)")
+            sw = None
+        else:
+            swtrack = resolve(plan, sw["file"])
+            if not swtrack.is_file():
+                errors.append(f"switch.file not found: {swtrack}")
+            try:
+                for k, lo in (("at", 0), ("track_start", 0), ("volume_db", None), ("crossfade", 0)):
+                    if k in sw and sw[k] is not None:
+                        _num(sw[k], f"switch.{k}", lo)
+            except PlanError as e:
+                errors.append(str(e))
+            if m.get("until") is not None:
+                errors.append("with a switch, leave music.until null: switch.at ends the first bed")
+            if not isinstance(sw.get("loop", True), bool):
+                errors.append("switch.loop must be true or false")
+
     if reel and track and output_path(plan).resolve() == reel.resolve():
         errors.append("output would overwrite the source reel; change name or output_dir")
 
@@ -366,6 +387,26 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
                 errors.append(f"music.file has no audio: {track}")
             at = m.get("at", 0)
             until = m.get("until") if m.get("until") is not None else rp["duration"]
+            if sw is not None and swtrack is not None:
+                sp = probe(swtrack, tools)
+                xf = sw.get("crossfade", 1.5)
+                sat = sw["at"]
+                if not sp["has_audio"]:
+                    errors.append(f"switch.file has no audio: {swtrack}")
+                if sat >= rp["duration"]:
+                    errors.append(f"switch.at {sat}s is past the end of the reel ({rp['duration']}s)")
+                if sat - xf <= at:
+                    errors.append(f"switch.at {sat}s must come after music.at + crossfade ({at + xf}s)")
+                until = sat
+                s_start = max(at, sat - xf)
+                s_span = rp["duration"] - s_start
+                s_avail = sp["duration"] - sw.get("track_start", 0)
+                if s_avail <= 0:
+                    errors.append(f"switch.track_start is past the end of its track ({sp['duration']}s)")
+                elif s_avail < s_span - 0.05:
+                    warnings.append(f"switch track has {s_avail:.1f}s but needs {s_span:.1f}s; "
+                                    + ("it will loop (listen at the seam)" if sw.get("loop", True) else "music goes silent after it (loop is off)"))
+                details["switch"] = {"track": sp, "at": sat, "start": s_start, "span": s_span, "crossfade": xf}
             if at >= rp["duration"]:
                 errors.append(f"music.at {at}s is past the end of the reel ({rp['duration']}s)")
             if until > rp["duration"] + 0.05:
@@ -411,7 +452,13 @@ def review_report(plan: dict, warnings: list[str], d: dict) -> dict:
         "music": {"file": tp.get("path"), "track_duration": tp.get("duration"),
                   "track_start": m.get("track_start", 0), "at": d.get("at"), "until": d.get("until"),
                   "volume_db": m.get("volume_db", -18), "fade_in": m.get("fade_in", 1.0),
-                  "fade_out": m.get("fade_out", 2.0), "duck": m.get("duck", "medium"), "loop": m.get("loop", True)},
+                  "fade_out": d["switch"]["crossfade"] if d.get("switch") else m.get("fade_out", 2.0),
+                  "duck": m.get("duck", "medium"), "loop": m.get("loop", True)},
+        "switch": ({"file": d["switch"]["track"].get("path"), "track_duration": d["switch"]["track"].get("duration"),
+                    "at": d["switch"]["at"], "crossfade": d["switch"]["crossfade"],
+                    "track_start": plan["switch"].get("track_start", 0),
+                    "volume_db": plan["switch"].get("volume_db", m.get("volume_db", -18)),
+                    "loop": plan["switch"].get("loop", True)} if d.get("switch") else None),
         "output": str(output_path(plan)), "warnings": warnings,
     }
 
@@ -426,6 +473,10 @@ def print_review(r: dict) -> None:
     print(f"Music: {m['file']}  ({m['track_duration']}s)")
     print(f"       track from {m['track_start']}s, placed at {m['at']}s-{m['until']}s of the reel, "
           f"{m['volume_db']} dB, fade in {m['fade_in']}s / out {m['fade_out']}s, duck={m['duck']}, loop={m['loop']}")
+    if r.get("switch"):
+        s = r["switch"]
+        print(f"Switch: at {s['at']}s crossfade {s['crossfade']}s into {s['file']}  ({s['track_duration']}s)")
+        print(f"       track from {s['track_start']}s to the end of the reel, {s['volume_db']} dB, loop={s['loop']}")
     o = r["output"]
     print(f"Output: {o}" + ("  (EXISTS, export will ask before overwriting)" if Path(o).exists() else ""))
     for w in r["warnings"]:
@@ -509,12 +560,29 @@ def build_command(plan: dict, d: dict, tools: Tools, out: Path) -> list[str]:
     if m.get("loop", True):
         cmd += ["-stream_loop", "-1"]
     cmd += ["-i", str(resolve(plan, m["file"]))]
+    if d.get("switch"):
+        if plan["switch"].get("loop", True):
+            cmd += ["-stream_loop", "-1"]
+        cmd += ["-i", str(resolve(plan, plan["switch"]["file"]))]
 
+    swd = d.get("switch")
+    if swd:
+        fout = swd["crossfade"]  # the first bed fades out into the second
     parts = [
         f"[1:a]aresample={rate},aformat=channel_layouts=stereo,atrim={ts}:{ts + span:.3f},asetpts=PTS-STARTPTS,"
         f"volume={m.get('volume_db', -18)}dB,afade=t=in:d={fin},afade=t=out:st={max(0, span - fout):.3f}:d={fout},"
-        f"adelay={delay_ms}|{delay_ms},apad[mus]"
+        f"adelay={delay_ms}|{delay_ms},apad" + ("[mus1]" if swd else "[mus]")
     ]
+    if swd:
+        sw = plan["switch"]
+        s_ts, s_span, s_xf = sw.get("track_start", 0), swd["span"], swd["crossfade"]
+        s_out = m.get("fade_out", 2.0)
+        s_ms = int(round(swd["start"] * 1000))
+        parts.append(
+            f"[2:a]aresample={rate},aformat=channel_layouts=stereo,atrim={s_ts}:{s_ts + s_span:.3f},asetpts=PTS-STARTPTS,"
+            f"volume={sw.get('volume_db', m.get('volume_db', -18))}dB,afade=t=in:d={s_xf},"
+            f"afade=t=out:st={max(0, s_span - s_out):.3f}:d={s_out},adelay={s_ms}|{s_ms},apad[mus2]")
+        parts.append("[mus1][mus2]amix=inputs=2:duration=longest:normalize=0[mus]")
     if rp["has_audio"]:
         rv = plan.get("reel_volume_db", 0)
         gain = f",volume={rv}dB" if rv else ""

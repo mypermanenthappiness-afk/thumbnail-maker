@@ -55,6 +55,39 @@ and rejected a version where the music came in late and slowly. Start every plan
 - The default bed for Gita-message reels is `gita-reels/music/gita-bansuri-89s.mp3`. Other tracks are in `moods.json` → `library`.
 - `review` warns when a plan breaks this house style. Fix it, or say why mp asked for something different.
 
+## Style 2: tension → solution switch (mp's favourite for problem/solution reels)
+
+mp loved this on *Restless Mind*: the music opens **tense** under the problem, and **changes the
+moment the solution starts** (e.g. "Krishna explained this…", "Here's what to do", the Gita answer).
+The change in music marks the turn for the viewer.
+
+**When to use which style** (decide from the script, and say which one you picked and why):
+
+| Reel shape | Style |
+|---|---|
+| Clear problem → solution turn: pain/struggle hook, then Krishna, the verse or the practical steps | **Style 2: switch** |
+| Calm throughout: devotional story, ritual explainer, a single steady message | **House style** (one bed) |
+| Talking head with a problem → solution turn | Style 2 with both beds at talking-head level (−24 dB), `duck: "light"` |
+
+**How to build it** (in the plan JSON):
+- `music`: the **tension bed** under the problem, still in house style: `at: 0`, `fade_in` ≤ 1.5 s, `until: null`.
+  Pick a library track with role `tension` (see `moods.json`), or the reel's own tense bed if it already has one.
+- `switch`: the **solution bed**: `file`, `at` = the **first word of the solution line** (from the
+  transcript or captions), `crossfade` 1.0–1.5 s, `volume_db` (default: same as `music`), `track_start`, `loop`.
+  Default solution bed for Gita reels: `gita-reels/music/gita-bansuri-89s.mp3`.
+- The tension bed fades out and the solution bed fades in over `crossfade`, ending exactly at `switch.at`,
+  so the new music is fully in when the solution line starts. The solution bed runs to the end with `music.fade_out`.
+
+```json
+"music":  {"file": "../../../gita-reels/music/ep02-fire-to-ocean-85s.mp3", "at": 0, "track_start": 0,
+           "until": null, "volume_db": -16, "fade_in": 1.5, "fade_out": 2.5, "duck": false, "loop": true},
+"switch": {"file": "../../../gita-reels/music/gita-bansuri-89s.mp3", "at": 29.6, "crossfade": 1.5,
+           "volume_db": -16, "track_start": 0, "loop": true}
+```
+- `review` prints a `Switch:` line. Check the switch time against the script out loud before approving.
+- If the tension section is longer than the tension track, it loops. A tense track with a quiet or
+  calm ending section is cut off by the switch anyway, so pick `track_start` inside its tense part.
+
 ## Workflow
 
 1. `python3 bgmusic.py doctor`: confirm Python, FFmpeg and FFprobe. If

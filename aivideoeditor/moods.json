@@ -259,7 +259,8 @@
         "story",
         "explainer"
       ],
-      "note": "Default bed for Gita-message reels (ElevenLabs Music, made at mp's request). 89 s. Biggest flute swell at 0:36 of the track."
+      "note": "Default bed for Gita-message reels (ElevenLabs Music, made at mp's request). 89 s. Biggest flute swell at 0:36 of the track.",
+      "role": "solution"
     },
     {
       "path": "../gita-reels/music/talking-head-tanpura-sunrise-118s.mp3",
@@ -269,7 +270,8 @@
       "styles": [
         "talking-head"
       ],
-      "note": "Calm tanpura/sitar bed for talking head + Gita (vidIQ music generator, royalty-free). 118 s."
+      "note": "Calm tanpura/sitar bed for talking head + Gita (vidIQ music generator, royalty-free). 118 s.",
+      "role": "solution"
     },
     {
       "path": "../gita-reels/music/talking-head-lofi-dharma-115s.mp3",
@@ -281,7 +283,8 @@
         "talking-head",
         "explainer"
       ],
-      "note": "Lo-fi piano + soft tabla bed for practical talking-head topics (vidIQ music generator, royalty-free). 115 s. Beat drops out 0:48-1:09."
+      "note": "Lo-fi piano + soft tabla bed for practical talking-head topics (vidIQ music generator, royalty-free). 115 s. Beat drops out 0:48-1:09.",
+      "role": "solution"
     },
     {
       "path": "../gita-reels/music/ep02-fire-to-ocean-85s.mp3",
@@ -291,7 +294,17 @@
       "styles": [
         "story"
       ],
-      "note": "Scored for EP02 'Desire to Peace' (ElevenLabs Music v2.5, made by mp 2026-11-30). 85 s: dark fire/pulse 0-43, hush ~45, full warm entry 0:54, natural fade 80-84."
+      "note": "Scored for EP02 'Desire to Peace' (ElevenLabs Music v2.5, made by mp 2026-11-30). 85 s: dark fire/pulse 0-43, hush ~45, full warm entry 0:54, natural fade 80-84. As a tension bed: use 0:00-0:43 (dark fire/heartbeat/neon pulse); switch before ~0:43.",
+      "role": "tension"
     }
-  ]
+  ],
+  "combos": {
+    "tension-to-solution": {
+      "about": "Style 2 (see skill/reel-music/SKILL.md): tense bed under the problem, crossfade to the solution bed on the first word of the solution line.",
+      "tension": "role 'tension' tracks, mood inner-conflict",
+      "solution": "role 'solution' tracks; default gita-bansuri-89s for Gita reels",
+      "crossfade": 1.5,
+      "use_when": "script has a clear problem -> solution turn (Krishna appears, the verse, 'here's what to do')"
+    }
+  }
 }
