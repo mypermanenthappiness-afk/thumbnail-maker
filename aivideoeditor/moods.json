@@ -1,5 +1,5 @@
 {
-  "_about": "Music-mood rules for reeledit.py. Edit freely; paths in library are relative to this folder.",
+  "_about": "Music-mood rules for bgmusic.py. Edit freely; paths in library are relative to this folder.",
   "themes": {
     "gita": {
       "preferred_moods": ["devotional-calm", "inner-conflict", "awakening", "hopeful-resolve"],
