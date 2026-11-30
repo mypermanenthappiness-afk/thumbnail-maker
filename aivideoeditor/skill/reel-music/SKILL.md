@@ -36,6 +36,25 @@ All work goes through `bgmusic.py` in the `aivideoeditor` folder.
 5. **The JSON plan is the source of truth.** Make every music change in the
    plan, so the user can read and diff it.
 
+## House style: how mp likes the music (from the EP02 original mix)
+
+mp approved the original EP02 mix (bansuri bed, made by `gita-reels/ep02-desire-to-peace/build.py`)
+and rejected a version where the music came in late and slowly. Start every plan from this:
+
+| Setting | Value | Why |
+|---|---|---|
+| `at` | `0` | Music starts on the **first frame**, under the hook/intro. Never leave the intro silent. |
+| `track_start` | `0` | Start at the top of the track. Only skip ahead if the track opens with near-silence; then pick the first audible second. |
+| `fade_in` | `1.5` (max) | A short, gentle fade, so the music is clearly there within the first 2 s. Never a slow build-in. |
+| `fade_out` | `2.5` | Soft tail under the last line or call to action. |
+| `volume_db` | `-16` (story/explainer), `-24` (talking head) | Bed sits about 12–14 LU under a −16 LUFS voice. |
+| `duck` | `false` for story, `light` for talking head | The original mix had no ducking; the bed stays steady. |
+| `loop` | `true` | Cover the whole reel; a track shorter than the reel loops instead of leaving the ending silent. |
+
+- **Don't time-shift the music to line up a swell with a story beat.** It delays the music at the start. Line up beats only if mp asks, and only by moving `track_start`, never `at`.
+- The default bed for Gita-message reels is `gita-reels/music/gita-bansuri-89s.mp3`. Other tracks are in `moods.json` → `library`.
+- `review` warns when a plan breaks this house style. Fix it, or say why mp asked for something different.
+
 ## Workflow
 
 1. `python3 bgmusic.py doctor`: confirm Python, FFmpeg and FFprobe. If

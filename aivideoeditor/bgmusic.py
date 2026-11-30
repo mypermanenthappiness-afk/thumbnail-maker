@@ -379,6 +379,11 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
                     warnings.append(f"track has {avail:.1f}s from track_start but needs {span:.1f}s; it will loop (listen at the seam)")
                 else:
                     warnings.append(f"track runs out at {at + avail:.1f}s; music is silent after that (loop is off)")
+            # house style (see skill/reel-music/SKILL.md): music under the intro, short fade-in
+            if at > 0.5:
+                warnings.append(f"house style: music starts at {at}s, so the intro has no music; mp prefers at = 0")
+            if m.get("fade_in", 1.0) > 1.5:
+                warnings.append(f"house style: fade_in {m.get('fade_in')}s is a slow start; keep it at 1.5s or less")
             if m.get("fade_in", 1.0) + m.get("fade_out", 2.0) > span:
                 warnings.append("fade_in + fade_out is longer than the music span")
             if not rp["has_audio"]:
@@ -458,9 +463,9 @@ def cmd_init(args) -> int:
             "at": 0,
             "until": None,
             "volume_db": st.get("volume_db", -18),
-            "fade_in": 1.0,
-            "fade_out": 2.0,
-            "duck": "medium" if st.get("duck", True) else False,
+            "fade_in": 1.5,
+            "fade_out": 2.5,
+            "duck": (st.get("duck") if isinstance(st.get("duck"), str) else ("medium" if st.get("duck", True) else False)),
             "loop": True,
         },
         "notes": "Only the music is edited. The reel's video and captions are copied untouched.",

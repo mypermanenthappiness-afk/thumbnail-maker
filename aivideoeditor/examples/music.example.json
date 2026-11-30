@@ -12,9 +12,9 @@
     "at": 0,
     "until": null,
     "volume_db": -16,
-    "fade_in": 1.0,
-    "fade_out": 2.0,
-    "duck": "medium",
+    "fade_in": 1.5,
+    "fade_out": 2.5,
+    "duck": false,
     "loop": true
   },
   "mood": "anger at night, Krishna appears, calm resolve",

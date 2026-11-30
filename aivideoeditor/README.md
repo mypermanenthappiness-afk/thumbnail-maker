@@ -94,6 +94,8 @@ Exit codes: `0` ok, `1` doctor found a problem, `2` the plan is invalid,
 
 ## Music plan reference
 
+**House style (mp, from the EP02 original mix):** music from the first frame (`at: 0`), `fade_in` 1.5 s, `fade_out` 2.5 s, story bed at −16 dB with no ducking, `loop: true`. `init` drafts plans this way, and `review` warns when a plan starts late or fades in slowly. Details in `skill/reel-music/SKILL.md`.
+
 `examples/music.example.json` is a complete example. Paths are relative to the plan file.
 
 | Field | Meaning |
