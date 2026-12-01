@@ -236,3 +236,21 @@ def test_switch_rejects_music_until(workdir):
     p = write_plan(workdir, music={"until": 3}, switch={"at": 2, "file": "s.mp3"})
     with pytest.raises(b.PlanError, match="leave music.until null"):
         b.validate(b.load_plan(p))
+
+
+@needs_ffmpeg
+def test_track_end_loops_only_the_tense_section(workdir, monkeypatch, capsys):
+    make_reel(workdir / "reel.mp4", secs=4.0)
+    ff("-f", "lavfi", "-i", "sine=frequency=110:duration=6", str(workdir / "m.mp3"))
+    ff("-f", "lavfi", "-i", "sine=frequency=660:duration=6", str(workdir / "s.mp3"))
+    p = write_plan(workdir, music={"at": 0, "fade_in": 0.2, "duck": False, "track_end": 1.0},
+                   switch={"at": 3.0, "file": "s.mp3", "crossfade": 0.5})
+    warnings, d = b.validate(b.load_plan(p), TOOLS)
+    assert any("loop" in w for w in warnings)  # 1 s section must loop to fill 3 s
+    answers(monkeypatch)
+    assert b.main(["export", str(p), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "aloop=loop=-1" in out
+    answers(monkeypatch, "y")
+    assert b.main(["export", str(p)]) == 0
+    assert stream_md5(workdir / "reel.mp4", "0:v") == stream_md5(workdir / "exports" / "out1.mp4", "0:v")

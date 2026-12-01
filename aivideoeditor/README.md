@@ -115,6 +115,7 @@ Exit codes: `0` ok, `1` doctor found a problem, `2` the plan is invalid,
 | `music.fade_in`, `music.fade_out` | Fade lengths in seconds |
 | `music.duck` | How far the music dips under speech: `light`, `medium`, `strong` or `false` |
 | `music.loop` | Loop the track if it's shorter than the span (default `true`) |
+| `music.track_end` | Optional: play only `track_start`–`track_end` of the track and loop that section (e.g. keep a tension bed in its tense part until the switch) |
 | `switch` | Optional **tension → solution** change: `file`, `at` (first word of the solution), `crossfade` (default 1.5), `volume_db`, `track_start`, `loop`. The first bed crossfades into this one so it's fully in at `at`; `music.until` must stay `null` |
 
 `review` blocks: missing files, times past the end of the reel or the track,

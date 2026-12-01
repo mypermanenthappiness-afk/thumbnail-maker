@@ -95,9 +95,28 @@ The change in music marks the turn for the viewer.
 - **Make the change land:** set `switch.track_start` so the solution bed's swell starts on the switch.
   For the bansuri that's `28` (its flute swell is 0:28–0:36). This is what made *Restless Mind* and
   *Parent Side v3* work. From 0:28 it has 61 s left, which is enough for most solution sections without looping.
+- **The opening must stay tense until the switch.** If the tension track turns calm partway through
+  (library field `tense_until`; "Fire to Ocean" turns at 0:43), set `music.track_end` to that time so only the
+  tense part loops. `review` warns when this is missing.
 - `review` prints a `Switch:` line. Check the switch time against the script out loud before approving.
 - If the tension section is longer than the tension track, it loops. A tense track with a quiet or
   calm ending section is cut off by the switch anyway, so pick `track_start` inside its tense part.
+
+## Everything is editable per reel
+
+All of these live in the plan JSON, so each reel can be tuned (then re-reviewed, which gives a new hash):
+
+| Want to change | Field |
+|---|---|
+| When the music starts / stops in the reel | `music.at`, `music.until` (house style: `at` 0) |
+| Which part of the track plays | `music.track_start`, `music.track_end` (that section loops) |
+| How loud each bed is | `music.volume_db`, `switch.volume_db` (story −16, talking head −24; lower = quieter) |
+| Fades | `music.fade_in` (≤ 1.5), `music.fade_out`, `switch.crossfade` |
+| Where the solution music comes in | `switch.at` (first word of the solution line), `switch.track_start` (bansuri: 28) |
+| Dip under the voice | `music.duck`: `false`, `light`, `medium`, `strong` |
+| The reel's own audio level | `reel_volume_db` |
+
+The total length is always the reel's length; the music is trimmed, looped and faded to fit it.
 
 ## Workflow
 

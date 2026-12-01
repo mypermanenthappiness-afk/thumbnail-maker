@@ -334,9 +334,11 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
         if not track.is_file():
             errors.append(f"music.file not found: {track}")
     try:
-        for k, lo in (("volume_db", None), ("track_start", 0), ("at", 0), ("until", 0), ("fade_in", 0), ("fade_out", 0)):
+        for k, lo in (("volume_db", None), ("track_start", 0), ("track_end", 0), ("at", 0), ("until", 0), ("fade_in", 0), ("fade_out", 0)):
             if k in m and m[k] is not None:
                 _num(m[k], f"music.{k}", lo)
+        if m.get("track_end") is not None and m["track_end"] <= m.get("track_start", 0):
+            errors.append("music.track_end must be after music.track_start")
         if m.get("until") is not None and m["until"] <= m.get("at", 0):
             errors.append("music.until must be after music.at")
         if "reel_volume_db" in plan:
@@ -407,12 +409,27 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
                     warnings.append(f"switch track has {s_avail:.1f}s but needs {s_span:.1f}s; "
                                     + ("it will loop (listen at the seam)" if sw.get("loop", True) else "music goes silent after it (loop is off)"))
                 details["switch"] = {"track": sp, "at": sat, "start": s_start, "span": s_span, "crossfade": xf}
+                # keep the opening tense right up to the switch (see moods.json library "tense_until")
+                try:
+                    lib = load_moods().get("library", [])
+                except (OSError, json.JSONDecodeError):
+                    lib = []
+                for t in lib:
+                    if t.get("tense_until") and (TOOL_DIR / t["path"]).resolve() == track.resolve():
+                        end = m.get("track_end") if m.get("track_end") is not None else tp["duration"]
+                        ts0 = m.get("track_start", 0)
+                        if end > t["tense_until"] + 0.05 and ts0 + (sat - at) > t["tense_until"]:
+                            warnings.append(f"the tension track turns calm at {t['tense_until']}s but the switch is at "
+                                            f"{sat}s; set music.track_end to {t['tense_until']} so only its tense part loops")
             if at >= rp["duration"]:
                 errors.append(f"music.at {at}s is past the end of the reel ({rp['duration']}s)")
             if until > rp["duration"] + 0.05:
                 errors.append(f"music.until {until}s is past the end of the reel ({rp['duration']}s)")
             span = min(until, rp["duration"]) - at
-            avail = tp["duration"] - m.get("track_start", 0)
+            te = m.get("track_end")
+            if te is not None and te > tp["duration"] + 0.05:
+                errors.append(f"music.track_end {te}s is past the end of the track ({tp['duration']}s)")
+            avail = (min(te, tp["duration"]) if te is not None else tp["duration"]) - m.get("track_start", 0)
             if avail <= 0:
                 errors.append(f"music.track_start is past the end of the track ({tp['duration']}s)")
             elif avail < span - 0.05:
@@ -450,7 +467,7 @@ def review_report(plan: dict, warnings: list[str], d: dict) -> dict:
                  "unchanged": "video, captions, subtitles, length and frame rate are stream-copied",
                  "reel_volume_db": plan.get("reel_volume_db", 0)},
         "music": {"file": tp.get("path"), "track_duration": tp.get("duration"),
-                  "track_start": m.get("track_start", 0), "at": d.get("at"), "until": d.get("until"),
+                  "track_start": m.get("track_start", 0), "track_end": m.get("track_end"), "at": d.get("at"), "until": d.get("until"),
                   "volume_db": m.get("volume_db", -18), "fade_in": m.get("fade_in", 1.0),
                   "fade_out": d["switch"]["crossfade"] if d.get("switch") else m.get("fade_out", 2.0),
                   "duck": m.get("duck", "medium"), "loop": m.get("loop", True)},
@@ -471,7 +488,7 @@ def print_review(r: dict) -> None:
     print(f"       left untouched: {rl['unchanged']}" +
           (f"; reel audio gain {rl['reel_volume_db']} dB" if rl["reel_volume_db"] else "; reel audio level unchanged"))
     print(f"Music: {m['file']}  ({m['track_duration']}s)")
-    print(f"       track from {m['track_start']}s, placed at {m['at']}s-{m['until']}s of the reel, "
+    print(f"       track from {m['track_start']}s" + (f" to {m['track_end']}s (this section loops)" if m.get("track_end") is not None else "") + f", placed at {m['at']}s-{m['until']}s of the reel, "
           f"{m['volume_db']} dB, fade in {m['fade_in']}s / out {m['fade_out']}s, duck={m['duck']}, loop={m['loop']}")
     if r.get("switch"):
         s = r["switch"]
@@ -557,7 +574,8 @@ def build_command(plan: dict, d: dict, tools: Tools, out: Path) -> list[str]:
     delay_ms = int(round(at * 1000))
 
     cmd = [tools.ffmpeg, "-hide_banner", "-nostdin", "-n", "-i", str(resolve(plan, plan["reel"]))]
-    if m.get("loop", True):
+    te = m.get("track_end")
+    if m.get("loop", True) and te is None:
         cmd += ["-stream_loop", "-1"]
     cmd += ["-i", str(resolve(plan, m["file"]))]
     if d.get("switch"):
@@ -569,8 +587,12 @@ def build_command(plan: dict, d: dict, tools: Tools, out: Path) -> list[str]:
     if swd:
         fout = swd["crossfade"]  # the first bed fades out into the second
     parts = [
-        f"[1:a]aresample={rate},aformat=channel_layouts=stereo,atrim={ts}:{ts + span:.3f},asetpts=PTS-STARTPTS,"
-        f"volume={m.get('volume_db', -18)}dB,afade=t=in:d={fin},afade=t=out:st={max(0, span - fout):.3f}:d={fout},"
+        (f"[1:a]aresample={rate},aformat=channel_layouts=stereo,atrim={ts}:{te:.3f},asetpts=PTS-STARTPTS,"
+         + (f"aloop=loop=-1:size={int(round((te - ts) * rate))}," if m.get("loop", True) else "")
+         + f"atrim=0:{span:.3f},asetpts=PTS-STARTPTS,"
+         if te is not None else
+         f"[1:a]aresample={rate},aformat=channel_layouts=stereo,atrim={ts}:{ts + span:.3f},asetpts=PTS-STARTPTS,")
+        + f"volume={m.get('volume_db', -18)}dB,afade=t=in:d={fin},afade=t=out:st={max(0, span - fout):.3f}:d={fout},"
         f"adelay={delay_ms}|{delay_ms},apad" + ("[mus1]" if swd else "[mus]")
     ]
     if swd:
