@@ -81,9 +81,12 @@ The change in music marks the turn for the viewer.
 ```json
 "music":  {"file": "../../../gita-reels/music/ep02-fire-to-ocean-85s.mp3", "at": 0, "track_start": 0,
            "until": null, "volume_db": -16, "fade_in": 1.5, "fade_out": 2.5, "duck": false, "loop": true},
-"switch": {"file": "../../../gita-reels/music/gita-bansuri-89s.mp3", "at": 29.6, "crossfade": 1.5,
-           "volume_db": -16, "track_start": 0, "loop": true}
+"switch": {"file": "../../../gita-reels/music/gita-bansuri-89s.mp3", "at": 31.5, "crossfade": 1.5,
+           "volume_db": -16, "track_start": 28, "loop": true}
 ```
+- **Make the change land:** set `switch.track_start` so the solution bed's swell starts on the switch.
+  For the bansuri that's `28` (its flute swell is 0:28–0:36). This is what made *Restless Mind* and
+  *Parent Side v3* work. From 0:28 it has 61 s left, which is enough for most solution sections without looping.
 - `review` prints a `Switch:` line. Check the switch time against the script out loud before approving.
 - If the tension section is longer than the tension track, it loops. A tense track with a quiet or
   calm ending section is cut off by the switch anyway, so pick `track_start` inside its tense part.

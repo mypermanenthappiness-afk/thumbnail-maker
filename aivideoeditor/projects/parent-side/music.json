@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "name": "parent-side-v3-tension-to-bansuri",
+  "theme": "gita",
+  "style": "story",
+  "mood": "parents' tense voice, child shuts down (problem) -> three simple ways, Gita 17.15, calm connection (solution)",
+  "reel": "parent_side_v3_FINAL.mp4",
+  "output_dir": "exports",
+  "reel_volume_db": 0,
+  "music": {
+    "file": "../../../gita-reels/music/ep02-fire-to-ocean-85s.mp3",
+    "track_start": 0,
+    "at": 0,
+    "until": null,
+    "volume_db": -16,
+    "fade_in": 1.5,
+    "fade_out": 2.5,
+    "duck": false,
+    "loop": true
+  },
+  "switch": {
+    "file": "../../../gita-reels/music/gita-bansuri-89s.mp3",
+    "at": 31.5,
+    "crossfade": 1.5,
+    "volume_db": -16,
+    "track_start": 28,
+    "loop": true
+  },
+  "notes": "Style 2 sample (tension -> solution). Bansuri starts at 0:28 of its track so its flute swell lands on the solution. Switch on 'Here are three simple ways' (31.5 s). The reel already has a quiet drone bed (~-31 dB); both music beds are layered on top. Only the music is edited."
+}
