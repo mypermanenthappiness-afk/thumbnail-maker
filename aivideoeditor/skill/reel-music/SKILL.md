@@ -55,6 +55,14 @@ and rejected a version where the music came in late and slowly. Start every plan
 - The default bed for Gita-message reels is `gita-reels/music/gita-bansuri-89s.mp3`. Other tracks are in `moods.json` → `library`.
 - `review` warns when a plan breaks this house style. Fix it, or say why mp asked for something different.
 
+## EP02 lock (default for Gita B-roll reels)
+
+mp locked the EP02 music as the standard for Gita-message reels: the bansuri at 0:00, 1.5 s fade in, −16 dB,
+no ducking, loop, 2.5 s fade out (`moods.json` → `presets` → `ep02-lock`). The track changes tone by itself:
+quiet 0:00–0:27, **flute swell 0:28–0:36**, full and warm 0:37–1:24, breathing out about 1:25. Don't move the music to fit a
+reel. Check that the reel's turning point falls in 0:28–0:38, and if it doesn't, use Style 2 below.
+Full timeline and the matching script structure: `.claude/skills/gita-broll/SKILL.md`.
+
 ## Style 2: tension → solution switch (mp's favourite for problem/solution reels)
 
 mp loved this on *Restless Mind*: the music opens **tense** under the problem, and **changes the

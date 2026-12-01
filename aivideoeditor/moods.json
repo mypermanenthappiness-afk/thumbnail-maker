@@ -306,5 +306,29 @@
       "crossfade": 1.5,
       "use_when": "script has a clear problem -> solution turn (Krishna appears, the verse, 'here's what to do')"
     }
+  },
+  "presets": {
+    "ep02-lock": {
+      "about": "mp's locked Gita-message music (EP02 'The Fire You Fought Was Never Your Enemy'). Copy into a plan's 'music' block as-is.",
+      "music": {
+        "file": "../gita-reels/music/gita-bansuri-89s.mp3",
+        "track_start": 0,
+        "at": 0,
+        "until": null,
+        "volume_db": -16,
+        "fade_in": 1.5,
+        "fade_out": 2.5,
+        "duck": false,
+        "loop": true
+      },
+      "timeline": {
+        "0-27s": "soft sparse flute/pad: hook + problem",
+        "28-36s": "flute swell (peak 36s): turning point, Krishna appears",
+        "37-84s": "full warm sustained: the answer, verse, practices",
+        "85-89s": "breathes out: memorable line almost alone",
+        "89s+": "soft loop restart: call to action"
+      },
+      "note": "Path is relative to aivideoeditor/; from a plan in projects/<ep>/ use ../../../gita-reels/music/gita-bansuri-89s.mp3"
+    }
   }
 }
