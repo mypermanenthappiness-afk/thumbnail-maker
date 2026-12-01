@@ -39,22 +39,26 @@
     "story": {
       "volume_db": -16,
       "duck": false,
-      "note": "Animated story (house style from the EP02 original mix): music from the first frame, 1.5 s fade in, 2.5 s fade out, steady bed, no ducking, loop to the end."
+      "note": "Animated story (house style from the EP02 original mix): music from the first frame, 1.5 s fade in, 2.5 s fade out, steady bed, no ducking, loop to the end.",
+      "below_voice_lu": 10
     },
     "talking-head": {
       "volume_db": -24,
       "duck": "light",
-      "note": "Talking head: quiet, steady bed from the first frame, light ducking; no melody changes mid-sentence."
+      "note": "Talking head: quiet, steady bed from the first frame, light ducking; no melody changes mid-sentence.",
+      "below_voice_lu": 16
     },
     "explainer": {
       "volume_db": -16,
       "duck": false,
-      "note": "Explainer (house style): steady bed from the first frame, no ducking; avoid builds that compete with the point."
+      "note": "Explainer (house style): steady bed from the first frame, no ducking; avoid builds that compete with the point.",
+      "below_voice_lu": 11
     },
     "montage": {
       "volume_db": -10,
       "duck": false,
-      "note": "Montage without speech: music leads, cut on the beat."
+      "note": "Montage without speech: music leads, cut on the beat.",
+      "below_voice_lu": 4
     }
   },
   "moods": {
@@ -260,7 +264,8 @@
         "explainer"
       ],
       "note": "Default bed for Gita-message reels (ElevenLabs Music, made at mp's request). 89 s. Biggest flute swell at 0:36 of the track.",
-      "role": "solution"
+      "role": "solution",
+      "swell_at": 28
     },
     {
       "path": "../gita-reels/music/talking-head-tanpura-sunrise-118s.mp3",
@@ -331,5 +336,134 @@
       },
       "note": "Path is relative to aivideoeditor/; from a plan in projects/<ep>/ use ../../../gita-reels/music/gita-bansuri-89s.mp3"
     }
+  },
+  "meaning": {
+    "_about": "Keyword lexicon used to read captions. Phrases are matched as whole words, case-insensitive. Edit freely.",
+    "problem": [
+      "empty",
+      "restless",
+      "anger",
+      "angry",
+      "fear",
+      "afraid",
+      "craving",
+      "chase",
+      "chasing",
+      "fighting",
+      "lust",
+      "alone",
+      "lonely",
+      "pain",
+      "hurt",
+      "struggle",
+      "addicted",
+      "addiction",
+      "scroll",
+      "thirst",
+      "fades",
+      "worn out",
+      "stress",
+      "anxious",
+      "anxiety",
+      "jealous",
+      "why do i",
+      "can't stop",
+      "overthinking",
+      "tired",
+      "broken",
+      "itch",
+      "heat",
+      "treadmill",
+      "hit",
+      "repeat",
+      "shuts down",
+      "yelling",
+      "tense"
+    ],
+    "turn": [
+      "that question is the door",
+      "is the door",
+      "here's what to do",
+      "here is what to do",
+      "the answer",
+      "krishna says",
+      "krishna said",
+      "krishna explained",
+      "krishna explains",
+      "the gita says",
+      "but here's the truth",
+      "here's the truth",
+      "the secret",
+      "turns inward",
+      "what if",
+      "here are three",
+      "here are 3",
+      "instead",
+      "the truth is",
+      "it was never your enemy",
+      "there is another way",
+      "listen"
+    ],
+    "teaching": [
+      "watch",
+      "breathe",
+      "breathing",
+      "breath",
+      "calm",
+      "peace",
+      "still",
+      "love",
+      "give",
+      "giver",
+      "understand",
+      "ocean",
+      "light",
+      "fuel",
+      "rise",
+      "practice",
+      "sleep",
+      "create",
+      "witness",
+      "notice",
+      "slow",
+      "quiet",
+      "accept",
+      "let go",
+      "connection",
+      "kind",
+      "gently"
+    ],
+    "verse": [
+      "gita",
+      "bhagavad",
+      "verse",
+      "chapter",
+      "krishna",
+      "sanskrit",
+      "arjuna",
+      "upanishad",
+      "dharma"
+    ],
+    "cta": [
+      "follow",
+      "send this",
+      "share this",
+      "comment",
+      "which stage",
+      "save this",
+      "subscribe",
+      "link in bio",
+      "tag someone",
+      "be honest",
+      "let me know",
+      "send it"
+    ]
+  },
+  "riser": {
+    "_about": "Synthesized riser (no sample, no licence): a rising tone + air noise that ends on the turn word.",
+    "length": 3.0,
+    "above_bed_lu": 3,
+    "f0": 180,
+    "f1": 1400
   }
 }

@@ -111,11 +111,13 @@ Exit codes: `0` ok, `1` doctor found a problem, `2` the plan is invalid,
 | `music.file` | The music track |
 | `music.track_start` | Where in the track to start (seconds) |
 | `music.at`, `music.until` | When the music plays in the reel. `until: null` runs to the end |
-| `music.volume_db` | Music level. Story −16, talking-head −24, explainer −22 are good starts |
+| `music.volume_db` | Music level in dB, or `"auto"`: the tool sets it so the music sits `below_voice_lu` under the voice on phone speakers (story 10, explainer 11, talking-head 16, montage 4 LU). `switch.volume_db` takes `"auto"` too |
 | `music.fade_in`, `music.fade_out` | Fade lengths in seconds |
 | `music.duck` | How far the music dips under speech: `light`, `medium`, `strong` or `false` |
 | `music.loop` | Loop the track if it's shorter than the span (default `true`) |
 | `music.track_end` | Optional: play only `track_start`–`track_end` of the track and loop that section (e.g. keep a tension bed in its tense part until the switch) |
+| `music.sections`, `music.section_crossfade` | Cut the bed from the track: a list of `[start, end]` pairs in track seconds, joined with crossfades (default 1.5 s), repeated if the bed must be longer. Use instead of `track_start` |
+| `riser` | `{"end": <turn time>, "length": 3, "volume_db": "auto"}`: a synthesized rising swell that peaks at `end`. Add `"file"` to use your own riser sound instead |
 | `switch` | Optional **tension → solution** change: `file`, `at` (first word of the solution), `crossfade` (default 1.5), `volume_db`, `track_start`, `loop`. The first bed crossfades into this one so it's fully in at `at`; `music.until` must stay `null` |
 
 `review` blocks: missing files, times past the end of the reel or the track,
@@ -123,6 +125,38 @@ Exit codes: `0` ok, `1` doctor found a problem, `2` the plan is invalid,
 reel-editing field (`clips`, `captions`, `formats`, `crop`, `framing`). It
 warns about: a track that will loop or run out, fades longer than the span, a
 reel with no audio, and music louder than −6 dB.
+
+## Automatic mode: from captions to a music plan
+
+```sh
+python3 bgmusic.py analyze --reel "$REEL" --captions captions.srt           # meaning, turn, moods, ElevenLabs prompt
+python3 bgmusic.py auto "$REEL" --captions captions.srt -o projects/ep03/music.json --name ep03-music
+python3 bgmusic.py review  projects/ep03/music.json
+python3 bgmusic.py preview projects/ep03/music.json                          # listen first (never the export)
+python3 bgmusic.py preview projects/ep03/music.json --music-only             # the bed alone
+python3 bgmusic.py export  projects/ep03/music.json --expect-hash <hash>     # only after "go"
+```
+
+`analyze` reads the captions (`.srt`, or a words `.json` from an ElevenLabs alignment; add
+`--tempo 1.06` if the voice was sped up after alignment) and tags each line: hook, problem,
+question, turn, teaching, verse or call to action, using the editable lexicon in
+`moods.json` → `meaning`. It finds the reel's shape and the exact turn word, and drafts an
+ElevenLabs Music prompt and section plan timed to the reel for a brand-new track.
+
+`auto` turns that into a plan: a tension bed cut to its phone-audible part (`music.sections`, rising
+waves with seams on caption lines), a switch to the solution bed on the turn word (starting at the
+track's `swell_at`), a synthesized 3 s riser peaking on the turn, and `"auto"` levels. A calm reel
+gets one steady bed. It prints every decision. Check the turn yourself before previewing.
+
+## Loudness on phone speakers
+
+`review` measures each music bed and the reel's voice in the band phone and
+laptop speakers can play (above 200 Hz), and prints a `Loudness` block. It
+warns when a bed will be hard to hear, may cover the words, has a weak
+(often sub-bass) opening, or jumps in level at a switch. A track can measure
+fine full-band and still vanish on a phone: raising `volume_db` won't fix a
+sub-bass opening, so start later in the track or edit it. Use
+`"volume_db": "auto"` to match every bed to the target automatically.
 
 ## Music moods and ElevenLabs prompts
 
@@ -148,6 +182,7 @@ commercial use before you monetise.
 ```
 aivideoeditor/
   bgmusic.py               the CLI (standard library only)
+  analyze.py               reads captions: meaning, turn, cuts, ElevenLabs brief
   moods.json               music-mood rules + track library
   requirements.txt         runtime requirements (system FFmpeg; no pip packages)
   requirements-dev.txt     pinned test dependencies

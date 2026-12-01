@@ -1,6 +1,6 @@
 ---
 name: reel-music
-description: Add or adjust background music on a finished reel, locally on the Mac mini, with bgmusic.py and FFmpeg. Music only; the reel's video, captions, framing and length are never changed. Recommends music moods, drafts ElevenLabs Music prompts, and exports only after the user confirms. Use when the user wants background music added, swapped, moved, faded or ducked on a reel that is already edited.
+description: Add background music to a finished reel automatically from its captions, locally on the Mac mini, with bgmusic.py and FFmpeg. Reads what the reel says (problem, turn, answer, call to action), picks and cuts the beds, switches music on the turn word, adds a riser, sets phone-audible levels, previews before export, and drafts an ElevenLabs Music prompt for a brand-new track. Music only; the reel's video, captions, framing and length are never changed. Use when the user wants music added, swapped, cut, timed or re-levelled on an edited reel, or a new track brief.
 ---
 
 # Reel background music (local, reviewable)
@@ -35,6 +35,12 @@ All work goes through `bgmusic.py` in the `aivideoeditor` folder.
    `--dry-run` and show the user what would happen.
 5. **The JSON plan is the source of truth.** Make every music change in the
    plan, so the user can read and diff it.
+6. **Show the inputs, then a preview, then export.** mp checks everything here
+   first: paste the plan JSON, the input files (and how any was made), the style
+   picked and why, and a time table of what they'll hear. Then render a
+   **preview** to the scratch folder with the same plan and send it. Run the
+   real export only after mp says "go" for that plan hash. A trial reel gets
+   previews only, never an export.
 
 ## House style: how mp likes the music (from the EP02 original mix)
 
@@ -102,6 +108,39 @@ The change in music marks the turn for the viewer.
 - If the tension section is longer than the tension track, it loops. A tense track with a quiet or
   calm ending section is cut off by the switch anyway, so pick `track_start` inside its tense part.
 
+## Loudness: judge it on phone speakers (learned on EP02, 2026-12-01)
+
+A bed can measure fine and still be **inaudible on a phone**. The Fire to Ocean
+opening is deep sub-bass; at the same setting as the bansuri it was "non
+existent", and raising the volume twice didn't help, because phone speakers
+play almost nothing below ~200 Hz.
+
+- `review` now measures every bed in the **phone-speaker band** (above 200 Hz)
+  against the reel's voice, and prints a `Loudness` block: each bed's level,
+  how many LU it sits under the voice, and its first 5 s.
+- **Target: about 10 LU under the voice** for story and explainer reels (mp's
+  EP02 v4 level), 16 for talking heads, 4 for montages (`moods.json` →
+  `styles` → `below_voice_lu`).
+- **Use `"volume_db": "auto"`** on `music` and `switch`. The tool sets each gain
+  to hit the target, so two beds sound equally loud across a switch. Tracks
+  are mastered at very different levels (Fire to Ocean is ~9 dB quieter than
+  the bansuri), so one number for both is wrong.
+- **Never answer "I can't hear it" by only raising volume_db.** Read the
+  `Loudness` block first:
+  - *"opening is weak on phone speakers … mostly sub-bass"*: the start of that
+    part of the track has nothing a phone can play. Move `track_start` to where
+    the audible part begins, or **edit the track**: keep only its audible part
+    as `music.sections` in the plan (rising waves, seams on caption lines).
+    `auto` does this by itself; no edited audio file is needed.
+  - *"hard to hear" / "may cover the words"*: use `"auto"` or move volume_db.
+  - *"level jumps at the switch"*: set both beds to `"auto"`.
+- After any level change, render a **music-only check** with
+  `bgmusic.py preview <plan> --music-only` (levels still come from the real voice) and measure
+  the bed around the opening, every seam, the riser and the switch.
+- EP02 example: `auto` cut Fire to Ocean to `"sections": [[23.1, 43], [22.97, 43]]`, two rising
+  waves with the seam on "Stage two: the chase", audible from the first second. Its first 20 s are
+  sub-bass and vanish on phones.
+
 ## Everything is editable per reel
 
 All of these live in the plan JSON, so each reel can be tuned (then re-reviewed, which gives a new hash):
@@ -109,36 +148,61 @@ All of these live in the plan JSON, so each reel can be tuned (then re-reviewed,
 | Want to change | Field |
 |---|---|
 | When the music starts / stops in the reel | `music.at`, `music.until` (house style: `at` 0) |
-| Which part of the track plays | `music.track_start`, `music.track_end` (that section loops) |
-| How loud each bed is | `music.volume_db`, `switch.volume_db` (story −16, talking head −24; lower = quieter) |
+| Which part of the track plays | `music.track_start`, `music.track_end` (that section loops), or `music.sections` (cuts stitched as rising waves; `auto` sets these) |
+| How loud each bed is | `music.volume_db`, `switch.volume_db`: `"auto"` (about 10 LU under the voice on phone speakers), or a fixed dB |
 | Fades | `music.fade_in` (≤ 1.5), `music.fade_out`, `switch.crossfade` |
 | Where the solution music comes in | `switch.at` (first word of the solution line), `switch.track_start` (bansuri: 28) |
 | Dip under the voice | `music.duck`: `false`, `light`, `medium`, `strong` |
+| A lift into the turn | `riser`: `end` (turn time), `length`, `volume_db` (`"auto"`), optional `file` |
 | The reel's own audio level | `reel_volume_db` |
 
 The total length is always the reel's length; the music is trimmed, looped and faded to fit it.
 
-## Workflow
+## Workflow (automatic first)
 
-1. `python3 bgmusic.py doctor`: confirm Python, FFmpeg and FFprobe. If
-   something fails, give the fix (`brew install ffmpeg`) and stop.
-2. `python3 bgmusic.py music suggest --reel <reel> --theme gita --style story --mood "<what happens>"`
-   For Gita story reels, the default bed is the bansuri track in
-   `moods.json`. Talking-head reels get a quieter bed (about -24 dB).
-3. If a new track is needed:
-   `python3 bgmusic.py music prompt --reel <reel> --theme ... --sections hook,conflict,turn,resolve`
-   Hand the draft to the user to generate in ElevenLabs themselves, and remind
-   them to note the track's source in the episode's KIT.md.
-4. Draft the plan:
-   `python3 bgmusic.py init <reel> -o projects/<ep>/music.json --name <ep>-music --theme gita --style story --dry-run`,
-   show it, then run without `--dry-run` (the user confirms the write).
-5. Adjust `music.*` in the JSON: `track_start`, `at`, `until`, `volume_db`,
-   fades, `duck` (`light`, `medium`, `strong` or `false`) and `loop`. Explain
-   each change in one line.
-6. `python3 bgmusic.py review projects/<ep>/music.json`: show it, and ask the
-   user to approve the plan and its hash.
-7. `python3 bgmusic.py export projects/<ep>/music.json --dry-run --expect-hash <hash>`,
-   then tell the user to run it without `--dry-run`. It asks before the export
-   and before any overwrite.
-8. After export, run `bgmusic.py probe` on the output and report its duration
-   and audio. Do not post or upload it.
+1. `python3 bgmusic.py doctor`. If something fails, give the fix (`brew install ffmpeg`) and stop.
+2. **Read the reel:** `python3 bgmusic.py analyze --reel <reel> --captions <captions.srt> --theme gita --style story`
+   - It tags every caption line (hook, problem, question, turn, teaching, verse, cta), finds the
+     reel's shape (problem → solution, or calm), the **turn word** and its time, the call-to-action
+     start, and the moods before and after the turn. Word-timing JSON (an ElevenLabs alignment)
+     also works: `--captions words.json --tempo 1.06` if the voice was sped up afterwards.
+   - **Read the captions yourself as well** and check the turn. The lexicon (`moods.json` →
+     `meaning`) is simple keyword matching: if it picked the wrong moment, say so and fix the plan.
+     If the user's message about the reel disagrees, the user wins.
+3. **Build the plan:** `python3 bgmusic.py auto <reel> --captions <srt> -o projects/<ep>/music.json --name <ep>-music --dry-run`
+   It decides, and explains each decision:
+   - **Problem → solution:** tension bed from 0:00 (house style), **switch** to the solution bed on the
+     turn word, with the solution bed's `swell_at` so its swell lands on the turn (Style 2).
+   - **Cut:** the tension bed is cut to its phone-audible part (`music.sections`), as rising waves
+     with seams on caption lines (e.g. "Stage two"), so the opening is never sub-bass silence.
+   - **Riser:** a 3 s synthesized riser (original, no licence) peaking on the turn word. `--no-riser` to skip.
+   - **Levels:** every `volume_db` is `"auto"`: about 10 LU under the voice on phone speakers.
+   - **Calm reel:** one steady bed from the first frame (house style), no switch, no riser.
+4. **Show mp the inputs:** the plan JSON, the decisions list, the turn line and time, and a time
+   table of what they'll hear. Then `python3 bgmusic.py review projects/<ep>/music.json` and fix any
+   warning.
+5. **Preview:** `python3 bgmusic.py preview projects/<ep>/music.json` (asks first; writes
+   `exports/previews/<name>-PREVIEW-<hash>.mp4`, never the export). Check the bed alone with
+   `--music-only` around the opening, every seam, the riser and the switch. Send the preview.
+6. **Adjust by ear** with mp: move `switch.at`, change a cut in `music.sections`, `riser.length`,
+   `--no-riser`, a different library track, or a fixed `volume_db`. Re-review and re-preview after
+   every change, with the new plan hash.
+7. **Export only on mp's "go"** for that hash:
+   `python3 bgmusic.py export projects/<ep>/music.json --expect-hash <hash>` (it asks before writing
+   and before any overwrite). **Trial reels: previews only, never export.**
+8. After export, `bgmusic.py probe` the output and report duration and audio. Never post or upload.
+
+## A brand-new track (ElevenLabs Music)
+
+`analyze` also prints a **prompt timed to this reel** (length, BPM, the tension section, a 3 s swell
+ending exactly on the turn, the answer's mood and instruments from the theme palette, the outro at
+the call to action) and a **section plan** (`positive_global_styles`, `sections[].duration_ms`, …)
+for ElevenLabs Music's composition-plan mode. Save it with `--save-prompt projects/<ep>/elevenlabs.txt`.
+Hand it to mp; they generate it themselves (this skill never calls ElevenLabs). When the new track
+comes back, add it to `moods.json` → `library` with its `role`, `swell_at` (where its own swell
+starts), `tense_until` (tension tracks), its source and date, and run `auto` again.
+
+## Manual adjustments (when auto isn't right)
+
+`init` drafts a single-bed plan; every field is editable by hand. See `README.md` → "Music plan
+reference" for `sections`, `section_crossfade`, `switch`, `riser` and `"auto"` levels.

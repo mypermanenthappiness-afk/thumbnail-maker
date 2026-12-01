@@ -238,6 +238,160 @@ def test_switch_rejects_music_until(workdir):
         b.validate(b.load_plan(p))
 
 
+# ---- loudness on phone speakers (added after the EP02 trial, 2026-12-01) ----
+
+def _voice_reel(path: Path, secs=8.0):
+    # A 1 kHz tone stands in for speech: fully inside the phone-speaker band.
+    ff("-f", "lavfi", "-i", f"testsrc2=size=320x568:rate=30:duration={secs}",
+       "-f", "lavfi", "-i", f"sine=frequency=1000:duration={secs},volume=-14dB",
+       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(path))
+
+
+@needs_ffmpeg
+def test_auto_volume_sets_music_under_voice(workdir):
+    _voice_reel(workdir / "reel.mp4")
+    ff("-f", "lavfi", "-i", "sine=frequency=600:duration=10", str(workdir / "m.mp3"))
+    p = write_plan(workdir, music={"volume_db": "auto"})
+    warnings, d = b.validate(b.load_plan(p), TOOLS)
+    bed = d["loudness"]["beds"]["music"]
+    assert bed["auto"] and abs(bed["below_voice_lu"] - b.BELOW_VOICE_LU["story"]) < 1.0
+    assert isinstance(d["gain"]["music"], float)
+    assert not [w for w in warnings if "LU under the voice" in w]
+
+
+@needs_ffmpeg
+def test_subbass_opening_is_flagged(workdir):
+    _voice_reel(workdir / "reel.mp4")
+    # 5 s of 50 Hz rumble, then 10 s of audible tone: the EP02 Fire to Ocean problem.
+    ff("-f", "lavfi", "-i", "sine=frequency=50:duration=5", "-f", "lavfi", "-i", "sine=frequency=700:duration=10",
+       "-filter_complex", "[0][1]concat=n=2:v=0:a=1", str(workdir / "m.mp3"))
+    p = write_plan(workdir, music={"volume_db": "auto"})
+    warnings, _ = b.validate(b.load_plan(p), TOOLS)
+    assert any("opening is weak on phone speakers" in w and "sub-bass" in w for w in warnings)
+
+
+@needs_ffmpeg
+def test_quiet_music_and_level_jump_warned(workdir):
+    _voice_reel(workdir / "reel.mp4")
+    ff("-f", "lavfi", "-i", "sine=frequency=600:duration=10", str(workdir / "m.mp3"))
+    ff("-f", "lavfi", "-i", "sine=frequency=800:duration=10", str(workdir / "s.mp3"))
+    p = write_plan(workdir, music={"volume_db": -45},
+                   switch={"file": "s.mp3", "at": 4.0, "crossfade": 0.5, "volume_db": -12})
+    warnings, _ = b.validate(b.load_plan(p), TOOLS)
+    assert any("hard to hear" in w for w in warnings)
+    assert any("level jumps at the switch" in w for w in warnings)
+
+
+# ---- automatic: captions -> meaning -> plan (added 2026-12-01) ----
+import analyze as A  # noqa: E402
+
+SRT = """1
+00:00:00,000 --> 00:00:03,000
+I feel so empty and restless.
+
+2
+00:00:03,000 --> 00:00:06,000
+Why do I keep chasing it?
+
+3
+00:00:06,200 --> 00:00:08,000
+Stage two: the chase.
+
+4
+00:00:08,000 --> 00:00:11,500
+Scroll, click, repeat. The thirst comes back.
+
+5
+00:00:11,800 --> 00:00:13,500
+Here's what to do.
+
+6
+00:00:13,600 --> 00:00:16,500
+Breathe slowly and watch the urge, calm and still.
+
+7
+00:00:17,000 --> 00:00:19,500
+Follow for more peace.
+"""
+
+
+def test_srt_meaning_and_turn(tmp_path):
+    (tmp_path / "c.srt").write_text(SRT)
+    a = A.analyze(tmp_path / "c.srt", 20.0, "gita", "story", b.load_moods())
+    assert a["shape"] == "problem-solution"
+    assert a["turn"]["phrase"] == "here's what to do" and abs(a["turn"]["time"] - 11.8) < 0.05
+    assert "cta" in a["lines"][-1]["tags"] and "question" in a["lines"][1]["tags"]
+
+
+def test_calm_reel_has_no_turn(tmp_path):
+    (tmp_path / "c.srt").write_text("1\n00:00:00,000 --> 00:00:05,000\nBreathe in the morning light.\n\n"
+                                    "2\n00:00:05,000 --> 00:00:10,000\nLet the river flow, calm and still.\n")
+    a = A.analyze(tmp_path / "c.srt", 12.0, "tao", "story", b.load_moods())
+    assert a["shape"] == "calm" and a["turn"] is None
+
+
+def test_words_json_with_tempo(tmp_path):
+    (tmp_path / "w.json").write_text(json.dumps({"words": [
+        {"text": "Hello", "start": 1.06, "end": 2.12, "type": "word"},
+        {"text": " ", "start": 2.12, "end": 2.2, "type": "spacing"}]}))
+    w = A.read_captions(tmp_path / "w.json", tempo=1.06)
+    assert len(w) == 1 and abs(w[0]["start"] - 1.0) < 1e-6
+
+
+def test_waves_seam_on_caption_line():
+    seams = [{"time": 9.0, "line": "x", "marker": False}, {"time": 19.15, "line": "Stage two", "marker": True}]
+    secs = A.plan_waves(38.43, (22.0, 43.0), 1.5, seams)
+    assert len(secs) == 2 and all(s[1] == 43.0 for s in secs)
+    first_len = secs[0][1] - secs[0][0]
+    assert abs(first_len - (19.15 + 0.75)) < 0.05  # seam lands on "Stage two"
+
+
+def test_audible_region_skips_subbass_intro():
+    wins = [(t, (-45.0 if t < 20 else -20.0)) for t in range(0, 60, 2)]
+    assert A.audible_region(wins, 43) == (20, 43)
+
+
+def test_elevenlabs_brief_is_timed_to_turn(tmp_path):
+    (tmp_path / "c.srt").write_text(SRT)
+    moods = b.load_moods()
+    a = A.analyze(tmp_path / "c.srt", 20.0, "gita", "story", moods)
+    rec = b.recommend_music("gita", "story", "", 20, moods)
+    brief = A.elevenlabs_brief(a, moods, rec, rec)
+    assert "exactly 20 seconds" in brief["prompt"] and "0:11" in brief["prompt"] and "No vocals" in brief["prompt"]
+    assert sum(s["duration_ms"] for s in brief["composition_plan"]["sections"]) == pytest.approx(20000, abs=600)
+
+
+@needs_ffmpeg
+def test_auto_plan_end_to_end(workdir, monkeypatch, capsys):
+    _voice_reel(workdir / "reel.mp4", secs=20.0)
+    (workdir / "c.srt").write_text(SRT)
+    # tension track: 6 s sub-bass then audible pulse; solution track: audible tone
+    ff("-f", "lavfi", "-i", "sine=frequency=45:duration=6", "-f", "lavfi", "-i", "sine=frequency=500:duration=10",
+       "-filter_complex", "[0][1]concat=n=2:v=0:a=1", str(workdir / "tense.mp3"))
+    ff("-f", "lavfi", "-i", "sine=frequency=700:duration=30", str(workdir / "calm.mp3"))
+    moods = b.load_moods()
+    moods["library"] = [
+        {"path": "tense.mp3", "themes": ["gita"], "styles": ["story"], "role": "tension", "tense_until": 16},
+        {"path": "calm.mp3", "themes": ["gita"], "styles": ["story"], "role": "solution", "swell_at": 2}]
+    monkeypatch.setattr(b, "load_moods", lambda: moods)
+    answers(monkeypatch, "y")
+    out = workdir / "auto.json"
+    assert b.main(["auto", str(workdir / "reel.mp4"), "--captions", str(workdir / "c.srt"),
+                   "-o", str(out), "--name", "auto1"]) == 0
+    plan = json.loads(out.read_text())
+    assert plan["switch"]["at"] == pytest.approx(11.8, abs=0.05) and plan["switch"]["track_start"] == 2
+    assert all(sec[0] >= 6 for sec in plan["music"]["sections"])  # sub-bass intro cut away
+    assert plan["riser"]["end"] == plan["switch"]["at"]
+    warnings, d = b.validate(b.load_plan(out), TOOLS)
+    assert not [w for w in warnings if "opening is weak" in w]
+    assert {"music", "switch", "riser"} <= set(d["gain"])
+    answers(monkeypatch, "y")
+    assert b.main(["preview", str(out)]) == 0
+    prev = next((workdir / "exports" / "previews").glob("auto1-PREVIEW-*.mp4"))
+    assert stream_md5(workdir / "reel.mp4", "0:v") == stream_md5(prev, "0:v")
+    assert not (workdir / "exports" / "auto1.mp4").exists()  # a preview is never the export
+
+
 @needs_ffmpeg
 def test_track_end_loops_only_the_tense_section(workdir, monkeypatch, capsys):
     make_reel(workdir / "reel.mp4", secs=4.0)

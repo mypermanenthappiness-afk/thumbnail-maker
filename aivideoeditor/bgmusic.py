@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -31,7 +32,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 TOOL_DIR = Path(__file__).resolve().parent
 MOODS_FILE = TOOL_DIR / "moods.json"
@@ -50,6 +51,15 @@ DUCK_PRESETS = {  # sidechain compressor settings: how hard music dips under spe
     "medium": {"threshold": 0.03, "ratio": 8, "attack": 20, "release": 400},
     "strong": {"threshold": 0.02, "ratio": 14, "attack": 10, "release": 350},
 }
+
+# Loudness is judged in the band phone and laptop speakers can play: above
+# ~200 Hz. A bed that is mostly sub-bass measures fine full-band but sounds
+# like nothing on a phone (EP02, 2026-12-01: the Fire to Ocean opening).
+AUDIBLE_FILTER = "highpass=f=200:poles=2,highpass=f=200:poles=2"
+OPENING_SECONDS = 5.0
+# How far (LU) the music should sit under the reel's voice, measured in that
+# band. From mp's EP02 v4 trial (2026-12-01): story beds ~10 LU under the voice.
+BELOW_VOICE_LU = {"story": 10, "explainer": 11, "talking-head": 16, "montage": 4}
 
 
 class PlanError(Exception):
@@ -335,7 +345,7 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
             errors.append(f"music.file not found: {track}")
     try:
         for k, lo in (("volume_db", None), ("track_start", 0), ("track_end", 0), ("at", 0), ("until", 0), ("fade_in", 0), ("fade_out", 0)):
-            if k in m and m[k] is not None:
+            if k in m and m[k] is not None and not (k == "volume_db" and m[k] == "auto"):
                 _num(m[k], f"music.{k}", lo)
         if m.get("track_end") is not None and m["track_end"] <= m.get("track_start", 0):
             errors.append("music.track_end must be after music.track_start")
@@ -345,6 +355,33 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
             _num(plan["reel_volume_db"], "reel_volume_db")
     except PlanError as e:
         errors.append(str(e))
+    secs = m.get("sections")
+    if secs is not None:
+        ok = isinstance(secs, list) and secs and all(
+            isinstance(x, list) and len(x) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in x)
+            and 0 <= x[0] < x[1] for x in secs)
+        if not ok:
+            errors.append("music.sections must be a list of [start, end] pairs (track seconds), each end after its start")
+            secs = None
+        elif m.get("track_start", 0) or m.get("track_end") is not None:
+            errors.append("use either music.sections or music.track_start/track_end, not both")
+    rz = plan.get("riser")
+    if rz is not None:
+        if not isinstance(rz, dict) or "end" not in rz:
+            errors.append("riser needs 'end' (the time it peaks, usually the turn word)")
+            rz = None
+        else:
+            try:
+                _num(rz["end"], "riser.end", 0.5)
+                _num(rz.get("length", 3.0), "riser.length", 0.3)
+                if rz.get("volume_db", "auto") != "auto":
+                    _num(rz["volume_db"], "riser.volume_db")
+                if rz.get("length", 3.0) > rz["end"]:
+                    errors.append("riser.length is longer than the time before riser.end")
+            except PlanError as e:
+                errors.append(str(e))
+            if "file" in rz and not resolve(plan, rz["file"]).is_file():
+                errors.append(f"riser.file not found: {resolve(plan, rz['file'])}")
     duck = m.get("duck", "medium")
     if duck not in (False, *DUCK_PRESETS):
         errors.append(f"music.duck must be false or one of {list(DUCK_PRESETS)}")
@@ -363,7 +400,7 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
                 errors.append(f"switch.file not found: {swtrack}")
             try:
                 for k, lo in (("at", 0), ("track_start", 0), ("volume_db", None), ("crossfade", 0)):
-                    if k in sw and sw[k] is not None:
+                    if k in sw and sw[k] is not None and not (k == "volume_db" and sw[k] == "auto"):
                         _num(sw[k], f"switch.{k}", lo)
             except PlanError as e:
                 errors.append(str(e))
@@ -414,7 +451,7 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
                     lib = load_moods().get("library", [])
                 except (OSError, json.JSONDecodeError):
                     lib = []
-                for t in lib:
+                for t in ([] if m.get("sections") else lib):
                     if t.get("tense_until") and (TOOL_DIR / t["path"]).resolve() == track.resolve():
                         end = m.get("track_end") if m.get("track_end") is not None else tp["duration"]
                         ts0 = m.get("track_start", 0)
@@ -430,6 +467,11 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
             if te is not None and te > tp["duration"] + 0.05:
                 errors.append(f"music.track_end {te}s is past the end of the track ({tp['duration']}s)")
             avail = (min(te, tp["duration"]) if te is not None else tp["duration"]) - m.get("track_start", 0)
+            if secs:
+                bad = [x for x in secs if x[1] > tp["duration"] + 0.05]
+                if bad:
+                    errors.append(f"music.sections {bad} go past the end of the track ({tp['duration']}s)")
+                avail = sections_length(secs, m.get("section_crossfade", 1.5))
             if avail <= 0:
                 errors.append(f"music.track_start is past the end of the track ({tp['duration']}s)")
             elif avail < span - 0.05:
@@ -446,13 +488,152 @@ def validate(plan: dict, tools: Tools | None = None) -> tuple[list[str], dict]:
                 warnings.append("fade_in + fade_out is longer than the music span")
             if not rp["has_audio"]:
                 warnings.append("reel has no audio track; the music will be the only sound (ducking does nothing)")
-            elif m.get("volume_db", -18) > -6:
+            elif isinstance(m.get("volume_db", -18), (int, float)) and m.get("volume_db", -18) > -6:
                 warnings.append("music.volume_db above -6 dB will likely drown out speech")
             details.update(at=at, until=min(until, rp["duration"]), span=span)
+            if rz is not None and rz["end"] > rp["duration"] + 0.05:
+                errors.append(f"riser.end {rz['end']}s is past the end of the reel ({rp['duration']}s)")
+            if not errors:
+                check_loudness(plan, details, tools, warnings, errors)
 
     if errors:
         raise PlanError("plan has errors:\n  - " + "\n  - ".join(errors))
     return warnings, details
+
+
+def sections_length(secs: list, xf: float) -> float:
+    return sum(b - a for a, b in secs) - xf * (len(secs) - 1)
+
+
+def riser_source(length: float, cfg: dict, rate: int = 48000) -> str:
+    """An original riser built from maths: a rising chirp plus rising air noise."""
+    rs = load_moods().get("riser", {})
+    f0, f1 = cfg.get("f0", rs.get("f0", 180)), cfg.get("f1", rs.get("f1", 1400))
+    L = f"{length:.3f}"
+    expr = (f"pow(t/{L},2)*0.55*sin(2*PI*({f0}*t+({f1}-{f0})*t*t/(2*{L})))"
+            f"+pow(t/{L},2.5)*0.45*(2*random(0)-1)")
+    return f"aevalsrc=exprs='{expr}':s={rate}:d={L}"
+
+
+def _power_avg(parts: list[tuple[float, float | None]]) -> float | None:
+    tot = sum(w for w, v in parts if v is not None)
+    if not tot:
+        return None
+    return 10 * math.log10(sum(w * 10 ** (v / 10) for w, v in parts if v is not None) / tot)
+
+
+def measure_lufs(tools: Tools, path, start: float = 0.0, dur: float | None = None,
+                 audible: bool = False, lavfi: bool = False) -> float | None:
+    """Integrated loudness (LUFS) of a file's first audio stream, or None if silent.
+
+    audible=True measures only what phone/laptop speakers can play (above ~200 Hz).
+    """
+    cmd = [tools.ffmpeg, "-hide_banner", "-nostats", "-ss", f"{start:.3f}"]
+    if dur is not None:
+        cmd += ["-t", f"{max(dur, 0.5):.3f}"]
+    af = (AUDIBLE_FILTER + "," if audible else "") + "ebur128"
+    cmd += (["-f", "lavfi"] if lavfi else []) + ["-i", str(path), "-map", "0:a:0", "-af", af, "-f", "null", "-"]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    found = re.findall(r"^\s*I:\s+(-?[\d.]+) LUFS", res.stderr, re.M)
+    if not found:
+        return None
+    v = float(found[-1])
+    return None if v <= -69 else v
+
+
+def check_loudness(plan: dict, d: dict, tools: Tools, warnings: list[str], errors: list[str]) -> None:
+    """Measure each bed against the reel's voice in the phone-speaker band.
+
+    Resolves volume_db "auto", stores levels in d["loudness"] and the gains used
+    in d["gain"], and warns when a bed would be inaudible, too loud, has a weak
+    (sub-bass) opening, or jumps in level at the switch.
+    """
+    m, sw, rp = plan["music"], plan.get("switch"), d["reel"]
+    style = plan.get("style", "story")
+    gap = load_moods().get("styles", {}).get(style, {}).get("below_voice_lu", BELOW_VOICE_LU.get(style, 12))
+    voice = None
+    if rp["has_audio"]:
+        v = measure_lufs(tools, Path(rp["path"]), audible=True)
+        voice = None if v is None else v + plan.get("reel_volume_db", 0)
+    target = None if voice is None else voice - gap
+
+    m_end = m.get("track_end") if m.get("track_end") is not None else d["track"]["duration"]
+    beds = [("music", m.get("volume_db", -18), Path(d["track"]["path"]), m.get("track_start", 0),
+             min(d["span"], m_end - m.get("track_start", 0)))]
+    if d.get("switch"):
+        s = d["switch"]
+        beds.append(("switch", sw.get("volume_db", m.get("volume_db", -18)), Path(s["track"]["path"]),
+                     sw.get("track_start", 0), min(s["span"], s["track"]["duration"] - sw.get("track_start", 0))))
+
+    info: dict = {"voice_lufs": voice, "below_voice_target_lu": gap, "target_lufs": target, "beds": {}}
+    gains: dict = {}
+    for name, vol, path, ts, length in beds:
+        secs = m.get("sections") if name == "music" else None
+        if secs:
+            raw = _power_avg([(b - a, measure_lufs(tools, path, a, b - a, audible=True)) for a, b in secs])
+            ts, length = secs[0][0], min(length, sections_length(secs, m.get("section_crossfade", 1.5)))
+            open_len = min(OPENING_SECONDS, secs[0][1] - secs[0][0])
+        else:
+            raw = measure_lufs(tools, path, ts, length, audible=True)
+            open_len = min(OPENING_SECONDS, length)
+        raw_open = measure_lufs(tools, path, ts, open_len, audible=True)
+        raw_open_full = measure_lufs(tools, path, ts, open_len)
+        auto = vol == "auto"
+        if auto:
+            if target is None or raw is None:
+                errors.append(f"{name}.volume_db 'auto' needs a reel with voice and a track with audible sound")
+                continue
+            vol = round(max(-40.0, min(0.0, target - raw)) * 2) / 2
+        gains[name] = vol
+        level = None if raw is None else round(raw + vol, 1)
+        opening = None if raw_open is None else round(raw_open + vol, 1)
+        info["beds"][name] = {"volume_db": vol, "auto": auto, "level_lufs": level, "opening_lufs": opening,
+                              "below_voice_lu": None if (voice is None or level is None) else round(voice - level, 1)}
+        label = "music" if name == "music" else "switch bed"
+        if raw is None:
+            warnings.append(f"{label} has no sound above 200 Hz: it will be silent on phone speakers; pick another track")
+            continue
+        if voice is not None:
+            below = voice - level
+            if below > gap + 6:
+                warnings.append(f"{label} sits {below:.0f} LU under the voice on phone speakers (target ~{gap}); "
+                                f"it will be hard to hear. Raise volume_db or set it to \"auto\"")
+            elif below < gap - 6:
+                warnings.append(f"{label} sits only {below:.0f} LU under the voice (target ~{gap}); it may cover "
+                                f"the words. Lower volume_db or set it to \"auto\"")
+        weak = opening is None or level - opening > 6
+        if weak and not (name == "switch"):
+            subbass = raw_open is None or (raw_open_full is not None and raw_open_full - raw_open > 10)
+            gapo = "have no audible sound" if opening is None else f"are {level - opening:.0f} LU quieter than the rest"
+            warnings.append(
+                f"{label} opening is weak on phone speakers: its first {open_len:.0f} s {gapo}"
+                + (" (mostly sub-bass)" if subbass else "")
+                + ". Start later in the track (track_start) or edit the track; raising volume_db only adds boom")
+    if len(info["beds"]) == 2:
+        a, b = (info["beds"][k]["level_lufs"] for k in ("music", "switch"))
+        if a is not None and b is not None and abs(a - b) > 4:
+            warnings.append(f"the two beds differ by {abs(a - b):.0f} LU on phone speakers, so the level jumps at the "
+                            f"switch; set both volume_db to \"auto\" to match them")
+    rz = plan.get("riser")
+    if rz is not None:
+        L = rz.get("length", load_moods().get("riser", {}).get("length", 3.0))
+        if "file" in rz:
+            rraw = measure_lufs(tools, resolve(plan, rz["file"]), 0, L, audible=True)
+        else:
+            rraw = measure_lufs(tools, riser_source(L, rz), 0, None, audible=True, lavfi=True)
+        rvol = rz.get("volume_db", "auto")
+        above = load_moods().get("riser", {}).get("above_bed_lu", 3)
+        if rvol == "auto":
+            if target is None or rraw is None:
+                rvol = -24.0
+                warnings.append("riser volume could not be matched to the voice; using -24 dB")
+            else:
+                rvol = round(max(-40.0, min(0.0, target + above - rraw)) * 2) / 2
+        gains["riser"] = rvol
+        info["riser"] = {"end": rz["end"], "length": L, "volume_db": rvol, "auto": rz.get("volume_db", "auto") == "auto",
+                         "level_lufs": None if rraw is None else round(rraw + rvol, 1)}
+    d["loudness"] = info
+    d["gain"] = gains
 
 
 def review_report(plan: dict, warnings: list[str], d: dict) -> dict:
@@ -468,14 +649,18 @@ def review_report(plan: dict, warnings: list[str], d: dict) -> dict:
                  "reel_volume_db": plan.get("reel_volume_db", 0)},
         "music": {"file": tp.get("path"), "track_duration": tp.get("duration"),
                   "track_start": m.get("track_start", 0), "track_end": m.get("track_end"), "at": d.get("at"), "until": d.get("until"),
-                  "volume_db": m.get("volume_db", -18), "fade_in": m.get("fade_in", 1.0),
+                  "volume_db": d.get("gain", {}).get("music", m.get("volume_db", -18)), "fade_in": m.get("fade_in", 1.0),
                   "fade_out": d["switch"]["crossfade"] if d.get("switch") else m.get("fade_out", 2.0),
-                  "duck": m.get("duck", "medium"), "loop": m.get("loop", True)},
+                  "duck": m.get("duck", "medium"), "loop": m.get("loop", True),
+                  "section_crossfade": m.get("section_crossfade", 1.5)},
         "switch": ({"file": d["switch"]["track"].get("path"), "track_duration": d["switch"]["track"].get("duration"),
                     "at": d["switch"]["at"], "crossfade": d["switch"]["crossfade"],
                     "track_start": plan["switch"].get("track_start", 0),
-                    "volume_db": plan["switch"].get("volume_db", m.get("volume_db", -18)),
+                    "volume_db": d.get("gain", {}).get("switch", plan["switch"].get("volume_db", m.get("volume_db", -18))),
                     "loop": plan["switch"].get("loop", True)} if d.get("switch") else None),
+        "loudness": d.get("loudness"),
+        "sections": m.get("sections"),
+        "riser": plan.get("riser"),
         "output": str(output_path(plan)), "warnings": warnings,
     }
 
@@ -490,10 +675,31 @@ def print_review(r: dict) -> None:
     print(f"Music: {m['file']}  ({m['track_duration']}s)")
     print(f"       track from {m['track_start']}s" + (f" to {m['track_end']}s (this section loops)" if m.get("track_end") is not None else "") + f", placed at {m['at']}s-{m['until']}s of the reel, "
           f"{m['volume_db']} dB, fade in {m['fade_in']}s / out {m['fade_out']}s, duck={m['duck']}, loop={m['loop']}")
+    if r.get("sections"):
+        xs = ", ".join(f"{a:g}-{b:g}s" for a, b in r["sections"])
+        print(f"       cut from the track: {xs} (crossfade {r['music'].get('section_crossfade', 1.5)}s between cuts)")
     if r.get("switch"):
         s = r["switch"]
         print(f"Switch: at {s['at']}s crossfade {s['crossfade']}s into {s['file']}  ({s['track_duration']}s)")
         print(f"       track from {s['track_start']}s to the end of the reel, {s['volume_db']} dB, loop={s['loop']}")
+    ld = r.get("loudness")
+    if ld and ld.get("beds"):
+        if ld["voice_lufs"] is not None:
+            print(f"Loudness (phone-speaker band, above 200 Hz): voice {ld['voice_lufs']:.1f} LUFS, "
+                  f"music target ~{ld['below_voice_target_lu']} LU under it ({ld['target_lufs']:.1f})")
+        else:
+            print("Loudness (phone-speaker band, above 200 Hz): reel has no voice to compare with")
+        for k, b in ld["beds"].items():
+            vol = f"auto -> {b['volume_db']} dB" if b["auto"] else f"{b['volume_db']} dB"
+            lvl = "silent" if b["level_lufs"] is None else f"{b['level_lufs']:.1f} LUFS"
+            under = "" if b["below_voice_lu"] is None else f" ({b['below_voice_lu']:.1f} LU under voice)"
+            op = "silent" if b["opening_lufs"] is None else f"{b['opening_lufs']:.1f}"
+            print(f"       {k:6}: {vol}: {lvl}{under}; first {OPENING_SECONDS:.0f} s {op}")
+    if ld and ld.get("riser"):
+        rr = ld["riser"]
+        vol = f"auto -> {rr['volume_db']} dB" if rr["auto"] else f"{rr['volume_db']} dB"
+        lvl = "" if rr["level_lufs"] is None else f", {rr['level_lufs']:.1f} LUFS"
+        print(f"Riser: {rr['length']:g}s rising swell ending at {rr['end']}s, {vol}{lvl}")
     o = r["output"]
     print(f"Output: {o}" + ("  (EXISTS, export will ask before overwriting)" if Path(o).exists() else ""))
     for w in r["warnings"]:
@@ -564,47 +770,99 @@ def cmd_review(args) -> int:
 # FFmpeg command
 # --------------------------------------------------------------------------
 
+def _gain(d: dict, name: str, fallback) -> float:
+    g = d.get("gain", {}).get(name, fallback)
+    if g == "auto":
+        raise PlanError(f"{name}.volume_db 'auto' could not be resolved; run review to see why")
+    return g
+
+
 def build_command(plan: dict, d: dict, tools: Tools, out: Path) -> list[str]:
     m = plan["music"]
     rp = d["reel"]
     at, span = d["at"], d["span"]
     rate = rp.get("sample_rate", 48000) if rp["has_audio"] else 48000
     fin, fout = m.get("fade_in", 1.0), m.get("fade_out", 2.0)
-    ts = m.get("track_start", 0)
     delay_ms = int(round(at * 1000))
+    norm = f"aresample={rate},aformat=channel_layouts=stereo"
 
     cmd = [tools.ffmpeg, "-hide_banner", "-nostdin", "-n", "-i", str(resolve(plan, plan["reel"]))]
-    te = m.get("track_end")
-    if m.get("loop", True) and te is None:
-        cmd += ["-stream_loop", "-1"]
-    cmd += ["-i", str(resolve(plan, m["file"]))]
-    if d.get("switch"):
-        if plan["switch"].get("loop", True):
-            cmd += ["-stream_loop", "-1"]
-        cmd += ["-i", str(resolve(plan, plan["switch"]["file"]))]
+    parts: list[str] = []
+    nxt = 1  # next input index
 
+    # Bed 1: either one stretch of the track, or cuts stitched with crossfades.
+    secs = m.get("sections")
+    mfile = str(resolve(plan, m["file"]))
+    if secs:
+        xf = m.get("section_crossfade", 1.5)
+        seq = list(secs)
+        while m.get("loop", True) and sections_length(seq, xf) < span + 0.5:
+            seq += secs  # repeat the cuts if the bed must be longer than they are
+        labels = []
+        for a, b in seq:
+            cmd += ["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", mfile]
+            labels.append(f"c{nxt}")
+            parts.append(f"[{nxt}:a]{norm},asetpts=PTS-STARTPTS[c{nxt}]")
+            nxt += 1
+        cur = labels[0]
+        for k, lab in enumerate(labels[1:], 1):
+            parts.append(f"[{cur}][{lab}]acrossfade=d={xf}:c1=qsin:c2=qsin[x{k}]")
+            cur = f"x{k}"
+        head = f"[{cur}]atrim=0:{span:.3f},"
+    else:
+        te = m.get("track_end")
+        if m.get("loop", True) and te is None:
+            cmd += ["-stream_loop", "-1"]
+        cmd += ["-i", mfile]
+        ts = m.get("track_start", 0)
+        if te is not None:  # play only track_start-track_end, looping that section
+            head = (f"[{nxt}:a]{norm},atrim={ts}:{te:.3f},asetpts=PTS-STARTPTS,"
+                    + (f"aloop=loop=-1:size={int(round((te - ts) * rate))}," if m.get("loop", True) else "")
+                    + f"atrim=0:{span:.3f},")
+        else:
+            head = f"[{nxt}:a]{norm},atrim={ts}:{ts + span:.3f},"
+        nxt += 1
     swd = d.get("switch")
     if swd:
         fout = swd["crossfade"]  # the first bed fades out into the second
-    parts = [
-        (f"[1:a]aresample={rate},aformat=channel_layouts=stereo,atrim={ts}:{te:.3f},asetpts=PTS-STARTPTS,"
-         + (f"aloop=loop=-1:size={int(round((te - ts) * rate))}," if m.get("loop", True) else "")
-         + f"atrim=0:{span:.3f},asetpts=PTS-STARTPTS,"
-         if te is not None else
-         f"[1:a]aresample={rate},aformat=channel_layouts=stereo,atrim={ts}:{ts + span:.3f},asetpts=PTS-STARTPTS,")
-        + f"volume={m.get('volume_db', -18)}dB,afade=t=in:d={fin},afade=t=out:st={max(0, span - fout):.3f}:d={fout},"
-        f"adelay={delay_ms}|{delay_ms},apad" + ("[mus1]" if swd else "[mus]")
-    ]
+    parts.append(
+        head + f"asetpts=PTS-STARTPTS,volume={_gain(d, 'music', m.get('volume_db', -18))}dB,afade=t=in:d={fin},"
+        f"afade=t=out:st={max(0, span - fout):.3f}:d={fout},adelay={delay_ms}|{delay_ms},apad[mus1]")
+    beds = ["[mus1]"]
+
     if swd:
         sw = plan["switch"]
+        if sw.get("loop", True):
+            cmd += ["-stream_loop", "-1"]
+        cmd += ["-i", str(resolve(plan, sw["file"]))]
         s_ts, s_span, s_xf = sw.get("track_start", 0), swd["span"], swd["crossfade"]
         s_out = m.get("fade_out", 2.0)
         s_ms = int(round(swd["start"] * 1000))
         parts.append(
-            f"[2:a]aresample={rate},aformat=channel_layouts=stereo,atrim={s_ts}:{s_ts + s_span:.3f},asetpts=PTS-STARTPTS,"
-            f"volume={sw.get('volume_db', m.get('volume_db', -18))}dB,afade=t=in:d={s_xf},"
+            f"[{nxt}:a]{norm},atrim={s_ts}:{s_ts + s_span:.3f},asetpts=PTS-STARTPTS,"
+            f"volume={_gain(d, 'switch', sw.get('volume_db', m.get('volume_db', -18)))}dB,afade=t=in:d={s_xf},"
             f"afade=t=out:st={max(0, s_span - s_out):.3f}:d={s_out},adelay={s_ms}|{s_ms},apad[mus2]")
-        parts.append("[mus1][mus2]amix=inputs=2:duration=longest:normalize=0[mus]")
+        nxt += 1
+        beds.append("[mus2]")
+
+    rz = plan.get("riser")
+    if rz is not None:
+        L = rz.get("length", load_moods().get("riser", {}).get("length", 3.0))
+        r_ms = int(round(max(0.0, rz["end"] - L) * 1000))
+        if "file" in rz:
+            cmd += ["-i", str(resolve(plan, rz["file"]))]
+            rsrc = f"[{nxt}:a]{norm},atrim=0:{L:.3f},asetpts=PTS-STARTPTS"
+            nxt += 1
+        else:
+            rsrc = f"{riser_source(L, rz, rate)},{norm},highpass=f=150,lowpass=f=9000"
+        parts.append(f"{rsrc},afade=t=out:st={max(0, L - 0.06):.3f}:d=0.06,"
+                     f"volume={_gain(d, 'riser', rz.get('volume_db', -24))}dB,adelay={r_ms}|{r_ms},apad[rsr]")
+        beds.append("[rsr]")
+
+    if len(beds) > 1:
+        parts.append(f"{''.join(beds)}amix=inputs={len(beds)}:duration=longest:normalize=0[mus]")
+    else:
+        parts.append("[mus1]anull[mus]")
     if rp["has_audio"]:
         rv = plan.get("reel_volume_db", 0)
         gain = f",volume={rv}dB" if rv else ""
@@ -773,6 +1031,160 @@ def cmd_music(args) -> int:
 
 
 # --------------------------------------------------------------------------
+# Automatic: read captions -> meaning -> music plan, riser, ElevenLabs brief
+# --------------------------------------------------------------------------
+
+def _analysis(args, tools):
+    import analyze as A
+    reel = Path(args.reel).expanduser().resolve()
+    dur = probe(reel, tools)["duration"]
+    moods = load_moods()
+    a = A.analyze(Path(args.captions).expanduser().resolve(), dur, args.theme, args.style, moods, args.tempo)
+    rec_pre = recommend_music(args.theme, args.style, a["mood_text"]["before_turn"] or a["mood_text"]["all"], dur, moods)
+    rec_post = recommend_music(args.theme, args.style, a["mood_text"]["after_turn"], dur, moods)
+    brief = A.elevenlabs_brief(a, moods, rec_pre, rec_post)
+    return A, reel, dur, moods, a, rec_pre, rec_post, brief
+
+
+def _print_analysis(a: dict, rec_pre: dict, rec_post: dict) -> None:
+    print(f"Captions: {a['captions']}  ({a['duration']:.1f}s reel)")
+    for l in a["lines"]:
+        tags = ",".join(t for t in l["tags"]) or "-"
+        print(f"  {l['start']:6.2f}s  {tags:26.26}  {l['text'][:80]}")
+    print(f"Shape: {a['shape']}")
+    if a["turn"]:
+        t = a["turn"]
+        print(f"Turn: {t['time']}s on \"{t['phrase'] or t['line']}\"  (line: {t['line'][:70]})")
+    if a["cta_start"]:
+        print(f"Call to action from {a['cta_start']:.2f}s")
+    pre = ", ".join(m["name"] for m in rec_pre["moods"])
+    post = ", ".join(m["name"] for m in rec_post["moods"])
+    print(f"Mood before the turn: {pre}" if a["turn"] else f"Mood: {post}")
+    if a["turn"]:
+        print(f"Mood after the turn:  {post}")
+
+
+def build_auto_plan(args, tools) -> tuple[dict, list[str], dict, dict]:
+    A, reel, dur, moods, a, rec_pre, rec_post, brief = _analysis(args, tools)
+    out = Path(args.output).expanduser().resolve()
+
+    def rel(p: Path) -> str:
+        try:
+            return os.path.relpath(p, out.parent)
+        except ValueError:
+            return str(p)
+
+    st = moods["styles"].get(args.style, {})
+    duck = st.get("duck") if isinstance(st.get("duck"), str) else ("medium" if st.get("duck", True) else False)
+    why: list[str] = []
+    solution = A.pick_track(moods, "solution", args.theme, args.style, TOOL_DIR)
+    tension = A.pick_track(moods, "tension", args.theme, args.style, TOOL_DIR)
+    if solution is None:
+        raise PlanError(f"no 'solution' track in moods.json library for theme {args.theme}, style {args.style}")
+    plan = {"version": PLAN_VERSION, "name": args.name, "theme": args.theme, "style": args.style,
+            "mood": "; ".join(m["name"] for m in (rec_pre if a["turn"] else rec_post)["moods"]),
+            "reel": rel(reel), "output_dir": "exports", "reel_volume_db": 0}
+    turn = a["turn"]
+    if turn and tension:
+        t = turn["time"]
+        tpath = (TOOL_DIR / tension["path"]).resolve()
+        tdur = probe(tpath, tools)["duration"]
+        until = tension.get("tense_until")
+        wins = A.audible_windows(lambda p, s0, d0: measure_lufs(tools, p, s0, d0, audible=True), tpath,
+                                 min(tdur, until or tdur))
+        region = A.audible_region(wins, until) or (0.0, until or tdur)
+        xf = 1.5
+        sections = A.plan_waves(t, region, xf, [x for x in a["seams"] if x["time"] < t - 3])
+        plan["music"] = {"file": rel(tpath), "sections": sections, "section_crossfade": xf, "at": 0, "until": None,
+                         "volume_db": "auto", "fade_in": 1.5, "fade_out": 2.5, "duck": duck, "loop": True}
+        plan["switch"] = {"file": rel((TOOL_DIR / solution["path"]).resolve()), "at": t, "crossfade": 1.5,
+                          "volume_db": "auto", "track_start": solution.get("swell_at", 0), "loop": True}
+        why.append(f"Problem -> solution reel: tense bed under the problem, switch on \"{turn['phrase'] or turn['line']}\" at {t}s.")
+        why.append(f"Tension bed cut to its phone-audible part ({region[0]:g}-{region[1]:g}s of the track): "
+                   + " then ".join(f"{a0:g}-{b0:g}s" for a0, b0 in sections)
+                   + (" as rising waves, seams on caption lines." if len(sections) > 1 else "."))
+        if solution.get("swell_at"):
+            why.append(f"Solution bed starts at {solution['swell_at']}s of its track so its swell lands on the turn.")
+        if not args.no_riser:
+            L = min(moods.get("riser", {}).get("length", 3.0), max(1.0, t - 1.0))
+            plan["riser"] = {"end": t, "length": L, "volume_db": "auto"}
+            why.append(f"{L:g}s riser peaks on the turn word.")
+    else:
+        plan["music"] = {"file": rel((TOOL_DIR / solution["path"]).resolve()), "track_start": 0, "at": 0, "until": None,
+                         "volume_db": "auto", "fade_in": 1.5, "fade_out": 2.5, "duck": duck, "loop": True}
+        why.append("Calm reel (no clear turn found): one steady bed from the first frame (house style)."
+                   if not turn else "Turn found but no tension track in the library: one steady bed.")
+    why.append("Every level is 'auto': about "
+               f"{st.get('below_voice_lu', BELOW_VOICE_LU.get(args.style, 10))} LU under the voice on phone speakers.")
+    plan["notes"] = " ".join(why) + " Made by `bgmusic.py auto` from the captions; check the turn time before previewing."
+    return plan, why, a, {"pre": rec_pre, "post": rec_post, "brief": brief}
+
+
+def cmd_analyze(args) -> int:
+    tools = require_tools()
+    _, _, _, _, a, rec_pre, rec_post, brief = _analysis(args, tools)
+    if args.json:
+        print(json.dumps({"analysis": a, "elevenlabs": brief}, indent=2, default=str))
+    else:
+        _print_analysis(a, rec_pre, rec_post)
+        print("\nElevenLabs Music prompt for a brand-new track (draft; paste it yourself, nothing is sent):\n")
+        print(brief["prompt"])
+        print("\nSection plan (if your ElevenLabs Music screen accepts a composition plan):")
+        print(json.dumps(brief["composition_plan"], indent=2))
+    if args.save_prompt:
+        text = brief["prompt"] + "\n\n" + json.dumps(brief["composition_plan"], indent=2) + "\n"
+        write_text(Path(args.save_prompt), text, "ElevenLabs prompt draft", args.dry_run)
+    return 0
+
+
+def cmd_auto(args) -> int:
+    tools = require_tools()
+    plan, why, a, recs = build_auto_plan(args, tools)
+    _print_analysis(a, recs["pre"], recs["post"])
+    print("\nDecisions:")
+    for w in why:
+        print(" -", w)
+    text = json.dumps(plan, indent=2) + "\n"
+    print("\nPlan:\n" + text)
+    if write_text(Path(args.output), text, "music plan", args.dry_run):
+        print("Next: bgmusic.py review", args.output, " then  bgmusic.py preview", args.output)
+    print("\nOr make a brand-new track: bgmusic.py analyze --reel ... --captions ... prints the ElevenLabs prompt.")
+    return 0
+
+
+def cmd_preview(args) -> int:
+    tools = require_tools()
+    plan = load_plan(Path(args.plan))
+    warnings, d = validate(plan, tools)
+    report = review_report(plan, warnings, d)
+    print_review(report)
+    reel = resolve(plan, plan["reel"])
+    out_dir = Path(args.to).expanduser() if args.to else resolve(plan, plan.get("output_dir", "exports")) / "previews"
+    tag = "MUSIC-ONLY" if args.music_only else "PREVIEW"
+    out = (out_dir / f"{plan['name']}-{tag}-{report['plan_hash']}{reel.suffix.lower() or '.mp4'}").resolve()
+    if args.music_only:
+        plan = {**plan, "reel_volume_db": -90}  # levels were already set from the real voice above
+    cmd = build_command(plan, d, tools, out)
+    if args.dry_run:
+        print("\n" + shlex.join(cmd))
+        guard_write(out, "preview", dry_run=True)
+        return 0
+    guard_write(out, f"preview (plan {report['plan_hash']}; not the export)", dry_run=False)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.stem + ".partial" + out.suffix)
+    tmp.unlink(missing_ok=True)
+    cmd[-1] = str(tmp)
+    res = subprocess.run(cmd)
+    if res.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        print(f"FFmpeg failed (exit {res.returncode}). Nothing was written.")
+        return res.returncode
+    os.replace(tmp, out)
+    print(f"preview written: {out}\nListen, then export with: bgmusic.py export {args.plan} --expect-hash {report['plan_hash']}")
+    return 0
+
+
+# --------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------
 
@@ -811,6 +1223,33 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--show-command", action="store_true")
     s.add_argument("--expect-hash", help="refuse to export if the plan changed since this review hash")
     s.set_defaults(func=cmd_export)
+
+    for name, helptext in (("analyze", "read the captions: meaning, turn, moods, and an ElevenLabs prompt for a new track"),
+                           ("auto", "read the captions and write a full music plan (cuts, switch, riser, auto levels)")):
+        s = sub.add_parser(name, help=helptext)
+        s.add_argument("reel" if name == "auto" else "--reel", help="the finished reel (left untouched)",
+                       **({} if name == "auto" else {"required": True}))
+        s.add_argument("--captions", required=True, help="captions .srt, or a words .json (ElevenLabs alignment)")
+        s.add_argument("--tempo", type=float, default=1.0, help="words .json only: voice speed-up applied after alignment")
+        s.add_argument("--theme", default="gita", help="gita, tao, buddhism or general")
+        s.add_argument("--style", default="story", choices=STYLES)
+        s.add_argument("--dry-run", action="store_true")
+        if name == "analyze":
+            s.add_argument("--json", action="store_true")
+            s.add_argument("--save-prompt", help="write the ElevenLabs prompt + section plan to this file (asks first)")
+            s.set_defaults(func=cmd_analyze)
+        else:
+            s.add_argument("-o", "--output", required=True, help="plan file to write, e.g. projects/ep03/music.json")
+            s.add_argument("--name", required=True, help="output file name, e.g. ep03-music")
+            s.add_argument("--no-riser", action="store_true", help="don't add a riser before the turn")
+            s.set_defaults(func=cmd_auto)
+
+    s = sub.add_parser("preview", help="render a listen-first preview (asks first; not the export)")
+    s.add_argument("plan")
+    s.add_argument("--to", help="folder for the preview (default: <output_dir>/previews)")
+    s.add_argument("--music-only", action="store_true", help="mute the reel's voice to check the music bed alone")
+    s.add_argument("--dry-run", action="store_true")
+    s.set_defaults(func=cmd_preview)
 
     s = sub.add_parser("music", help="music-mood recommendations and ElevenLabs prompt drafts")
     s.add_argument("action", choices=["suggest", "prompt"])
