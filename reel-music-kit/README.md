@@ -1,4 +1,4 @@
-# aivideoeditor: background music for finished reels
+# reel-music-kit: background music for finished reels
 
 `bgmusic.py` adds background music to a reel that's already edited, and
 changes nothing else. Editing the reel itself (cuts, captions, framing, 9:16
@@ -28,7 +28,7 @@ only catches peaks the music would push over. The mix is saved as AAC.
 
 ```sh
 brew install ffmpeg python@3.12           # skip what you already have
-cd /path/to/thumbnail-maker/aivideoeditor
+cd /path/to/thumbnail-maker/reel-music-kit
 python3 bgmusic.py doctor
 ```
 
@@ -180,7 +180,7 @@ commercial use before you monetise.
 ## Folder layout
 
 ```
-aivideoeditor/
+reel-music-kit/
   bgmusic.py               the CLI (standard library only)
   analyze.py               reads captions: meaning, turn, cuts, ElevenLabs brief
   moods.json               music-mood rules + track library

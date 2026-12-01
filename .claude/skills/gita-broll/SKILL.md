@@ -98,4 +98,4 @@ For a shorter reel (~60 s), still put the turn at 0:28–0:36. The fade-out cove
 
 For problem → solution reels whose turn can't land at 0:28–0:36, use the reel-music skill's **Style 2 switch**
 (a tense bed, then the bansuri starting at track 0:28 on the solution line). On a finished reel, apply the
-music with `aivideoeditor/bgmusic.py`, using the `ep02-lock` values from `aivideoeditor/moods.json`.
+music with `reel-music-kit/bgmusic.py`, using the `ep02-lock` values from `reel-music-kit/moods.json`.

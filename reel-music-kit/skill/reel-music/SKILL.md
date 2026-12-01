@@ -5,7 +5,7 @@ description: Add background music to a finished reel automatically from its capt
 
 # Reel background music (local, reviewable)
 
-All work goes through `bgmusic.py` in the `aivideoeditor` folder.
+All work goes through `bgmusic.py` in the `reel-music-kit` folder.
 
 ## Scope: music only
 
@@ -20,8 +20,8 @@ All work goes through `bgmusic.py` in the `aivideoeditor` folder.
 
 ## Hard rules
 
-1. **Stay inside `aivideoeditor/`.** Plans, prompts and exports go in
-   `aivideoeditor/projects/<episode>/`. Reading the reel from elsewhere is
+1. **Stay inside `reel-music-kit/`.** Plans, prompts and exports go in
+   `reel-music-kit/projects/<episode>/`. Reading the reel from elsewhere is
    fine. Writing, moving or deleting anything outside the folder needs the
    user's explicit approval first, every time. Never overwrite the source reel
    (the tool refuses to).

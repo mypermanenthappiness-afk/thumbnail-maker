@@ -242,18 +242,18 @@ def guard_write(path: Path, what: str, dry_run: bool) -> bool:
 
     Always asks before writing. Asks a second, separate question before
     overwriting an existing file, and another before writing outside the
-    aivideoeditor folder. In dry-run mode, reports and returns False.
+    reel-music-kit folder. In dry-run mode, reports and returns False.
     """
     path = path.resolve()
     exists = path.exists()
     outside = not _is_within(path, TOOL_DIR)
     if dry_run:
         note = " (would OVERWRITE existing file)" if exists else ""
-        note += " (outside the aivideoeditor folder)" if outside else ""
+        note += " (outside the reel-music-kit folder)" if outside else ""
         print(f"[dry-run] would write {what}: {path}{note}")
         return False
-    if outside and not confirm(f"{path} is outside the aivideoeditor folder. Write there anyway?"):
-        raise Aborted(f"not writing outside aivideoeditor: {path}")
+    if outside and not confirm(f"{path} is outside the reel-music-kit folder. Write there anyway?"):
+        raise Aborted(f"not writing outside reel-music-kit: {path}")
     if not confirm(f"Write {what} to {path}?"):
         raise Aborted(f"skipped {what}")
     if exists and not confirm(f"{path} already exists. OVERWRITE it?"):
@@ -953,7 +953,7 @@ def recommend_music(theme: str, style: str, text: str, duration: float | None, m
     picks = [n for _, n in scored[:3]] or th["preferred_moods"][:3]
     st = moods["styles"].get(style, moods["styles"]["story"])
     library = [t for t in moods.get("library", []) if theme in t.get("themes", []) and style in t.get("styles", STYLES)]
-    # Library paths in moods.json are relative to the aivideoeditor folder.
+    # Library paths in moods.json are relative to the reel-music-kit folder.
     return {
         "theme": theme, "style": style, "duration": duration,
         "moods": [{"name": n, **{k: moods["moods"][n][k] for k in ("description", "instruments", "bpm")}} for n in picks],

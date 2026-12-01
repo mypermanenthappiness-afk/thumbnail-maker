@@ -334,7 +334,7 @@
         "85-89s": "breathes out: memorable line almost alone",
         "89s+": "soft loop restart: call to action"
       },
-      "note": "Path is relative to aivideoeditor/; from a plan in projects/<ep>/ use ../../../gita-reels/music/gita-bansuri-89s.mp3"
+      "note": "Path is relative to reel-music-kit/; from a plan in projects/<ep>/ use ../../../gita-reels/music/gita-bansuri-89s.mp3"
     }
   },
   "meaning": {
