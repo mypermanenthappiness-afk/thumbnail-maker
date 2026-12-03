@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "ep02-desire-to-peace-bansuri",
+  "theme": "gita",
+  "style": "story",
+  "mood": "restless desire becomes peace; Krishna turning point; Gita 2.70",
+  "reel": "ep02-voice-only.mp4",
+  "output_dir": "exports",
+  "reel_volume_db": 0,
+  "music": {
+    "file": "../../../gita-reels/music/gita-bansuri-89s.mp3",
+    "track_start": 0,
+    "at": 0,
+    "until": null,
+    "volume_db": -16,
+    "fade_in": 1.5,
+    "fade_out": 2.5,
+    "duck": false,
+    "loop": true
+  },
+  "notes": "House style: bansuri bed from the first frame, as in the original EP02 mix. Only the music is edited; video and captions are copied untouched. Approved by mp 2026-11-30."
+}

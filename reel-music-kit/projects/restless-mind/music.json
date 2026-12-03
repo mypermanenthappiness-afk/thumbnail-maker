@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "restless-mind-v8-bansuri",
+  "theme": "gita",
+  "style": "story",
+  "mood": "restless mind, past and future, Krishna's practice and detachment (Gita 6.35), calm awareness",
+  "reel": "restless_mind_v8_preview720.mp4",
+  "output_dir": "exports",
+  "reel_volume_db": 0,
+  "music": {
+    "file": "../../../gita-reels/music/gita-bansuri-89s.mp3",
+    "track_start": 0,
+    "at": 0,
+    "until": null,
+    "volume_db": -16,
+    "fade_in": 1.5,
+    "fade_out": 2.5,
+    "duck": false,
+    "loop": true
+  },
+  "notes": "Sample edit, house style. The reel already has a quiet drone bed (about -30 dB, centred on A/D); the bansuri is in a compatible key and is layered on top. Only the music is edited."
+}

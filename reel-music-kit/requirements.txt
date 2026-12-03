@@ -1,0 +1,7 @@
+# Runtime: bgmusic.py uses only the Python standard library (Python >= 3.10).
+# There is nothing to pip install to run it.
+#
+# System tools (install with Homebrew on the Mac mini; checked by `bgmusic.py doctor`):
+#   ffmpeg  >= 6.0   (includes ffprobe)
+#
+# Tested in development with: Python 3.13.18, FFmpeg 6.1.1.

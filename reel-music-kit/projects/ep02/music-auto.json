@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "name": "ep02-auto",
+  "theme": "gita",
+  "style": "story",
+  "mood": "inner-conflict; devotional-calm; awakening",
+  "reel": "ep02-voice-only.mp4",
+  "output_dir": "exports",
+  "reel_volume_db": 0,
+  "music": {
+    "file": "../../../gita-reels/music/ep02-fire-to-ocean-85s.mp3",
+    "sections": [
+      [
+        23.1,
+        43
+      ],
+      [
+        22.97,
+        43
+      ]
+    ],
+    "section_crossfade": 1.5,
+    "at": 0,
+    "until": null,
+    "volume_db": "auto",
+    "fade_in": 1.5,
+    "fade_out": 2.5,
+    "duck": false,
+    "loop": true
+  },
+  "switch": {
+    "file": "../../../gita-reels/music/gita-bansuri-89s.mp3",
+    "at": 38.43,
+    "crossfade": 1.5,
+    "volume_db": "auto",
+    "track_start": 28,
+    "loop": true
+  },
+  "riser": {
+    "end": 38.43,
+    "length": 3.0,
+    "volume_db": "auto"
+  },
+  "notes": "Problem -> solution reel: tense bed under the problem, switch on \"that question is the door\" at 38.43s. Tension bed cut to its phone-audible part (22-43s of the track): 23.1-43s then 22.97-43s as rising waves, seams on caption lines. Solution bed starts at 28s of its track so its swell lands on the turn. 3s riser peaks on the turn word. Every level is 'auto': about 10 LU under the voice on phone speakers. Made by `bgmusic.py auto` from the captions; check the turn time before previewing."
+}

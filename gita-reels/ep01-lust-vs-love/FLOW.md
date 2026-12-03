@@ -89,7 +89,7 @@ Black screen, small golden peacock feather, text: **Follow for one Gita verse, o
 
 ## Edit in CapCut (free)
 1. Import the 11 clips in order. Trim each to ~8 sec (keep the best 7–8 sec).
-2. Lower Veo's own background sound to ~40% and add `assets/audio/music-bansuri-89s.mp3` under everything at ~30%. Let the music go **silent at 0:31** (after the phone throw) so the flute in Clip 5 hits hard.
+2. Lower Veo's own background sound to ~40% and add `../music/gita-bansuri-89s.mp3` under everything at ~30%. Let the music go **silent at 0:31** (after the phone throw) so the flute in Clip 5 hits hard.
 3. Captions: Auto-captions → bold white sans-serif, soft shadow, center-lower third. Add the extra on-screen text marked above.
 4. Export **1080×1920, 30 fps**. Cover: see KIT.md §6.
 5. Upload with the titles/captions/hashtags in KIT.md §7, and turn on the **AI-generated** label.

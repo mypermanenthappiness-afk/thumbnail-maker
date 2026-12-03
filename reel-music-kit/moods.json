@@ -1,0 +1,469 @@
+{
+  "_about": "Music-mood rules for bgmusic.py. Edit freely; paths in library are relative to this folder.",
+  "themes": {
+    "gita": {
+      "preferred_moods": [
+        "devotional-calm",
+        "inner-conflict",
+        "awakening",
+        "hopeful-resolve"
+      ],
+      "palette": "Indian classical colour: bansuri lead, soft tanpura drone, light tabla or none"
+    },
+    "tao": {
+      "preferred_moods": [
+        "flowing-stillness",
+        "devotional-calm",
+        "awakening"
+      ],
+      "palette": "East Asian colour: guzheng or xiao flute, soft wind textures, sparse"
+    },
+    "buddhism": {
+      "preferred_moods": [
+        "meditative",
+        "flowing-stillness",
+        "hopeful-resolve"
+      ],
+      "palette": "Himalayan colour: singing bowls, soft low strings, airy pads"
+    },
+    "general": {
+      "preferred_moods": [
+        "hopeful-resolve",
+        "reflective-piano",
+        "inner-conflict"
+      ],
+      "palette": "Neutral cinematic colour: piano, warm strings, soft pads"
+    }
+  },
+  "styles": {
+    "story": {
+      "volume_db": -16,
+      "duck": false,
+      "note": "Animated story (house style from the EP02 original mix): music from the first frame, 1.5 s fade in, 2.5 s fade out, steady bed, no ducking, loop to the end.",
+      "below_voice_lu": 10
+    },
+    "talking-head": {
+      "volume_db": -24,
+      "duck": "light",
+      "note": "Talking head: quiet, steady bed from the first frame, light ducking; no melody changes mid-sentence.",
+      "below_voice_lu": 16
+    },
+    "explainer": {
+      "volume_db": -16,
+      "duck": false,
+      "note": "Explainer (house style): steady bed from the first frame, no ducking; avoid builds that compete with the point.",
+      "below_voice_lu": 11
+    },
+    "montage": {
+      "volume_db": -10,
+      "duck": false,
+      "note": "Montage without speech: music leads, cut on the beat.",
+      "below_voice_lu": 4
+    }
+  },
+  "moods": {
+    "devotional-calm": {
+      "description": "warm, peaceful, devotional calm",
+      "instruments": [
+        "bansuri flute",
+        "tanpura drone",
+        "soft strings"
+      ],
+      "bpm": [
+        60,
+        72
+      ],
+      "keywords": [
+        "krishna",
+        "peace",
+        "calm",
+        "devotion",
+        "love",
+        "gita",
+        "verse",
+        "faith",
+        "surrender"
+      ],
+      "good_for": [
+        "story",
+        "talking-head",
+        "explainer"
+      ]
+    },
+    "inner-conflict": {
+      "description": "tense, restless inner conflict",
+      "instruments": [
+        "low cello",
+        "pulsing synth bass",
+        "heartbeat-like frame drum"
+      ],
+      "bpm": [
+        70,
+        90
+      ],
+      "keywords": [
+        "anger",
+        "lust",
+        "fear",
+        "conflict",
+        "jealous",
+        "night",
+        "phone",
+        "restless",
+        "doubt",
+        "attachment",
+        "ego"
+      ],
+      "good_for": [
+        "story"
+      ]
+    },
+    "awakening": {
+      "description": "luminous awakening, a quiet moment of realisation",
+      "instruments": [
+        "solo flute note",
+        "shimmering pads",
+        "soft bells"
+      ],
+      "bpm": [
+        60,
+        76
+      ],
+      "keywords": [
+        "realise",
+        "realize",
+        "truth",
+        "twist",
+        "light",
+        "awaken",
+        "wisdom",
+        "answer",
+        "feather"
+      ],
+      "good_for": [
+        "story",
+        "explainer"
+      ]
+    },
+    "hopeful-resolve": {
+      "description": "gentle, hopeful resolution",
+      "instruments": [
+        "warm piano",
+        "light strings",
+        "bansuri flute"
+      ],
+      "bpm": [
+        72,
+        88
+      ],
+      "keywords": [
+        "hope",
+        "sorry",
+        "kind",
+        "resolve",
+        "change",
+        "better",
+        "growth",
+        "discipline",
+        "morning"
+      ],
+      "good_for": [
+        "story",
+        "talking-head",
+        "explainer"
+      ]
+    },
+    "meditative": {
+      "description": "slow, spacious, meditative stillness",
+      "instruments": [
+        "singing bowls",
+        "airy pad",
+        "low drone"
+      ],
+      "bpm": [
+        50,
+        64
+      ],
+      "keywords": [
+        "breath",
+        "meditate",
+        "mindful",
+        "present",
+        "silence",
+        "suffering",
+        "buddha",
+        "dharma"
+      ],
+      "good_for": [
+        "talking-head",
+        "explainer",
+        "story"
+      ]
+    },
+    "flowing-stillness": {
+      "description": "soft, flowing, water-like stillness",
+      "instruments": [
+        "guzheng",
+        "xiao flute",
+        "gentle wind texture"
+      ],
+      "bpm": [
+        56,
+        70
+      ],
+      "keywords": [
+        "tao",
+        "flow",
+        "water",
+        "nature",
+        "effortless",
+        "wu",
+        "balance",
+        "yin",
+        "yang"
+      ],
+      "good_for": [
+        "story",
+        "talking-head",
+        "explainer"
+      ]
+    },
+    "reflective-piano": {
+      "description": "reflective, intimate solo-piano mood",
+      "instruments": [
+        "felt piano",
+        "soft room ambience"
+      ],
+      "bpm": [
+        64,
+        80
+      ],
+      "keywords": [
+        "memory",
+        "lonely",
+        "reflect",
+        "regret",
+        "past",
+        "letter"
+      ],
+      "good_for": [
+        "talking-head",
+        "explainer",
+        "story"
+      ]
+    }
+  },
+  "library": [
+    {
+      "path": "../gita-reels/music/gita-bansuri-89s.mp3",
+      "themes": [
+        "gita"
+      ],
+      "styles": [
+        "story",
+        "explainer"
+      ],
+      "note": "Default bed for Gita-message reels (ElevenLabs Music, made at mp's request). 89 s. Biggest flute swell at 0:36 of the track.",
+      "role": "solution",
+      "swell_at": 28
+    },
+    {
+      "path": "../gita-reels/music/talking-head-tanpura-sunrise-118s.mp3",
+      "themes": [
+        "gita"
+      ],
+      "styles": [
+        "talking-head"
+      ],
+      "note": "Calm tanpura/sitar bed for talking head + Gita (vidIQ music generator, royalty-free). 118 s.",
+      "role": "solution"
+    },
+    {
+      "path": "../gita-reels/music/talking-head-lofi-dharma-115s.mp3",
+      "themes": [
+        "gita",
+        "general"
+      ],
+      "styles": [
+        "talking-head",
+        "explainer"
+      ],
+      "note": "Lo-fi piano + soft tabla bed for practical talking-head topics (vidIQ music generator, royalty-free). 115 s. Beat drops out 0:48-1:09.",
+      "role": "solution"
+    },
+    {
+      "path": "../gita-reels/music/ep02-fire-to-ocean-85s.mp3",
+      "themes": [
+        "gita"
+      ],
+      "styles": [
+        "story"
+      ],
+      "note": "Scored for EP02 'Desire to Peace' (ElevenLabs Music v2.5, made by mp 2026-11-30). 85 s: dark fire/pulse 0-43, hush ~45, full warm entry 0:54, natural fade 80-84. As a tension bed: use 0:00-0:43 (dark fire/heartbeat/neon pulse); switch before ~0:43.",
+      "role": "tension",
+      "tense_until": 43
+    }
+  ],
+  "combos": {
+    "tension-to-solution": {
+      "about": "Style 2 (see skill/reel-music/SKILL.md): tense bed under the problem, crossfade to the solution bed on the first word of the solution line.",
+      "tension": "role 'tension' tracks, mood inner-conflict",
+      "solution": "role 'solution' tracks; default gita-bansuri-89s for Gita reels",
+      "crossfade": 1.5,
+      "use_when": "script has a clear problem -> solution turn (Krishna appears, the verse, 'here's what to do')"
+    }
+  },
+  "presets": {
+    "ep02-lock": {
+      "about": "mp's locked Gita-message music (EP02 'The Fire You Fought Was Never Your Enemy'). Copy into a plan's 'music' block as-is.",
+      "music": {
+        "file": "../gita-reels/music/gita-bansuri-89s.mp3",
+        "track_start": 0,
+        "at": 0,
+        "until": null,
+        "volume_db": -16,
+        "fade_in": 1.5,
+        "fade_out": 2.5,
+        "duck": false,
+        "loop": true
+      },
+      "timeline": {
+        "0-27s": "soft sparse flute/pad: hook + problem",
+        "28-36s": "flute swell (peak 36s): turning point, Krishna appears",
+        "37-84s": "full warm sustained: the answer, verse, practices",
+        "85-89s": "breathes out: memorable line almost alone",
+        "89s+": "soft loop restart: call to action"
+      },
+      "note": "Path is relative to reel-music-kit/; from a plan in projects/<ep>/ use ../../../gita-reels/music/gita-bansuri-89s.mp3"
+    }
+  },
+  "meaning": {
+    "_about": "Keyword lexicon used to read captions. Phrases are matched as whole words, case-insensitive. Edit freely.",
+    "problem": [
+      "empty",
+      "restless",
+      "anger",
+      "angry",
+      "fear",
+      "afraid",
+      "craving",
+      "chase",
+      "chasing",
+      "fighting",
+      "lust",
+      "alone",
+      "lonely",
+      "pain",
+      "hurt",
+      "struggle",
+      "addicted",
+      "addiction",
+      "scroll",
+      "thirst",
+      "fades",
+      "worn out",
+      "stress",
+      "anxious",
+      "anxiety",
+      "jealous",
+      "why do i",
+      "can't stop",
+      "overthinking",
+      "tired",
+      "broken",
+      "itch",
+      "heat",
+      "treadmill",
+      "hit",
+      "repeat",
+      "shuts down",
+      "yelling",
+      "tense"
+    ],
+    "turn": [
+      "that question is the door",
+      "is the door",
+      "here's what to do",
+      "here is what to do",
+      "the answer",
+      "krishna says",
+      "krishna said",
+      "krishna explained",
+      "krishna explains",
+      "the gita says",
+      "but here's the truth",
+      "here's the truth",
+      "the secret",
+      "turns inward",
+      "what if",
+      "here are three",
+      "here are 3",
+      "instead",
+      "the truth is",
+      "it was never your enemy",
+      "there is another way",
+      "listen"
+    ],
+    "teaching": [
+      "watch",
+      "breathe",
+      "breathing",
+      "breath",
+      "calm",
+      "peace",
+      "still",
+      "love",
+      "give",
+      "giver",
+      "understand",
+      "ocean",
+      "light",
+      "fuel",
+      "rise",
+      "practice",
+      "sleep",
+      "create",
+      "witness",
+      "notice",
+      "slow",
+      "quiet",
+      "accept",
+      "let go",
+      "connection",
+      "kind",
+      "gently"
+    ],
+    "verse": [
+      "gita",
+      "bhagavad",
+      "verse",
+      "chapter",
+      "krishna",
+      "sanskrit",
+      "arjuna",
+      "upanishad",
+      "dharma"
+    ],
+    "cta": [
+      "follow",
+      "send this",
+      "share this",
+      "comment",
+      "which stage",
+      "save this",
+      "subscribe",
+      "link in bio",
+      "tag someone",
+      "be honest",
+      "let me know",
+      "send it"
+    ]
+  },
+  "riser": {
+    "_about": "Synthesized riser (no sample, no licence): a rising tone + air noise that ends on the turn word.",
+    "length": 3.0,
+    "above_bed_lu": 3,
+    "f0": 180,
+    "f1": 1400
+  }
+}

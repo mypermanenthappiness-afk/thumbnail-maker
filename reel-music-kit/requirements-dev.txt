@@ -1,0 +1,7 @@
+# Test-only dependencies, pinned. Install into a virtualenv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+pytest==9.1.1
+pluggy==1.6.0
+iniconfig==2.3.0
+packaging==26.3
+Pygments==2.21.0
