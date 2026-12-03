@@ -10,7 +10,7 @@ tools/capture.mjs  check | cues | sheet | frames | video   (headless Chrome via 
 tools/timing.py    words.json from mp's voice file (whisper if installed) or an estimate
 tools/mix.py       voice + music bed + generated whoosh/pop/shimmer at the cues -> renders/audio.m4a
 tools/cutout.py    character image on a plain background -> transparent sprite
-characters/        Minesh reference frames, Meera reference, CHARACTERS.md (looks + sprite prompts)
+characters/        LOCKED painted sheets (minesh/painted, meera/painted), source photos, CHARACTERS.md (prompts + how to generate)
 projects/demo-cant-stop-thinking/   a complete 32 s example (captions-only preview, lo-fi bed)
 ```
 

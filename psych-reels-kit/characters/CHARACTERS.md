@@ -1,40 +1,53 @@
 # The cast: Minesh (the man) and Meera (the woman)
 
-The engine draws both as flat 2D cut-out puppets in code (`engine/src/people.js`, `LOOKS`), so every
-reel works with no image generation at all. For a closer **likeness of Minesh's real face**, make pose
-sprites from his photos with an image tool once, then cast them with `"sprite"` (see SKILL.md §5).
+**Locked on 2026-12-03 (approved by mp).** Every reel uses these two painted character sheets as the reference
+images, so the faces stay the same from shot to shot and reel to reel.
+
+| | Master sheet (always attach) | Approved scenes |
+|---|---|---|
+| **Minesh** | `minesh/painted/sheet.jpg` | `minesh/painted/fire.jpg` (fire coiling around him), `minesh/painted/chase.jpg` (chasing temptations) |
+| **Meera** | `meera/painted/sheet.jpg` | `meera/painted/window-phone.jpg` (rainy window, reading a message) |
+
+Source photos: `minesh/minesh-ref-*.jpg` (frames of mp's own talking-head clip) and `meera/meera-ref.jpg`
+(the EP01 character sheet). Use them as extra references if a face drifts.
 
 ## Minesh (mp, the real person; the man in every reel)
-Reference photos: `minesh/minesh-ref-*.jpg` (frames from mp's own talking-head clip, blue studio).
-Look locked in code:
-- Indian man, around 40, slim face, warm medium-brown skin, light stubble
-- thick black hair swept back and up off the forehead, **grey at the temples**
-- black camp-collar (open-collar) short-sleeve shirt, charcoal trousers, dark shoes
-- silver rings on the right hand
-Moods mp uses on camera: calm half-smile, thinking (hand on chin), surprised (hands up), serious.
+- Indian man, around 40, slim face, high cheekbones, smile lines, warm medium-brown skin, clean-shaven or light stubble
+- thick hair swept back and up off the forehead, **all black: no grey** (mp tried grey temples and rejected them)
+- black open-collar (camp-collar) short-sleeve shirt, charcoal trousers, black loafers, a wristwatch
+- the face is mp's real face: it must stay identical to the sheet in every image
 
 ## Meera (the woman)
-Reference: `meera/meera-ref.jpg` (EP01 "Lust vs Love" character sheet; also in `gita-reels/characters/character-sheet-ep02.jpg`).
-- Indian woman, about 20s, long black braid over the right shoulder, small black/red bindi, silver jhumka earrings
-- mustard-yellow cotton kurta with white block print, light denim jacket, cream trousers, white sneakers
+- Indian woman, early-mid 20s, soft oval face, large dark brown eyes, thick dark eyebrows, small black bindi, warm brown skin
+- long black braid over the right shoulder with loose wisps, silver jhumka earrings
+- mustard-yellow cotton kurta with white block print, light denim jacket (sleeves rolled), cream trousers,
+  white sneakers, cream canvas tote
+- kind and dignified, fully clothed; never mocked or sexualised
 
-## Optional: likeness sprites (ChatGPT / Gemini / Flow / Higgsfield)
-Attach the reference photo(s) and paste. Make one image per pose; keep the same chat so the face stays identical.
+## Style line (end every prompt with it)
+> Warm painterly 2D animation, semi-realistic human proportions, soft brush texture, gentle film grain,
+> cinematic lighting, moonlit indigo blues with saffron-gold accents, no text. [16:9 | Vertical 9:16].
 
-> Flat 2D vector cartoon character in a modern manhwa-style psychology-explainer look: clean thin dark
-> outlines, flat colour fills with one soft shadow tone, simple expressive face. The man from the attached
-> photos (same face shape, nose, eyes, hairline): Indian man around 40, thick black hair swept back with grey at
-> the temples, light stubble, black open-collar short-sleeve shirt, charcoal trousers, dark shoes, silver ring.
-> Full body, **[POSE]**, facing the viewer, feet visible, plain flat pure white background, no shadow on the
-> background, no text. Vertical 2:3.
+## Scene prompt template
+> Minesh, the same man as the reference character sheet (keep his face identical: face shape, cheekbones,
+> nose, eyes, eyebrows, smile lines, slim face, warm medium-brown skin, thick all-black swept-back hair),
+> wearing a black open-collar short-sleeve shirt and charcoal trousers, **[ACTION + PLACE]**. His expression is
+> **[EXPRESSION, spelled out: e.g. torn, brows drawn together, jaw tight, no smile]**. [Style line]
 
-For Meera swap the middle sentence for: *"The woman from the attached image: Indian woman in her 20s, long black
-braid over the right shoulder, small bindi, silver jhumka earrings, mustard-yellow kurta with white block print,
-light denim jacket, cream trousers, white sneakers."*
+Spell the expression out and add "no smile" when it should not be happy: the model smiles by default (v1 of the
+fire and chase scenes came out smiling). For Meera swap in her description; for both in one shot attach both sheets
+and name them "the man from the first sheet" / "the woman from the second sheet".
 
-Poses worth having (file names the engine docs use): `stand`, `smile`, `phone` (looking down at a phone),
-`think` (hand on chin), `chest` (hand on heart), `sit-phone` (sitting on a bed edge with phone), `sit-head`
-(sitting, head in hands), `walk-away` (from behind), `point`, `wave`.
+## How to generate (worked on 2026-12-03)
+1. vidIQ (`vidiq_image_generate`, ≤22 credits an image, model chosen automatically): upload the sheet once with
+   `vidiq_upload_image` (get the upload URL, `curl -X PUT --data-binary @sheet.jpg <url>`, call again with the
+   transferId) and pass the returned imageId in `referenceImages`. Up to 8 shots per call, all with the same refs.
+   An earlier result's imageUrl also works as a reference.
+2. Cloud sessions: the upload hosts `mcp.vidiq.com` and `upload.higgsfield.ai` must be allowed in the
+   environment's network settings (they now are in mp's Default environment).
+3. ChatGPT / Gemini / Higgsfield by hand: attach the sheet, paste the template.
+4. Save results to `projects/<name>/assets/` and reference them as `"plate"` (16:9) or in a 9:16 Ken Burns edit.
 
-Then: `python3 tools/cutout.py minesh-phone.png assets/minesh/phone.png --crop` and cast it:
-`{ "who": "minesh", "sprite": "assets/minesh/phone.png", "x": 820, "y": 930, "h": 600 }`.
+## Old flat puppets (free mode)
+`engine/src/people.js` still draws both as code cartoons (`"who": "minesh"|"meera"`) for a no-credit draft.
+mp found them too cartoonish, so use them only when he asks for a free version.

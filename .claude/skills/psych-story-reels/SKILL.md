@@ -1,6 +1,6 @@
 ---
 name: psych-story-reels
-description: Make animated psychology / relationship / self-help shorts in the "quiet psychology" TikTok look - a letterboxed 16:9 flat-2D cartoon scene in a black 9:16 frame, a white title pill on top, bold ALL-CAPS captions with one yellow word, moody navy rooms with warm lamps and red bokeh, glowing gold threads between people, floating psychology icons, thought bubbles, phone mock-ups and warp-zoom transitions - starring mp as the man (Minesh) and Meera as the woman. Everything renders in code (headless Chrome + ffmpeg), no AI video and no credits. Use whenever mp wants a psychology/attraction/relationship/mindset reel, "signs that...", "why you can't stop...", a story-explainer with a boy and a girl, "the quietdominance style", animated Minesh and Meera, or a faceless animated short in this look.
+description: Make animated psychology / relationship / self-help shorts in the "quiet psychology" TikTok look - a letterboxed 16:9 scene in a black 9:16 frame, a white title pill on top, bold ALL-CAPS captions with one yellow word, moody navy rooms with warm lamps and red bokeh, glowing gold threads between people, floating psychology icons, thought bubbles, phone mock-ups and warp-zoom transitions - starring mp as the man (Minesh, painted from his real face) and Meera as the woman. Default look: human-like painterly stills of the two locked character sheets, animated in code (push-in zooms, pans, overlays, captions; headless Chrome + ffmpeg). A free flat-cartoon puppet mode also exists. Use whenever mp wants a psychology/attraction/relationship/mindset reel, "signs that...", "why you can't stop...", a story-explainer with a boy and a girl, "the quietdominance style", animated Minesh and Meera, or a faceless animated short in this look.
 ---
 
 # Psych Story Reels (Minesh + Meera)
@@ -30,13 +30,18 @@ Measured from three of the channel's reels (Dec 2026):
 - **Script shape:** hook that names a feeling the viewer has (0-3 s) → what's really going on → 2-3 points or
   the mechanism → the turn (awareness / control) → calm resolving last line. 30-90 s.
 
-## 2. The cast
-- **Minesh** (`"who": "minesh"`): mp. Swept-back black hair, grey temples, slim face, black open-collar shirt,
-  silver rings. Reference frames of mp: `KIT/characters/minesh/`. He is the viewer's stand-in: the one who
-  overthinks, notices, learns, walks into the light.
-- **Meera** (`"who": "meera"`): braid over the right shoulder, bindi, mustard kurta, denim jacket.
-  She is the person on his mind; keep her kind and dignified (never mocked, never objectified).
-- Details and likeness-sprite prompts: `KIT/characters/CHARACTERS.md`.
+## 2. The cast (LOCKED: approved by mp on 2026-12-03)
+- **Minesh** = mp himself. Master sheet: `KIT/characters/minesh/painted/sheet.jpg` (painted from his real face).
+  Thick **all-black** hair swept back (mp rejected grey temples: never add grey), slim face, warm medium-brown
+  skin, around 40, black open-collar short-sleeve shirt, charcoal trousers, black loafers. His face must stay
+  identical to the sheet: that is mp's real face. He is the viewer's stand-in: the one who overthinks, chases,
+  burns, learns, walks into the light. Approved scenes: `painted/fire.jpg`, `painted/chase.jpg`.
+- **Meera**. Master sheet: `KIT/characters/meera/painted/sheet.jpg`. Early-mid 20s, long black braid over the
+  right shoulder, small bindi, silver jhumkas, mustard kurta with white block print, light denim jacket, cream
+  trousers, white sneakers, canvas tote. Scene: `painted/window-phone.jpg`. She is the person on his mind;
+  keep her kind and dignified (never mocked, never sexualised).
+- Prompts, references and the generation steps: `KIT/characters/CHARACTERS.md`. The old flat puppets
+  (`"who": "minesh"|"meera"` in code) stay for a free, no-credit version only; mp found them too cartoonish.
 
 ## 3. Workflow
 1. **Intake (one message, defaults filled):** topic or "give me 3 ideas", length (default 35-45 s),
@@ -97,11 +102,22 @@ shots; `setOpts.mistA/mistB` colours) · `dawn` (sunrise path: endings). Or `"pl
 **Transitions (`trans`):** `cut` (default; soft tick), `warp` (topic change; whoosh), `fade`, `flash`.
 **Camera (`cam`):** `from`, `to` (zoom), `focus` [x,y], `pan` (px), `shake`. Close-up = `from 1.4+` with focus on the face.
 
-## 5. Likeness upgrade (optional)
-The code puppet is a cartoon of mp. When mp wants his real face, make pose sprites once with the prompts in
-`CHARACTERS.md`, cut them out with `python3 tools/cutout.py in.png assets/minesh/<pose>.png --crop`, and cast
-`{"who":"minesh","sprite":"assets/minesh/phone.png","x":820,"y":930,"h":600}`. Sprites breathe and take
-threads/icons/bubbles like puppets. Generating them may cost credits: ask mp first.
+## 5. Painted mode (the default look)
+mp wants the characters human-like, like the EP02 fire/chasing scenes, not cartoons.
+1. **Shot list first** (as in §3), then one painted still per shot, made from the locked sheets as reference
+   images (prompt template + steps in `CHARACTERS.md`). Tell mp the most it can cost before generating
+   (vidIQ: ≤22 credits an image; send all shots of a reel in one call so they come out consistent).
+2. **Letterbox format (quietdominance look):** ask for **16:9** stills and put each in its shot as
+   `"plate": "assets/s03.jpg"`, with an empty `cast` or no `cast`. The engine already gives every plate a slow
+   push-in (`cam from/to/focus/pan`), and every effect still works on top: `thread` and `rings` between
+   `[x,y]` points on the painting, `icons`, `bubble`, `phone`, `label`, warps, captions, title pill, sound.
+3. **Full-screen 9:16 format (EP02 look):** the same stills at 9:16, edited by `gita-reels/ep02-desire-to-peace/build.py`
+   style (Ken Burns 1.00↔1.15 toward a focal point, 0.35 s crossfades, word captions) via `mp-video-editing-style`.
+4. **Real motion (optional, costs more):** any still can be turned into a 5-10 s clip with an image-to-video model
+   (vidIQ `vidiq_generate_video`, Higgsfield Kling/Veo): fire swirling, hair moving, him reaching. Use it for the
+   hook and 1-2 key beats, keep the rest as zooming stills. Always quote the price and ask first.
+5. Cut-out sprites still work: `python3 tools/cutout.py in.png assets/minesh/<pose>.png --crop` on a plain
+   background image, then cast `{"sprite":"assets/minesh/phone.png","x":820,"y":930,"h":600}`.
 
 ## 6. QA: never show a frame you haven't looked at
 For every frame of the sheet: Does the picture match the words at that moment (it changes just before its
