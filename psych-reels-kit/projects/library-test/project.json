@@ -1,0 +1,30 @@
+{ "title": "Why You Keep Chasing What Hurts You", "fps": 30, "wpm": 140,
+  "music": "../../../gita-reels/music/talking-head-lofi-dharma-115s.mp3", "musicStart": 70,
+  "lines": [
+    "Every night you tell yourself you're done.",
+    "Then her name lights up your phone.",
+    "And your whole chest goes quiet.",
+    "But she is not the thing you're chasing.",
+    "You're chasing the feeling she gave you once.",
+    "The day you see that, the door opens."
+  ],
+  "shots": [
+    { "line": 0, "plate": "../../library/rooms/bedroom.jpg", "cam": {"from":1.0,"to":1.08,"focus":[1100,620]},
+      "cast": [ {"who":"minesh","sprite":"../../library/minesh/sit-head.png","x":1050,"y":1010,"h":640} ],
+      "fx": [ {"type":"rings","around":"minesh.head","r":120,"n":3,"at":0.6} ] },
+    { "line": 1, "plate": "../../library/rooms/living-room.jpg", "cam": {"from":1.04,"to":1.14,"focus":[960,560]},
+      "cast": [ {"who":"meera","sprite":"../../library/meera/sit-phone.png","x":960,"y":1020,"h":680} ],
+      "fx": [ {"type":"phone","ui":"dm","side":"right","msgs":[{"text":"hey… you up?","at":0.5}]} ] },
+    { "line": 2, "plate": "../../library/rooms/bedroom.jpg", "cam": {"from":1.3,"to":1.42,"focus":[960,420]},
+      "cast": [ {"who":"minesh","sprite":"../../library/minesh/chest.png","x":960,"y":1040,"h":760} ],
+      "fx": [ {"type":"aura","around":"minesh.chest","color":"#FFCE54","r":160,"a":0.5} ] },
+    { "line": 3, "trans": "warp", "plate": "../../library/rooms/void.jpg", "cam": {"from":1.0,"to":1.07},
+      "cast": [ {"who":"minesh","sprite":"../../library/minesh/reach.png","x":760,"y":980,"h":620},
+                {"who":"meera","sprite":"../../library/meera/walk-away.png","x":1380,"y":960,"h":560} ],
+      "fx": [ {"type":"thread","from":"minesh.hand","to":"meera.top","at":0.3,"dur":1.0} ] },
+    { "line": 4, "plate": "../../library/rooms/rooftop.jpg", "cam": {"from":1.05,"to":1.15,"focus":[960,600]},
+      "cast": [ {"who":"minesh","sprite":"../../library/minesh/think.png","x":900,"y":1030,"h":680} ],
+      "fx": [ {"type":"bubble","of":"minesh","icon":"heart","at":0.5} ] },
+    { "line": 5, "trans": "warp", "plate": "../../library/rooms/doorway.jpg", "cam": {"from":1.0,"to":1.1,"focus":[1500,560]},
+      "cast": [ {"who":"minesh","sprite":"../../library/minesh/walk-away.png","x":1200,"y":1000,"h":600,"move":[1450,3],"moveY":[930,3],"shrink":0.75} ] }
+  ] }

@@ -104,6 +104,9 @@ shots; `setOpts.mistA/mistB` colours) · `dawn` (sunrise path: endings). Or `"pl
 
 ## 5. Painted mode (the default look)
 mp wants the characters human-like, like the EP02 fire/chasing scenes, not cartoons.
+0. **Start from the free library: `KIT/library/` (index in `library/LIBRARY.md`).** 12 transparent poses of
+   Minesh, 12 of Meera, 8 empty painted rooms. Compose them in code (plate + sprites + effects): a whole reel
+   costs **no credits**. Example: `projects/library-test/`. Generate only what the library lacks, and add it there.
 1. **Shot list first** (as in §3), then one painted still per shot, made from the locked sheets as reference
    images (prompt template + steps in `CHARACTERS.md`). Tell mp the most it can cost before generating
    (vidIQ: ≤22 credits an image; send all shots of a reel in one call so they come out consistent).
