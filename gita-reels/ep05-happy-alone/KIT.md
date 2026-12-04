@@ -93,11 +93,10 @@ And the one who stops chasing outside pleasures finds a joy within that never ru
 
 Alone isn't empty. It's the first time you really meet yourself.
 
-Comment "KRISHNA" if you needed this tonight, and send it to someone spending tonight alone.
 
 #bhagavadgita #krishna #happyalone
 ```
 
 ## Changes after mp's review (2026-12-04)
 - Stills graded brighter / warmer / glowing with `../grade.sh` (Flow originals in `assets/scenes-original/`).
-- CTA removed: the reel ends on "Alone isn't empty. It's the first time you really meet yourself." (voice muted from "If you needed…"; no COMMENT title). Drop the comment / send lines from the post copy too.
+- CTA removed: the reel ends on "Alone isn't empty. It's the first time you really meet yourself." (voice muted from "If you needed…"; no COMMENT title).
