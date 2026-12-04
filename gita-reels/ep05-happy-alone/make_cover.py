@@ -23,7 +23,7 @@ def line(text, y, size, col, fn="InterDisplay-Black.otf"):
     w = d.textlength(text, font=f)
     d.text(((1080 - w) / 2, y), text, font=f, fill=col, stroke_width=max(4, size // 14), stroke_fill=INK)
 line("HOW TO BE", 1215, 100, WHITE)
-line("HAPPY ALONE", 1335, 150, SAFF)
+line("HAPPY ALONE", 1340, 132, SAFF)
 f = font("InterDisplay-ExtraBold.otf", 40)
 t = "WHAT KRISHNA SAYS  ·  GITA 2.55"
 w = d.textlength(t, font=f)

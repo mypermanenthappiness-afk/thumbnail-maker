@@ -1,5 +1,5 @@
 # EP 05: "How to Be Happy Alone" (Bhagavad Gita 2.55 + 5.21)
-**Gita Messages #2 of 30 · target ~60 s · 9:16 · English** · status: **script + image prompts, waiting for mp's OK and for Flow**
+**Gita Messages #2 of 30 · 67.0 s · 9:16 · English** · status: **preview, waiting for mp's OK**
 
 Message #2 of `../SERIES-30-MESSAGES.md`: @hinduismlessons' "How to Be Happy Alone" (220.8K). Their message
 (if your happiness rises and falls with other people's attention, it isn't yours; find it within), in our own script and scenes.
@@ -73,3 +73,27 @@ Krishna line: *Krishna exactly as in the reference image.*
 
 ## Music
 `../music/gita-bansuri-89s.mp3` exactly as EP04 (track from 0:09, opening 0.45 → 0.16 by 0:20, fade-out 2.5 s).
+
+## Build notes
+Stills: made by mp in Google Flow (768×1376, upscaled in the render). Voice: ElevenLabs Prashant Nair, eleven_v4, 1 take (985 credits), 69.4 s → 67.0 s reel at 1.06×.
+Krishna enters at 0:21.7 on the bansuri swell (track 0:28–0:36 = reel 0:19–0:27). vidIQ credits used: 0.
+
+## Post copy
+```
+Saturday night. Everyone's out, and you're watching stories you're not in. 🕉️
+
+You're not lonely because you're alone. You're lonely because your happiness lives in other people's hands.
+
+Krishna describes the steadiest person alive: one who is satisfied in the self, by the self. (Bhagavad Gita 2.55)
+And the one who stops chasing outside pleasures finds a joy within that never runs out. (5.21)
+
+1. Take yourself out. Alone, on purpose.
+2. One hour, no scrolling. Just you and your thoughts.
+3. Do one thing you love, with no one watching.
+
+Alone isn't empty. It's the first time you really meet yourself.
+
+Comment "KRISHNA" if you needed this tonight, and send it to someone spending tonight alone.
+
+#bhagavadgita #krishna #happyalone
+```
