@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cover / thumbnail for EP04 (1080x1920; text kept inside the 4:5 grid crop, y 285-1635)."""
+"""Cover / thumbnail for EP05 (1080x1920; text kept inside the 4:5 grid crop, y 285-1635)."""
 import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))

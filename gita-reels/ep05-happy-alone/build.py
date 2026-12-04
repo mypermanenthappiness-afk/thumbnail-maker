@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EP05 build (Happy Alone, Gita 2.55 / 5.21): slow Ken Burns stills (mp style) + voice + word-synced captions -> MP4.
 
-Usage: python3 build.py            (full render to renders/ep02.mp4)
+Usage: python3 build.py            (full render to renders/ep05-happy-alone.mp4)
        python3 build.py --preview  (contact sheet only, after a render)
 """
 import json, os, subprocess, sys
@@ -78,9 +78,7 @@ def ts(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-KEY = {"fire", "enemy.", "fuel,", "whole.", "louder.", "treadmill.", "empty?\"", "door.", "inward.",
-       "watch", "grip.", "job.", "create.", "own", "understand", "giver.", "else's.", "ocean.",
-       "still.", "peace", "desire.", "way.", "stage", "honest."}
+KEY = {"alone.", "hands.", "self.", "within...", "out.", "watching.", "yourself."}
 
 def chunks():
     out, cur = [], []
