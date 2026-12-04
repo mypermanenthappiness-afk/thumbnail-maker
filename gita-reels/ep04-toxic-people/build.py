@@ -179,13 +179,13 @@ def render():
     voice = os.path.join(A, "audio/vo.mp3")
     music = os.path.join(HERE, "..", "music/gita-bansuri-89s.mp3")
     n = len(clips)
-    fc.append(f"[{n}:a]atempo={TEMPO},apad,atrim=0:{END:.2f},loudnorm=I=-16:TP=-1.5:LRA=11[vo]")
+    fc.append(f"[{n}:a]atempo={TEMPO},apad,atrim=0:{END:.2f},loudnorm=I=-16:TP=-1.5:LRA=11,apad[vo]")
     # phone-audible: the track's sparse opening sits ~22 LU under the voice above 200 Hz at 0.16,
     # so lift it (0.45) until the flute swell, then glide to the EP02 level (0.16) by 20 s.
     vol = "if(lt(t,17),0.45,if(lt(t,20),0.45-(t-17)/3*0.29,0.16))"
     fc.append(f"[{n+1}:a]atrim=0:{END:.2f},volume='{vol}':eval=frame,"
               f"afade=t=in:d=1.5,afade=t=out:st={END-2.5:.2f}:d=2.5[bed]")
-    fc.append("[vo][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]")
+    fc.append("[vo][bed]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.95[aout]")
     final = os.path.join(OUT, "ep04-toxic-people.mp4")
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", voice, "-stream_loop", "-1", "-ss", str(MUSIC_START), "-i", music,
          "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
