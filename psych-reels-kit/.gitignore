@@ -1,0 +1,4 @@
+projects/*/renders/
+projects/*/review/
+__pycache__/
+review/

@@ -1,0 +1,555 @@
+{
+  "title": "Why Your Mind Keeps Going Back To Them",
+  "fps": 30,
+  "wpm": 140,
+  "music": "../../../gita-reels/music/talking-head-lofi-dharma-115s.mp3",
+  "musicStart": 70,
+  "lines": [
+    "You know that feeling when one person just won't leave your mind?",
+    "You open your phone, and somehow, their name is the first one you look for.",
+    "Here's what's really going on.",
+    "You're not chasing the person.",
+    "You're chasing the feeling they gave you.",
+    "Your brain saved that feeling, and it keeps pressing replay.",
+    "But the moment you notice the loop,",
+    "it starts losing its grip.",
+    "And slowly, you get your calm back."
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "bedroom",
+      "cam": {
+        "from": 1.0,
+        "to": 1.08,
+        "focus": [
+          900,
+          600
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "sit-phone",
+          "mood": "worried",
+          "x": 820,
+          "y": 930,
+          "s": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "bubble",
+          "of": "minesh",
+          "show": "meera",
+          "at": 0.5,
+          "dx": 330,
+          "dy": 250,
+          "r": 120
+        },
+        {
+          "type": "thread",
+          "from": "minesh.head",
+          "to": [
+            1150,
+            300
+          ],
+          "at": "person",
+          "dur": 0.9,
+          "sag": 60
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "set": "bedroom",
+      "cam": {
+        "from": 1.45,
+        "to": 1.55,
+        "focus": [
+          900,
+          520
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "sit-phone",
+          "mood": "worried",
+          "x": 820,
+          "y": 930,
+          "s": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "bubble",
+          "of": "minesh",
+          "show": "meera",
+          "at": 0.0,
+          "dx": 330,
+          "dy": 250,
+          "r": 120
+        },
+        {
+          "type": "thread",
+          "from": "minesh.head",
+          "to": [
+            1150,
+            300
+          ],
+          "at": 0.0,
+          "dur": 0.01,
+          "sag": 60
+        }
+      ],
+      "word": "just",
+      "trans": "cut"
+    },
+    {
+      "line": 1,
+      "set": "bedroom",
+      "trans": "cut",
+      "cam": {
+        "from": 1.12,
+        "to": 1.18,
+        "focus": [
+          820,
+          520
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "sit-phone",
+          "mood": "worried",
+          "x": 820,
+          "y": 930,
+          "s": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "phone",
+          "ui": "chats",
+          "side": "right",
+          "at": 0.2,
+          "tap": 1.7,
+          "tapAt": [
+            235,
+            190
+          ],
+          "rows": [
+            {
+              "who": "meera",
+              "name": "Meera",
+              "text": "typing...",
+              "hi": true,
+              "badge": true
+            },
+            {
+              "name": "Mom",
+              "text": "Call me when free"
+            },
+            {
+              "name": "Rahul",
+              "text": "Match tonight?"
+            },
+            {
+              "name": "Work group",
+              "text": "Deck is final"
+            },
+            {
+              "name": "Priya",
+              "text": "haha yes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "bedroom",
+      "trans": "cut",
+      "cam": {
+        "from": 1.25,
+        "to": 1.3,
+        "focus": [
+          1350,
+          520
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "sit-phone",
+          "mood": "worried",
+          "x": 820,
+          "y": 930,
+          "s": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "phone",
+          "ui": "chats",
+          "side": "right",
+          "at": -0.6,
+          "tap": 0.9,
+          "tapAt": [
+            235,
+            190
+          ],
+          "rows": [
+            {
+              "who": "meera",
+              "name": "Meera",
+              "text": "typing...",
+              "hi": true,
+              "badge": true
+            },
+            {
+              "name": "Mom",
+              "text": "Call me when free"
+            },
+            {
+              "name": "Rahul",
+              "text": "Match tonight?"
+            },
+            {
+              "name": "Work group",
+              "text": "Deck is final"
+            },
+            {
+              "name": "Priya",
+              "text": "haha yes"
+            }
+          ]
+        }
+      ],
+      "word": "their name"
+    },
+    {
+      "line": 2,
+      "set": "void",
+      "trans": "warp",
+      "cam": {
+        "from": 1.0,
+        "to": 1.06
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "think",
+          "mood": "think",
+          "x": 960,
+          "y": 930,
+          "s": 1.05,
+          "enter": "fade"
+        }
+      ],
+      "fx": [
+        {
+          "type": "icons",
+          "items": [
+            "brain"
+          ],
+          "around": "minesh.top",
+          "layout": "row",
+          "at": "really",
+          "size": 60,
+          "off": [
+            0,
+            -40
+          ]
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "street",
+      "trans": "cut",
+      "cam": {
+        "from": 1.0,
+        "to": 1.05,
+        "pan": -30
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "point",
+          "mood": "worried",
+          "x": 700,
+          "y": 960,
+          "s": 0.95
+        },
+        {
+          "who": "meera",
+          "pose": "walk",
+          "mood": "neutral",
+          "x": 1300,
+          "y": 960,
+          "s": 0.95,
+          "move": [
+            1560
+          ],
+          "turn": 0.6
+        }
+      ],
+      "fx": [
+        {
+          "type": "thread",
+          "from": "minesh.hand",
+          "to": "meera.heart",
+          "at": "chasing",
+          "dur": 0.6,
+          "sag": 30,
+          "snap": 0.9,
+          "out": 1.0
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "void",
+      "trans": "warp",
+      "setOpts": {
+        "mistA": "#8A2A3A"
+      },
+      "cam": {
+        "from": 1.0,
+        "to": 1.07
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "chest",
+          "mood": "sad",
+          "x": 960,
+          "y": 930,
+          "s": 1.05
+        }
+      ],
+      "fx": [
+        {
+          "type": "aura",
+          "around": "minesh.heart",
+          "color": "#E63946",
+          "r": 260,
+          "at": "feeling"
+        },
+        {
+          "type": "icons",
+          "items": [
+            "heart",
+            "flame",
+            "eye",
+            "star"
+          ],
+          "around": "minesh.top",
+          "at": "feeling",
+          "r": 300,
+          "step": 0.18
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "bedroom",
+      "trans": "cut",
+      "cam": {
+        "from": 1.05,
+        "to": 1.12,
+        "focus": [
+          820,
+          520
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "sit-head",
+          "mood": "sad",
+          "x": 820,
+          "y": 930,
+          "s": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "rings",
+          "around": "minesh.head",
+          "at": "feeling",
+          "r": 170,
+          "n": 2,
+          "off": [
+            0,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "bedroom",
+      "trans": "cut",
+      "cam": {
+        "from": 1.35,
+        "to": 1.45,
+        "focus": [
+          820,
+          470
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "sit-head",
+          "mood": "sad",
+          "x": 820,
+          "y": 930,
+          "s": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "rings",
+          "around": "minesh.head",
+          "at": -1.0,
+          "r": 170,
+          "n": 2,
+          "off": [
+            0,
+            40
+          ]
+        },
+        {
+          "type": "icons",
+          "items": [
+            "loop"
+          ],
+          "around": "minesh.top",
+          "layout": "row",
+          "at": "replay",
+          "size": 58,
+          "off": [
+            0,
+            -60
+          ]
+        }
+      ],
+      "word": "keeps"
+    },
+    {
+      "line": 6,
+      "set": "void",
+      "trans": "warp",
+      "setOpts": {
+        "mistA": "#3A3060",
+        "mistB": "#24456E"
+      },
+      "cam": {
+        "from": 1.0,
+        "to": 1.06
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "stand",
+          "mood": "think",
+          "x": 960,
+          "y": 930,
+          "s": 1.05
+        }
+      ],
+      "fx": [
+        {
+          "type": "rings",
+          "around": "minesh.chest",
+          "at": 0.0,
+          "r": 200,
+          "n": 2,
+          "break": 1.1
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "doorway",
+      "trans": "cut",
+      "particles": "gold",
+      "cam": {
+        "from": 1.0,
+        "to": 1.06
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "stand",
+          "mood": "calm",
+          "x": 760,
+          "y": 940,
+          "s": 1.0
+        },
+        {
+          "who": "meera",
+          "pose": "walk",
+          "mood": "neutral",
+          "x": 1300,
+          "y": 900,
+          "s": 0.8,
+          "moveY": [
+            700,
+            2.4
+          ],
+          "shrink": 0.85,
+          "exit": "fade",
+          "exitAt": 1.0,
+          "turn": -0.6
+        }
+      ],
+      "fx": [
+        {
+          "type": "aura",
+          "around": "minesh.chest",
+          "color": "#FFCE54",
+          "r": 240,
+          "at": "grip",
+          "a": 0.25
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "dawn",
+      "trans": "warp",
+      "particles": "gold",
+      "cam": {
+        "from": 1.0,
+        "to": 1.1,
+        "focus": [
+          960,
+          560
+        ]
+      },
+      "cast": [
+        {
+          "who": "minesh",
+          "pose": "walk",
+          "mood": "calm",
+          "x": 960,
+          "y": 1060,
+          "s": 0.95,
+          "moveY": [
+            760,
+            4
+          ],
+          "shrink": 0.45,
+          "noShadow": true,
+          "back": true
+        }
+      ],
+      "fx": []
+    }
+  ]
+}

@@ -99,3 +99,11 @@ For a shorter reel (~60 s), still put the turn at 0:28–0:36. The fade-out cove
 For problem → solution reels whose turn can't land at 0:28–0:36, use the reel-music skill's **Style 2 switch**
 (a tense bed, then the bansuri starting at track 0:28 on the solution line). On a finished reel, apply the
 music with `reel-music-kit/bgmusic.py`, using the `ep02-lock` values from `reel-music-kit/moods.json`.
+
+## 4. The "Gita Messages" series cast (from 2026-12-04)
+For the 30-reel series in `gita-reels/SERIES-30-MESSAGES.md`, mp asked for **himself (Minesh)** as the man,
+**Meera** as the woman and an **adult Krishna**, in this same painterly style. Attach these sheets instead of Aarav's:
+`gita-reels/characters/minesh-sheet.jpg` (all-black hair, never grey; spell out non-smiling expressions),
+`meera-sheet.jpg`, `krishna-adult-sheet.jpg`. Template episode: `gita-reels/ep03-no-reply/` (build.py with
+`MUSIC_START = 9` so the bansuri swell lands on a turn at ~0:19, and a lifted opening for phone speakers; `make_cover.py`).
+Krishna's casting rules above still apply.

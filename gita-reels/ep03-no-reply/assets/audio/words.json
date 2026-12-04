@@ -1,0 +1,1066 @@
+{
+"words": [
+{
+"text": "You",
+"type": "word",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "sent",
+"type": "word",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "the",
+"type": "word",
+"start": 0.48,
+"end": 0.68
+},
+{
+"text": "message.",
+"type": "word",
+"start": 0.68,
+"end": 1.08
+},
+{
+"text": "She",
+"type": "word",
+"start": 1.68,
+"end": 1.9
+},
+{
+"text": "saw",
+"type": "word",
+"start": 1.9,
+"end": 2.12
+},
+{
+"text": "it.",
+"type": "word",
+"start": 2.12,
+"end": 2.42
+},
+{
+"text": "And",
+"type": "word",
+"start": 2.98,
+"end": 3.06
+},
+{
+"text": "she",
+"type": "word",
+"start": 3.06,
+"end": 3.22
+},
+{
+"text": "didn't",
+"type": "word",
+"start": 3.22,
+"end": 3.44
+},
+{
+"text": "reply.",
+"type": "word",
+"start": 3.44,
+"end": 3.78
+},
+{
+"text": "Now",
+"type": "word",
+"start": 4.78,
+"end": 4.86
+},
+{
+"text": "you",
+"type": "word",
+"start": 4.86,
+"end": 5.04
+},
+{
+"text": "check",
+"type": "word",
+"start": 5.04,
+"end": 5.22
+},
+{
+"text": "your",
+"type": "word",
+"start": 5.22,
+"end": 5.42
+},
+{
+"text": "phone",
+"type": "word",
+"start": 5.42,
+"end": 5.66
+},
+{
+"text": "every",
+"type": "word",
+"start": 5.66,
+"end": 6.16
+},
+{
+"text": "two",
+"type": "word",
+"start": 6.16,
+"end": 6.42
+},
+{
+"text": "minutes.",
+"type": "word",
+"start": 6.42,
+"end": 6.7
+},
+{
+"text": "You",
+"type": "word",
+"start": 7.28,
+"end": 7.48
+},
+{
+"text": "reread",
+"type": "word",
+"start": 7.48,
+"end": 7.92
+},
+{
+"text": "what",
+"type": "word",
+"start": 7.92,
+"end": 8.12
+},
+{
+"text": "you",
+"type": "word",
+"start": 8.12,
+"end": 8.28
+},
+{
+"text": "wrote.",
+"type": "word",
+"start": 8.28,
+"end": 8.52
+},
+{
+"text": "You",
+"type": "word",
+"start": 8.94,
+"end": 9.1
+},
+{
+"text": "wonder",
+"type": "word",
+"start": 9.1,
+"end": 9.32
+},
+{
+"text": "what",
+"type": "word",
+"start": 9.32,
+"end": 9.56
+},
+{
+"text": "you",
+"type": "word",
+"start": 9.56,
+"end": 9.7
+},
+{
+"text": "did",
+"type": "word",
+"start": 9.7,
+"end": 9.88
+},
+{
+"text": "wrong.",
+"type": "word",
+"start": 9.88,
+"end": 10.18
+},
+{
+"text": "Your",
+"type": "word",
+"start": 10.68,
+"end": 10.88
+},
+{
+"text": "whole",
+"type": "word",
+"start": 10.88,
+"end": 11.28
+},
+{
+"text": "day",
+"type": "word",
+"start": 11.28,
+"end": 11.66
+},
+{
+"text": "now",
+"type": "word",
+"start": 11.66,
+"end": 12.14
+},
+{
+"text": "depends",
+"type": "word",
+"start": 12.14,
+"end": 12.48
+},
+{
+"text": "on",
+"type": "word",
+"start": 12.48,
+"end": 12.82
+},
+{
+"text": "one",
+"type": "word",
+"start": 12.82,
+"end": 13.2
+},
+{
+"text": "notification.",
+"type": "word",
+"start": 13.2,
+"end": 13.74
+},
+{
+"text": "Here's",
+"type": "word",
+"start": 14.42,
+"end": 14.74
+},
+{
+"text": "what",
+"type": "word",
+"start": 14.74,
+"end": 14.9
+},
+{
+"text": "nobody",
+"type": "word",
+"start": 14.9,
+"end": 15.18
+},
+{
+"text": "tells",
+"type": "word",
+"start": 15.18,
+"end": 15.46
+},
+{
+"text": "you.",
+"type": "word",
+"start": 15.46,
+"end": 15.96
+},
+{
+"text": "The",
+"type": "word",
+"start": 16.14,
+"end": 16.38
+},
+{
+"text": "silence",
+"type": "word",
+"start": 16.38,
+"end": 16.78
+},
+{
+"text": "isn't",
+"type": "word",
+"start": 16.78,
+"end": 17.34
+},
+{
+"text": "what's",
+"type": "word",
+"start": 17.34,
+"end": 17.62
+},
+{
+"text": "hurting",
+"type": "word",
+"start": 17.62,
+"end": 17.82
+},
+{
+"text": "you.",
+"type": "word",
+"start": 17.82,
+"end": 18.24
+},
+{
+"text": "Your",
+"type": "word",
+"start": 18.52,
+"end": 18.66
+},
+{
+"text": "expectation",
+"type": "word",
+"start": 18.66,
+"end": 19.14
+},
+{
+"text": "is.",
+"type": "word",
+"start": 19.14,
+"end": 19.78
+},
+{
+"text": "On",
+"type": "word",
+"start": 20.28,
+"end": 20.4
+},
+{
+"text": "the",
+"type": "word",
+"start": 20.4,
+"end": 20.56
+},
+{
+"text": "battlefield",
+"type": "word",
+"start": 20.56,
+"end": 20.98
+},
+{
+"text": "of",
+"type": "word",
+"start": 20.98,
+"end": 21.34
+},
+{
+"text": "Kurukshetra,",
+"type": "word",
+"start": 21.34,
+"end": 21.94
+},
+{
+"text": "Krishna",
+"type": "word",
+"start": 22.32,
+"end": 22.44
+},
+{
+"text": "told",
+"type": "word",
+"start": 22.44,
+"end": 22.82
+},
+{
+"text": "Arjuna",
+"type": "word",
+"start": 22.82,
+"end": 23.18
+},
+{
+"text": "something",
+"type": "word",
+"start": 23.18,
+"end": 23.54
+},
+{
+"text": "for",
+"type": "word",
+"start": 23.54,
+"end": 23.86
+},
+{
+"text": "this",
+"type": "word",
+"start": 23.86,
+"end": 24.2
+},
+{
+"text": "exact",
+"type": "word",
+"start": 24.2,
+"end": 24.76
+},
+{
+"text": "moment.",
+"type": "word",
+"start": 24.76,
+"end": 25.2
+},
+{
+"text": "Bhagavad",
+"type": "word",
+"start": 25.2,
+"end": 26.04
+},
+{
+"text": "Gita,",
+"type": "word",
+"start": 26.04,
+"end": 26.38
+},
+{
+"text": "Chapter",
+"type": "word",
+"start": 26.74,
+"end": 26.82
+},
+{
+"text": "2,",
+"type": "word",
+"start": 26.82,
+"end": 27.38
+},
+{
+"text": "Verse",
+"type": "word",
+"start": 27.58,
+"end": 27.62
+},
+{
+"text": "47.",
+"type": "word",
+"start": 27.62,
+"end": 28.26
+},
+{
+"text": "You",
+"type": "word",
+"start": 28.82,
+"end": 28.9
+},
+{
+"text": "have",
+"type": "word",
+"start": 28.9,
+"end": 29.1
+},
+{
+"text": "a",
+"type": "word",
+"start": 29.1,
+"end": 29.24
+},
+{
+"text": "right",
+"type": "word",
+"start": 29.24,
+"end": 29.46
+},
+{
+"text": "to",
+"type": "word",
+"start": 29.46,
+"end": 29.66
+},
+{
+"text": "your",
+"type": "word",
+"start": 29.66,
+"end": 29.8
+},
+{
+"text": "actions,",
+"type": "word",
+"start": 29.8,
+"end": 30.24
+},
+{
+"text": "but",
+"type": "word",
+"start": 30.52,
+"end": 30.88
+},
+{
+"text": "never",
+"type": "word",
+"start": 30.88,
+"end": 31.18
+},
+{
+"text": "to",
+"type": "word",
+"start": 31.18,
+"end": 31.5
+},
+{
+"text": "their",
+"type": "word",
+"start": 31.5,
+"end": 31.66
+},
+{
+"text": "results.",
+"type": "word",
+"start": 31.66,
+"end": 32.04
+},
+{
+"text": "You",
+"type": "word",
+"start": 32.54,
+"end": 32.76
+},
+{
+"text": "sent",
+"type": "word",
+"start": 32.76,
+"end": 33.02
+},
+{
+"text": "that",
+"type": "word",
+"start": 33.02,
+"end": 33.24
+},
+{
+"text": "message",
+"type": "word",
+"start": 33.24,
+"end": 33.6
+},
+{
+"text": "with",
+"type": "word",
+"start": 33.6,
+"end": 33.9
+},
+{
+"text": "love.",
+"type": "word",
+"start": 33.9,
+"end": 34.2
+},
+{
+"text": "That",
+"type": "word",
+"start": 34.68,
+"end": 34.94
+},
+{
+"text": "part",
+"type": "word",
+"start": 34.94,
+"end": 35.16
+},
+{
+"text": "was",
+"type": "word",
+"start": 35.16,
+"end": 35.38
+},
+{
+"text": "yours.",
+"type": "word",
+"start": 35.38,
+"end": 35.62
+},
+{
+"text": "Her",
+"type": "word",
+"start": 36.2,
+"end": 36.36
+},
+{
+"text": "reply",
+"type": "word",
+"start": 36.36,
+"end": 36.7
+},
+{
+"text": "was",
+"type": "word",
+"start": 36.7,
+"end": 37.32
+},
+{
+"text": "never",
+"type": "word",
+"start": 37.32,
+"end": 37.7
+},
+{
+"text": "yours",
+"type": "word",
+"start": 37.7,
+"end": 37.94
+},
+{
+"text": "to",
+"type": "word",
+"start": 37.94,
+"end": 38.18
+},
+{
+"text": "control.",
+"type": "word",
+"start": 38.18,
+"end": 38.52
+},
+{
+"text": "So",
+"type": "word",
+"start": 39.0,
+"end": 39.2
+},
+{
+"text": "try",
+"type": "word",
+"start": 39.2,
+"end": 39.4
+},
+{
+"text": "this.",
+"type": "word",
+"start": 39.4,
+"end": 39.72
+},
+{
+"text": "One:",
+"type": "word",
+"start": 40.34,
+"end": 40.4
+},
+{
+"text": "When",
+"type": "word",
+"start": 40.84,
+"end": 40.96
+},
+{
+"text": "you",
+"type": "word",
+"start": 40.96,
+"end": 41.08
+},
+{
+"text": "reach",
+"type": "word",
+"start": 41.08,
+"end": 41.26
+},
+{
+"text": "for",
+"type": "word",
+"start": 41.26,
+"end": 41.46
+},
+{
+"text": "the",
+"type": "word",
+"start": 41.46,
+"end": 41.58
+},
+{
+"text": "phone,",
+"type": "word",
+"start": 41.58,
+"end": 41.84
+},
+{
+"text": "stop",
+"type": "word",
+"start": 42.22,
+"end": 42.44
+},
+{
+"text": "and",
+"type": "word",
+"start": 42.44,
+"end": 42.98
+},
+{
+"text": "ask,",
+"type": "word",
+"start": 42.98,
+"end": 43.3
+},
+{
+"text": "am",
+"type": "word",
+"start": 43.84,
+"end": 43.92
+},
+{
+"text": "I",
+"type": "word",
+"start": 43.92,
+"end": 44.1
+},
+{
+"text": "acting",
+"type": "word",
+"start": 44.1,
+"end": 44.52
+},
+{
+"text": "or",
+"type": "word",
+"start": 44.52,
+"end": 45.1
+},
+{
+"text": "am",
+"type": "word",
+"start": 45.1,
+"end": 45.24
+},
+{
+"text": "I",
+"type": "word",
+"start": 45.24,
+"end": 45.4
+},
+{
+"text": "waiting?",
+"type": "word",
+"start": 45.4,
+"end": 45.68
+},
+{
+"text": "Two:",
+"type": "word",
+"start": 46.38,
+"end": 46.52
+},
+{
+"text": "Put",
+"type": "word",
+"start": 46.92,
+"end": 47.04
+},
+{
+"text": "the",
+"type": "word",
+"start": 47.04,
+"end": 47.24
+},
+{
+"text": "phone",
+"type": "word",
+"start": 47.24,
+"end": 47.46
+},
+{
+"text": "in",
+"type": "word",
+"start": 47.46,
+"end": 47.68
+},
+{
+"text": "another",
+"type": "word",
+"start": 47.68,
+"end": 47.92
+},
+{
+"text": "room",
+"type": "word",
+"start": 47.92,
+"end": 48.22
+},
+{
+"text": "for",
+"type": "word",
+"start": 48.22,
+"end": 48.48
+},
+{
+"text": "one",
+"type": "word",
+"start": 48.48,
+"end": 48.76
+},
+{
+"text": "hour.",
+"type": "word",
+"start": 48.76,
+"end": 49.04
+},
+{
+"text": "Three:",
+"type": "word",
+"start": 49.28,
+"end": 49.76
+},
+{
+"text": "Go",
+"type": "word",
+"start": 50.14,
+"end": 50.26
+},
+{
+"text": "do",
+"type": "word",
+"start": 50.26,
+"end": 50.44
+},
+{
+"text": "one",
+"type": "word",
+"start": 50.44,
+"end": 50.78
+},
+{
+"text": "thing",
+"type": "word",
+"start": 50.78,
+"end": 51.06
+},
+{
+"text": "that",
+"type": "word",
+"start": 51.06,
+"end": 51.26
+},
+{
+"text": "is",
+"type": "word",
+"start": 51.26,
+"end": 51.42
+},
+{
+"text": "fully",
+"type": "word",
+"start": 51.42,
+"end": 51.8
+},
+{
+"text": "yours.",
+"type": "word",
+"start": 51.8,
+"end": 52.12
+},
+{
+"text": "Your",
+"type": "word",
+"start": 52.52,
+"end": 52.78
+},
+{
+"text": "work,",
+"type": "word",
+"start": 52.78,
+"end": 53.1
+},
+{
+"text": "your",
+"type": "word",
+"start": 53.46,
+"end": 53.58
+},
+{
+"text": "body,",
+"type": "word",
+"start": 53.58,
+"end": 53.9
+},
+{
+"text": "your",
+"type": "word",
+"start": 54.28,
+"end": 54.4
+},
+{
+"text": "breath.",
+"type": "word",
+"start": 54.4,
+"end": 54.72
+},
+{
+"text": "Peace",
+"type": "word",
+"start": 55.2,
+"end": 55.52
+},
+{
+"text": "doesn't",
+"type": "word",
+"start": 55.52,
+"end": 55.98
+},
+{
+"text": "come",
+"type": "word",
+"start": 55.98,
+"end": 56.16
+},
+{
+"text": "when",
+"type": "word",
+"start": 56.16,
+"end": 56.38
+},
+{
+"text": "they",
+"type": "word",
+"start": 56.38,
+"end": 56.52
+},
+{
+"text": "reply.",
+"type": "word",
+"start": 56.52,
+"end": 56.88
+},
+{
+"text": "It",
+"type": "word",
+"start": 57.42,
+"end": 57.56
+},
+{
+"text": "comes",
+"type": "word",
+"start": 57.56,
+"end": 57.92
+},
+{
+"text": "when",
+"type": "word",
+"start": 57.92,
+"end": 58.58
+},
+{
+"text": "you",
+"type": "word",
+"start": 58.58,
+"end": 58.72
+},
+{
+"text": "stop",
+"type": "word",
+"start": 58.72,
+"end": 59.06
+},
+{
+"text": "needing",
+"type": "word",
+"start": 59.06,
+"end": 59.44
+},
+{
+"text": "them",
+"type": "word",
+"start": 59.44,
+"end": 59.76
+},
+{
+"text": "to.",
+"type": "word",
+"start": 59.76,
+"end": 60.1
+},
+{
+"text": "If",
+"type": "word",
+"start": 60.5,
+"end": 60.62
+},
+{
+"text": "you",
+"type": "word",
+"start": 60.62,
+"end": 60.76
+},
+{
+"text": "needed",
+"type": "word",
+"start": 60.76,
+"end": 61.04
+},
+{
+"text": "this",
+"type": "word",
+"start": 61.04,
+"end": 61.28
+},
+{
+"text": "today,",
+"type": "word",
+"start": 61.28,
+"end": 61.6
+},
+{
+"text": "comment",
+"type": "word",
+"start": 61.96,
+"end": 62.18
+},
+{
+"text": "Krishna",
+"type": "word",
+"start": 62.18,
+"end": 62.66
+},
+{
+"text": "and",
+"type": "word",
+"start": 62.66,
+"end": 63.28
+},
+{
+"text": "send",
+"type": "word",
+"start": 63.28,
+"end": 63.5
+},
+{
+"text": "it",
+"type": "word",
+"start": 63.5,
+"end": 63.62
+},
+{
+"text": "to",
+"type": "word",
+"start": 63.62,
+"end": 63.76
+},
+{
+"text": "someone",
+"type": "word",
+"start": 63.76,
+"end": 64.06
+},
+{
+"text": "who's",
+"type": "word",
+"start": 64.06,
+"end": 64.38
+},
+{
+"text": "still",
+"type": "word",
+"start": 64.38,
+"end": 64.64
+},
+{
+"text": "waiting",
+"type": "word",
+"start": 64.64,
+"end": 64.94
+},
+{
+"text": "for",
+"type": "word",
+"start": 64.94,
+"end": 65.16
+},
+{
+"text": "a",
+"type": "word",
+"start": 65.16,
+"end": 65.28
+},
+{
+"text": "text.",
+"type": "word",
+"start": 65.28,
+"end": 65.54
+}
+]
+}
