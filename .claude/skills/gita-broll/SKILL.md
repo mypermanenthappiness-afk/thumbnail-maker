@@ -111,6 +111,11 @@ for every Gita-message reel:
 - **Look (mp, 2026-12-04, reel #2):** brighter, warmer, glowing and cinematic, like a golden-hour painting. Run
   `gita-reels/grade.sh <episode>` on every episode's stills before `build.py` (originals kept in `assets/scenes-original/`),
   and ask Flow for "luminous golden-hour light, soft bloom and glow, rich warm saturated colours, bright and cinematic".
+- **Voice:** mp's own ElevenLabs voice **"MINESH P"** (`7JfnACqG1f4PGHZXBCDz`, eleven_v4) at **1.08×** (`TEMPO`).
+- **Editing (mp's `video-editor` playbook, which lives on mp's Mac):** white-circle word bubbles behind the spoken word
+  (`CAP_SIZE`/`CAP_Y`/`pill()` in `ep05-happy-alone/build.py`), a ding on Krishna's entrance, the verse and each step (`DINGS`),
+  covers in exact gold **#FE9200**, and an `UPLOAD_READY/` folder (MP4 48 kHz, −1.5 dBTP; covers; captions; `UPLOAD.md`).
+  Never post until mp says so. Template episode is now `ep05-happy-alone/`.
 - **No CTA:** end on the closing line. No "comment Krishna", no "send this to someone" (set `CUT_AT` in build.py, or leave it out of the script).
 - **Flow (Google):** if the `flow` MCP server (flow-mcp) is connected, it can make these stills in Google Flow with the same
   sheets as ingredients instead of vidIQ; check `Check my Flow session` first.

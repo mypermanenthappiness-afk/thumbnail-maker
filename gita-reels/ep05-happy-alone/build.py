@@ -12,7 +12,7 @@ OUT = os.path.join(HERE, "renders")
 TMP = os.path.join(OUT, "tmp")
 os.makedirs(TMP, exist_ok=True)
 
-TEMPO = 1.06      # speed the voice slightly (62.7 s -> ~59 s)
+TEMPO = 1.08      # speed the voice slightly (62.7 s -> ~59 s)
 XF = 0.35         # crossfade
 MUSIC_START = 9.0 # bansuri track offset (s): swell lands on the turn
 LEAD = 0.12       # start each fade just before its first word
@@ -70,6 +70,9 @@ starts = []
 for img, cue, fx, fy in SHOTS:
     starts.append(0.0 if cue is None else max(0.0, find(cue, (starts[-1] if starts else 0) * TEMPO) - LEAD))
 
+DINGS = ["Krishna describes", "Bhagavad Gita", "So start tonight", "Two one hour", "Three do one"]
+DING_VOL = 0.22
+
 # ---------- titles (top) ----------
 TITLES = [  # (from cue, until cue/None=end, small line, big line)
     (None, "Krishna describes", "", "HOW TO BE\\NHAPPY ALONE"),
@@ -97,6 +100,33 @@ def chunks():
     if cur: out.append(cur)
     return out
 
+CAP_SIZE, CAP_Y, BUB_PAD = 84, 1380, 26
+
+def pill(w, h):
+    """ASS drawing of a white rounded pill (a circle for short words), top-left at 0,0."""
+    r = h / 2; w = max(w, h); k = 0.5523 * r
+    return (f"m {r:.0f} 0 l {w-r:.0f} 0 b {w-r+k:.0f} 0 {w:.0f} {r-k:.0f} {w:.0f} {r:.0f} "
+            f"b {w:.0f} {r+k:.0f} {w-r+k:.0f} {h:.0f} {w-r:.0f} {h:.0f} l {r:.0f} {h:.0f} "
+            f"b {r-k:.0f} {h:.0f} 0 {r+k:.0f} 0 {r:.0f} b 0 {r-k:.0f} {r-k:.0f} 0 {r:.0f} 0")
+
+def ding_track(path):
+    """mp's ding: a soft bell on Krishna's entrance and on every title (verse, steps)."""
+    import numpy as np, wave
+    sr = 48000
+    n = int(END * sr) + sr
+    tr = np.zeros(n)
+    tt = np.arange(int(1.6 * sr)) / sr
+    bell = (np.sin(2*np.pi*1318.5*tt) + 0.45*np.sin(2*np.pi*2637*tt) + 0.2*np.sin(2*np.pi*3955*tt)) * np.exp(-tt*4.2)
+    bell *= np.minimum(1, tt / 0.004)
+    bell /= np.abs(bell).max()
+    cues = [find(c) - LEAD for c in DINGS]
+    for c in cues:
+        i = int(max(0, c) * sr); tr[i:i+len(bell)] += bell[:n-i]
+    tr = (tr / max(1, np.abs(tr).max()) * 0.5 * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(tr.tobytes())
+    return cues
+
 def ass():
     hdr = f"""[Script Info]
 ScriptType: v4.00+
@@ -106,7 +136,8 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter Display Black,88,&H00FFFFFF,&H00FFFFFF,&H00100A05,&H96000000,0,0,0,0,100,100,0,0,1,7,3,2,70,70,500,1
+Style: Bub,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H70000000,0,0,0,0,100,100,0,0,1,0,4,7,0,0,0,1
+Style: Cap,Inter Display Black,{CAP_SIZE},&H00FFFFFF,&H00FFFFFF,&H00100A05,&H96000000,0,0,0,0,100,100,0,0,1,7,3,2,70,70,500,1
 Style: Big,Inter Display Black,82,&H0063D8FF,&H00FFFFFF,&H00100A05,&H96000000,0,0,0,0,100,100,2,0,1,6,3,8,60,60,150,1
 Style: Small,Inter Display ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00100A05,&H96000000,0,0,0,0,100,100,6,0,1,4,2,8,60,60,100,1
 
@@ -115,22 +146,38 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     cs = chunks()
+    from PIL import ImageFont
+    FP = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
+    _a, _d = ImageFont.truetype(FP, 1000).getmetrics()
+    em = CAP_SIZE * 1000 / (_a + _d)          # libass scales the font so ascent+descent = font size
+    capf = ImageFont.truetype(FP, round(em))
+    sp = capf.getlength(" ") + BUB_PAD * 0.9   # room for the bubble between words
     for ci, c in enumerate(cs):
         c_end = words[cs[ci + 1][0]]["start"] if ci + 1 < len(cs) else END
         c_end = min(c_end, words[c[-1]]["end"] + 0.6)
+        toks = [words[wj]["text"].upper().replace('"', "") for wj in c]
+        wid = [capf.getlength(t) for t in toks]
+        total = sum(wid) + sp * (len(toks) - 1)
+        sc = min(1.0, 940 / (total + BUB_PAD * 2))   # keep the whole line on screen
+        wid = [wv * sc for wv in wid]; spc = sp * sc
+        total = sum(wid) + spc * (len(toks) - 1)
+        x = 540 - total / 2
+        cx = []
+        for wv in wid:
+            cx.append(x + wv / 2); x += wv + spc
         for k, wi in enumerate(c):
-            s = words[wi]["start"]
-            e = words[c[k + 1]]["start"] if k + 1 < len(c) else c_end
-            parts = []
-            for wj in c:
-                txt = words[wj]["text"].upper().replace('"', "")
-                if wj == wi:
-                    col = "&H0063D8FF&" if words[wj]["text"].lower() in KEY else "&H0063D8FF&"
-                    parts.append("{\\c" + col + "\\fscx108\\fscy108}" + txt + "{\\c&HFFFFFF&\\fscx100\\fscy100}")
+            s0 = words[wi]["start"]
+            e0 = words[c[k + 1]]["start"] if k + 1 < len(c) else c_end
+            # white circle bubble behind the spoken word (pops in)
+            bw, bh = wid[k] + BUB_PAD * 2 * sc, CAP_SIZE * 1.12 * sc
+            ev.append(f"Dialogue: 1,{ts(s0)},{ts(e0)},Bub,,0,0,0,,{{\\an5\\pos({cx[k]:.0f},{CAP_Y})"
+                      f"\\fscx70\\fscy70\\t(0,90,\\fscx106\\fscy106)\\t(90,160,\\fscx100\\fscy100)\\p1}}{pill(bw, bh)}{{\\p0}}")
+            for j, t in enumerate(toks):
+                fad = "\\fad(60,0)" if k == 0 else ""
+                if j == k:
+                    ev.append(f"Dialogue: 2,{ts(s0)},{ts(e0)},Cap,,0,0,0,,{{\\an5\\pos({cx[j]:.0f},{CAP_Y})\\fs{CAP_SIZE*sc:.0f}\\c&H100A05&\\bord0\\shad0}}{t}")
                 else:
-                    parts.append(txt)
-            fad = "{\\fad(60,0)}" if k == 0 else ""
-            ev.append(f"Dialogue: 1,{ts(s)},{ts(e)},Cap,,0,0,0,," + fad + " ".join(parts))
+                    ev.append(f"Dialogue: 2,{ts(s0)},{ts(e0)},Cap,,0,0,0,,{{\\an5\\pos({cx[j]:.0f},{CAP_Y})\\fs{CAP_SIZE*sc:.0f}{fad}}}{t}")
     for frm, til, small, big in TITLES:
         s = 0.0 if frm is None else find(frm) - LEAD
         e = END if til is None else find(til) - LEAD
@@ -189,12 +236,14 @@ def render():
     vol = "if(lt(t,17),0.45,if(lt(t,20),0.45-(t-17)/3*0.29,0.16))"
     fc.append(f"[{n+1}:a]atrim=0:{END:.2f},volume='{vol}':eval=frame,"
               f"afade=t=in:d=1.5,afade=t=out:st={END-2.5:.2f}:d=2.5[bed]")
-    fc.append("[vo][bed]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.95[aout]")
+    dpath = os.path.join(TMP, "ding.wav"); ding_track(dpath)
+    fc.append(f"[{n+2}:a]volume={DING_VOL}[dg]")
+    fc.append("[vo][bed][dg]amix=inputs=3:duration=first:normalize=0,aresample=48000,alimiter=limit=0.84:level=false,aresample=48000[aout]")
     final = os.path.join(OUT, "ep05-happy-alone.mp4")
-    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", voice, "-stream_loop", "-1", "-ss", str(MUSIC_START), "-i", music,
+    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", voice, "-stream_loop", "-1", "-ss", str(MUSIC_START), "-i", music, "-i", os.path.join(TMP, "ding.wav"),
          "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
          "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{END:.2f}", final])
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{END:.2f}", final])
     print("wrote", final, f"{END:.1f}s")
     open(os.path.join(OUT, "captions.srt"), "w").write(srt())
 

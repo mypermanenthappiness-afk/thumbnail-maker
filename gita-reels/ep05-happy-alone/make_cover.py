@@ -17,7 +17,7 @@ for y in range(1050, 1920):
     gd.line([(0, y), (1080, y)], fill=int(200 * min(1, (y - 1050) / 450)))
 img = Image.composite(Image.new("RGB", img.size, (8, 10, 30)), img, grad)
 d = ImageDraw.Draw(img)
-SAFF, WHITE, INK = (255, 200, 60), (255, 255, 255), (16, 10, 5)
+SAFF, WHITE, INK = (254, 146, 0), (255, 255, 255), (16, 10, 5)
 def line(text, y, size, col, fn="InterDisplay-Black.otf"):
     f = font(fn, size)
     w = d.textlength(text, font=f)
@@ -27,7 +27,7 @@ line("HAPPY ALONE", 1340, 132, SAFF)
 f = font("InterDisplay-ExtraBold.otf", 40)
 t = "WHAT KRISHNA SAYS  ·  GITA 2.55"
 w = d.textlength(t, font=f)
-d.rounded_rectangle([(1080 - w) / 2 - 28, 1530, (1080 + w) / 2 + 28, 1592], 31, fill=(255, 200, 60))
+d.rounded_rectangle([(1080 - w) / 2 - 28, 1530, (1080 + w) / 2 + 28, 1592], 31, fill=(254, 146, 0))
 d.text(((1080 - w) / 2, 1538), t, font=f, fill=INK)
 os.makedirs(os.path.join(HERE, "renders"), exist_ok=True)
 img.save(os.path.join(HERE, "renders/cover.jpg"), quality=92)
