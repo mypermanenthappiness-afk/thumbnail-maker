@@ -1,8 +1,7 @@
 # Gita Messages: 30 reels (Minesh · Meera · Krishna)
 
-Made 2026-12-04 from a study of **@hinduismlessons** on Instagram (193.6K followers, link in bio to
-hinduismlessons.com/bhagavadgita, "Get Daily Bhagavad Gita Wisdom on WhatsApp"). The scripts, titles and images here are original.
-Only the delivery pattern below is taken from that account.
+Made 2026-12-04 (revised the same day, at mp's request, to use the account's own best messages) from a study of **@hinduismlessons** on Instagram (193.6K followers, link in bio to
+hinduismlessons.com/bhagavadgita, "Get Daily Bhagavad Gita Wisdom on WhatsApp"). The 30 messages are theirs, ranked by views. Our scripts, wording and images are new.
 
 ## What their reels do (reverse-engineered)
 Based on their 23 latest reels and their top 5 by views relative to the account's median
@@ -22,48 +21,51 @@ soft Indian ambient music. They often post **two cuts of the same topic** (A/B) 
 
 **What we do differently:** the same tight pain → reframe → verse → steps arc, made in mp's locked EP02 painterly look,
 with **Minesh** (mp) as the viewer's stand-in, **Meera** where another person is involved, and **adult Krishna**
-(`characters/krishna-adult-sheet.jpg`) entering at the turn, on the bansuri swell. The CTA is a comment keyword plus a send-to-a-friend ask.
+(`characters/krishna-sheet.jpg`, made from mp's chosen image `krishna-master.jpg`) entering at the turn, on the bansuri swell. The CTA is a comment keyword plus a send-to-a-friend ask.
 It is not a link, so it works without a funnel. Swap in a link CTA later if mp builds one.
 
-## The 30 messages
-Each row has a title, a hook (the first line spoken), the verse (check every verse against your usual translation before posting),
-the 3 steps, and the cast at the turn. M = Minesh, Me = Meera, K = Krishna.
+## The 30 messages: @hinduismlessons' own best, ranked by views
+Taken from their last 84 reels (2026-10-26 to 2026-12-03). Where they posted two cuts of a topic, the better cut is listed.
+Each reel carries **their message** (the core idea and verse) in **our own words and pictures**; their captions are not copied word for word.
+Check every verse against your usual translation before posting.
 
-| # | Title | Hook (first line) | Verse | 3 steps | Cast |
-|---|---|---|---|---|---|
-| 1 | **When They Don't Reply** ✅ *(EP03, built)* | "You sent the message. She saw it… and she didn't reply." | 2.47 right to action, not its fruits | pause and ask "acting or waiting?" · phone in another room 1 hr · do one thing fully yours | M, Me, K |
-| 2 | Why an Old Betrayal Still Burns | "It happened three years ago. So why does it still hurt like yesterday?" | 2.14 pain and pleasure come and go: endure them | name it "a memory, not now" · feel it 90 s, don't feed it · write one line of what it taught you | M, Me, K |
-| 3 | The 3 AM Thought That Won't Leave | "It's 3 AM. Same thought. Fifth time." | 6.26 wherever the mind wanders, bring it back | don't argue, label it · back to the breath, 10 counts · repeat without anger | M, K |
-| 4 | Afraid of What People Will Think | "You almost posted it. Then you thought: what will they say?" | 12.18–19 the same in honor and dishonor | ask "will this matter in 5 years?" · do one small thing badly in public · praise and blame: same reply, "noted" | M, K |
-| 5 | Stop Comparing Your Life to Theirs | "Ten seconds on Instagram, and your whole life feels behind." | 3.35 better your own path done imperfectly | unfollow 5 accounts that shrink you · compare with last-year you · one step on your own path today | M, K |
-| 6 | Why Small Things Make You So Angry | "One rude word, and your whole day is gone." | 2.62–63 attachment → desire → anger → delusion | find the expectation under it · 10 breaths before you reply · say it tomorrow if it still matters | M, Me, K |
-| 7 | You Know What to Do. You Just Don't Do It. | "The plan is ready. The alarm rang. You stayed in bed." | 3.8 action is better than inaction | the 2-minute start · same time, same place · don't wait to feel like it | M, K |
-| 8 | Can't Move On From Her | "You deleted the photos. You still know them by heart." | 5.22 pleasures born of contact are sources of sorrow | stop checking her profile · give the hour back to your body · let the feeling pass, not the lesson | M, Me, K |
-| 9 | When You Feel Completely Alone | "Phone full of contacts. Nobody to call." | 6.5 lift yourself by yourself; the mind is friend or enemy | talk to yourself like a friend would · one honest message to one person · a daily walk without your phone | M, K |
-| 10 | Fear Before the Big Day | "Interview tomorrow. Your heart is already failing it." | 2.48 evenness of mind is yoga | prepare fully, then let go · picture both outcomes and survive both · breathe 4 in, 6 out | M, K |
-| 11 | "I'm Not Good Enough" | "You did well. Your mind still said: not enough." | 6.6 a conquered mind is your best friend | catch the voice and name it · list 3 proofs against it · one act of self-respect daily | M, K |
-| 12 | The Scroll That Steals Your Day | "You opened your phone for one thing. Forty minutes later…" | 2.67 the senses carry the mind like wind carries a boat | grey-scale your screen · no phone in the first hour · replace one scroll with one page | M, K |
-| 13 | The Urge You Always Regret | "You promised yourself. And then, again." | 3.37 it is desire, born of passion, the great enemy | spot the trigger time · leave the room for 10 minutes · give the energy a job (sweat, create) | M, K |
-| 14 | When Jealousy Takes Over | "She laughed at his joke. Something in you went cold." | 12.13 free from ill-will, friendly to all | jealousy = fear of loss: name the fear · talk instead of watching · build your own worth daily | M, Me, K |
-| 15 | When You Lose Someone You Love | "Their number is still in your phone. You can't delete it." | 2.27 death is certain for the born: don't grieve the unavoidable | let yourself cry · keep one ritual of remembrance · live one value they taught you | M, Me, K |
-| 16 | Living Your Parents' Dream, Not Yours | "Everyone's proud of you. So why do you feel empty?" | 18.47 better your own duty, even imperfect | write what you'd do if no one watched · talk to them with gratitude first · one hour a week on your thing | M, K |
-| 17 | Stuck on a Big Decision | "Stay or go. You've been asking for months." | 2.7 Arjuna: "I'm confused, guide me" + 18.63 reflect fully, then choose | write both futures · ask "which would I regret not trying?" · decide, then act fully | M, K |
-| 18 | Burnt Out From Chasing Results | "You got the promotion. You felt nothing." | 4.20 work without clinging to the fruit, ever content | enjoy the doing, not the score · one rest day you protect · measure effort, not outcome | M, K |
-| 19 | Why You Can't Say No | "You said yes again. You didn't want to." | 16.1 fearlessness, the first divine quality | pause before every yes · "let me check and get back" · one kind no this week | M, Me, K |
-| 20 | When Criticism Cuts Deep | "One comment. You replayed it all night." | 2.56 steady in sorrow, free from fear and anger | split the lesson from the tone · keep the lesson, drop the tone · thank them and move on | M, K |
-| 21 | Waking Up With No Purpose | "Alarm. Work. Scroll. Sleep. Repeat." | 3.19 do your work without attachment, and reach the highest | do today's duty as an offering · serve one person a day · notice what makes time disappear | M, K |
-| 22 | Anxious About the Future | "Nothing bad has happened. Your mind already lived it ten times." | 9.22 I carry what they lack and keep what they have | only today's step · write the worry, then the plan · surrender the rest at night | M, K |
-| 23 | Guilt That Won't Let You Go | "You said sorry. You still haven't forgiven yourself." | 4.36 even the worst can cross on the boat of knowledge | make amends once · learn the lesson in one line · then stop the punishment | M, Me, K |
-| 24 | When a Friend Betrays You | "You told him everything. He told everyone." | 12.13–14 hate no being; be friendly and compassionate | distance without revenge · don't retell it for sympathy · keep your heart, change your trust | M, K |
-| 25 | Feeling Stuck in Life | "Same city. Same job. Same you. Five years." | 6.5 raise yourself; don't lower yourself | one new skill for 30 days · new place, new habit · stop waiting for rescue | M, K |
-| 26 | Should You Stay When It Hurts? | "You keep forgiving. They keep repeating." | 2.3 don't yield to weakness; stand up | see the pattern, not the promise · set one clear boundary · if it's crossed, act | M, Me, K |
-| 27 | No Energy, No Discipline | "You sleep 10 hours and wake up tired." | 6.16–17 yoga is for one moderate in food, sleep and work | fixed sleep time · lighter dinner · 20 minutes of sun and movement | M, K |
-| 28 | Why Success Still Feels Empty | "You got everything you wanted. Why isn't it enough?" | 5.21 the happiness within is unending | gratitude before goals · give something away weekly · sit 10 minutes in silence | M, K |
-| 29 | The Fear of Losing Your Parents | "Their hair is greyer. Your fear is louder." | 2.20 the soul is never born and never dies | call them today · say the unsaid thing · fear into presence | M, K |
-| 30 | Why Do Good People Suffer? | "You were kind to everyone. Life wasn't kind to you." | 6.40 one who does good never comes to grief, here or hereafter | the hard phase is not the whole story · stay good without keeping score · look for the lesson, not the blame | M, K |
+| # | Their reel (views) | The message | Verse | Cast idea |
+|---|---|---|---|---|
+| 1 | How to Deal With Toxic People (234.9K) | Toxic people live on your reaction (anger, long explanations, debate); remove the fuel and steady your own mind. Peace is when their behaviour no longer controls you | 12.15 | M + a toxic colleague, K |
+| 2 | How to Be Happy Alone (220.8K) | If your happiness rises and falls with others' attention, it isn't yours; find it within | 2.55 / 5.21 | M alone, Me leaving, K |
+| 3 | How to Manifest What You Truly Want (216.4K) | Life doesn't change if your daily actions stay the same; wishing isn't doing | 3.8 / 2.47 | M, K |
+| 4 | The True Purpose of Life (175.3K) | Empty after achieving dreams because we chase results, money and approval; purpose is in dharma and the doing | 3.19 / 2.47 | M, K |
+| 5 | Why Have You Lost Your Spark? (147.5K) | You aren't lazy or incapable; tamas (heaviness) has covered your mind, so lift it with action and right habits | 14.8 / 6.5 | M, K |
+| 6 | How to Overcome Anxiety & Overthinking (138.8K) | You replay conversations and imagine the worst; the mind is the problem, and it can become your friend | 6.5–6 | M, K |
+| 7 | How to Respond to Disrespect (114.1K) | Not every insult deserves a response; reacting hands them your peace | 2.56 / 12.18–19 | M + Me, K |
+| 8 | How to Stay Calm Under Pressure (113.4K) | You lose peace when things don't go to plan; samatvam, evenness in success and failure | 2.48 | M, K |
+| 9 | Does Destiny Decide, or Do Your Choices? (94K) | You can't control every situation, but you always choose your response; effort is one of the five causes | 18.14 | M, K |
+| 10 | How to Build Unbreakable Discipline (93.5K) | Why you break promises to yourself: the mind chooses comfort; lift yourself by yourself | 6.5 / 6.26 | M, K |
+| 11 | Why Do Good People Suffer? (92.2K) | Pure intentions don't exempt you from pain; one who does good never comes to grief in the end | 6.40 / 2.14 | M + Me, K |
+| 12 | How to Deal With Anxiety (81.5K) | Anxious when nothing is wrong: the mind can't sit with uncertainty; surrender the result | 18.66 / 9.22 | M, K |
+| 13 | How to Overcome Laziness (72.8K) | It isn't laziness, your mind has got comfortable; action beats inaction | 3.8 | M, K |
+| 14 | How to Stop Negative Thoughts (72.3K) | Fighting a thought makes it louder; watch it like a cloud and come back | 6.26 | M, K |
+| 15 | Why Manifestation Fails (68.8K) | You visualise but repeat the same habits; nature (guna) drives action until you change it | 3.33 / 3.8 | M, K |
+| 16 | How to Improve Your Focus (63.6K) | The mind will wander; what you do when it wanders makes all the difference | 6.26 / 6.35 | M, K |
+| 17 | How to Clear Brain Fog (62.3K) | Exhausted and distracted though you've done little; tamas from food, sleep and screens | 6.16–17 / 17.8–10 | M, K |
+| 18 | The Secret to Achieving Success (59.9K) | Working hard and getting nowhere: skill in action, wholehearted focus, not clinging to results | 2.50 | M, K |
+| 19 | If God Is Real, Why Does He Allow Suffering? (59.7K) | Suffering comes from karma and choice; God gives freedom and walks with you | 5.15 / 6.40 | M, K |
+| 20 | How to Stay Fit and Active (48.5K) | No extremes, just balance in eating, sleep, work and rest | 6.16–17 | M, K |
+| 21 | How to Improve Communication (48.3K) | Speak words that are truthful, pleasant, beneficial and non-agitating | 17.15 | M + Me, K |
+| 22 | How to Stay Strong in Difficult Times (44.8K) | You can't control everything, only how you stand; endure what comes and goes | 2.14 | M, K |
+| 23 | How to Make the Right Decisions (44.6K) | You already know, but fear delays you; reflect fully, then act | 18.63 / 2.7 | M, K |
+| 24 | How to Live in the Present Moment (43.8K) | Controlling every thought steals the present; return gently, again and again | 6.26 | M + Me, K |
+| 25 | The Biggest Mistake in Life (42K) | Letting a temporary emotion destroy what took years to build | 2.62–63 | M + Me, K |
+| 26 | How to Discipline Your Mind (41.6K) | Overthinking comes from giving every thought importance; not every thought deserves you | 6.35 | M, K |
+| 27 | How to Become Mentally Strong (37.4K) | You aren't weak; you've given your mind too much control | 6.6 | M, K |
+| 28 | Why You Still Fail Despite Working Hard (36.6K) | Working harder isn't working right; action with clarity and detachment | 2.50 / 3.9 | M, K |
+| 29 | How to Let Go of Painful Memories (34K + 22K) | The event lasted seconds; the mind replays it for years | 2.14 | M + Me, K |
+| 30 | How to Stop Fear of Being Judged (25.4K) | You aren't afraid of failing, you're afraid of people watching you fail | 12.18–19 | M, K |
 
-**Posting order (suggested):** go strongest pain first: 1, 6, 3, 8, 12, 5, 7, 2, 10, 14, then the rest.
-Like the reference account, any topic can be cut twice (two hooks) to see which one the algorithm picks.
+Also strong but not in the 30, as backups: the psychology of prayer (33.8K), the easiest way to enlightenment (32.3K),
+how to live happily (25.3K), the real purpose of meditation (25.8K), how to be patient (34.4K), and why you do what you know is wrong (21.7K).
+
+**EP03 "When They Don't Reply"** (built first, my own topic) stays as a bonus reel; it fits message 12's theme.
 
 ## Production recipe (same as EP03)
 1. Script, about 160 words: hook, pain, "Here's what nobody tells you", Krishna plus verse at **0:19–0:22 reel time**, 3 steps, quiet closing line, CTA.
