@@ -17,11 +17,18 @@ XF = 0.35         # crossfade
 MUSIC_START = 9.0 # bansuri track offset (s): swell lands on the turn
 LEAD = 0.12       # start each fade just before its first word
 FPS = 30
-TAIL = 1.8        # hold after the last word
+TAIL = 2.6        # hold after the last word
 W, H = 1080, 1920
 
 words = json.load(open(os.path.join(A, "audio/words.json")))["words"]
 words = [w for w in words if w["type"] == "word"]
+# mp 2026-12-04: no comment / share ask at the end; stop on the closing line
+CUT_AT = "If"
+VO_CUT = None
+for _i in range(len(words) - 1, -1, -1):
+    if words[_i]["text"].strip() == CUT_AT:
+        VO_CUT = (words[_i]["start"] - 0.08) / TEMPO   # voice is muted from here
+        words = words[:_i]; break
 for w in words:
     w["start"] /= TEMPO
     w["end"] /= TEMPO
@@ -70,7 +77,6 @@ TITLES = [  # (from cue, until cue/None=end, small line, big line)
     ("So start tonight", "Two one hour", "STEP 1", "GO OUT ALONE"),
     ("Two one hour", "Three do one", "STEP 2", "ONE HOUR, NO SCROLL"),
     ("Three do one", "Alone isn't empty", "STEP 3", "DO WHAT YOU LOVE"),
-    ("If you needed", None, "", "COMMENT\\N\"KRISHNA\""),
 ]
 
 def ts(t):
@@ -176,7 +182,8 @@ def render():
     voice = os.path.join(A, "audio/vo.mp3")
     music = os.path.join(HERE, "..", "music/gita-bansuri-89s.mp3")
     n = len(clips)
-    fc.append(f"[{n}:a]atempo={TEMPO},apad,atrim=0:{END:.2f},loudnorm=I=-16:TP=-1.5:LRA=11,apad[vo]")
+    vcut = f"atrim=0:{VO_CUT:.2f},afade=t=out:st={VO_CUT-0.15:.2f}:d=0.15," if VO_CUT else ""
+    fc.append(f"[{n}:a]atempo={TEMPO},{vcut}apad,atrim=0:{END:.2f},loudnorm=I=-16:TP=-1.5:LRA=11,apad[vo]")
     # phone-audible: the track's sparse opening sits ~22 LU under the voice above 200 Hz at 0.16,
     # so lift it (0.45) until the flute swell, then glide to the EP02 level (0.16) by 20 s.
     vol = "if(lt(t,17),0.45,if(lt(t,20),0.45-(t-17)/3*0.29,0.16))"

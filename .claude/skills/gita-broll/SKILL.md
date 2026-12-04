@@ -108,6 +108,10 @@ for every Gita-message reel:
 - **Krishna** = `gita-reels/characters/krishna-master.jpg` (mp's own image; `krishna-sheet.jpg` for extra angles)
 - **Music** = `gita-reels/music/gita-bansuri-89s.mp3` as mixed in `ep04-toxic-people/build.py` (track from 0:09, opening 0.45 → 0.16 by 0:20)
 - **Prompt lines that worked:** see the scene prompts summarised in `ep04-toxic-people/KIT.md`; refs passed in this order: Minesh sheet, Meera sheet, Krishna master.
+- **Look (mp, 2026-12-04, reel #2):** brighter, warmer, glowing and cinematic, like a golden-hour painting. Run
+  `gita-reels/grade.sh <episode>` on every episode's stills before `build.py` (originals kept in `assets/scenes-original/`),
+  and ask Flow for "luminous golden-hour light, soft bloom and glow, rich warm saturated colours, bright and cinematic".
+- **No CTA:** end on the closing line. No "comment Krishna", no "send this to someone" (set `CUT_AT` in build.py, or leave it out of the script).
 - **Flow (Google):** if the `flow` MCP server (flow-mcp) is connected, it can make these stills in Google Flow with the same
   sheets as ingredients instead of vidIQ; check `Check my Flow session` first.
 

@@ -1,5 +1,5 @@
 # EP 05: "How to Be Happy Alone" (Bhagavad Gita 2.55 + 5.21)
-**Gita Messages #2 of 30 · 67.0 s · 9:16 · English** · status: **preview, waiting for mp's OK**
+**Gita Messages #2 of 30 · 62.2 s · 9:16 · English** · status: **preview, waiting for mp's OK**
 
 Message #2 of `../SERIES-30-MESSAGES.md`: @hinduismlessons' "How to Be Happy Alone" (220.8K). Their message
 (if your happiness rises and falls with other people's attention, it isn't yours; find it within), in our own script and scenes.
@@ -97,3 +97,7 @@ Comment "KRISHNA" if you needed this tonight, and send it to someone spending to
 
 #bhagavadgita #krishna #happyalone
 ```
+
+## Changes after mp's review (2026-12-04)
+- Stills graded brighter / warmer / glowing with `../grade.sh` (Flow originals in `assets/scenes-original/`).
+- CTA removed: the reel ends on "Alone isn't empty. It's the first time you really meet yourself." (voice muted from "If you needed…"; no COMMENT title). Drop the comment / send lines from the post copy too.
