@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""EP04 build (Toxic People, Gita 12.15): slow Ken Burns stills (mp style) + voice + word-synced captions -> MP4.
+"""EP05 build (Happy Alone, Gita 2.55 + 5.21): slow Ken Burns stills (mp style) + voice + word-synced captions -> MP4.
 
-Usage: python3 build.py            (full render to renders/ep02.mp4)
+Usage: python3 build.py            (full render to renders/ep05-happy-alone.mp4)
        python3 build.py --preview  (contact sheet only, after a render)
 """
 import json, os, subprocess, sys
@@ -43,21 +43,20 @@ def find(seq, after=0.0):
 
 # (image, cue phrase, focal x, focal y)   direction alternates in / out
 SHOTS = [
-    ("s01", None,                    0.62, 0.20),   # hook: colleague insults Minesh in the meeting
-    ("s02", "and you've replayed",   0.50, 0.40),   # awake in bed, the scene replays above him
-    ("s03", "You wrote the",         0.50, 0.28),   # typing the angry reply
-    ("s04", "Here's what nobody",    0.50, 0.30),   # red flames feeding the shadow
-    ("s05", "Your anger",            0.40, 0.25),   # over-explaining, colleague smirks
-    ("s06", "That's their fuel",     0.45, 0.45),   # throwing logs on the fire
-    ("s07", "Krishna describes",     0.45, 0.22),   # TURN: Krishna appears, golden light
-    ("s08", "Bhagavad Gita",         0.40, 0.20),   # Krishna teaching at Kurukshetra (12.15)
-    ("s09", "Notice the second",     0.50, 0.35),   # Minesh steady on a rock in the storm
-    ("s07", "Krishna never asked",   0.75, 0.40),   #   back to Krishna + Minesh, zoom on Minesh
-    ("s10", "So next time",          0.50, 0.40),   # step 1: Meera covers his phone
-    ("s11", "Two, say",              0.65, 0.35),   # step 2: calm, brief reply in the meeting
-    ("s12", "Three, walk",           0.50, 0.35),   # step 3: walking out into golden light
-    ("s13", "Peace doesn't come",    0.50, 0.40),   # rooftop sunrise with Krishna
-    ("s14", "If someone came",       0.50, 0.30),   # walking home with Meera, at peace
+    ("s01", None,                    0.50, 0.30),   # hook: Minesh alone on the sofa, phone glow
+    ("s02", "and you're watching",   0.50, 0.40),   # phone close-up: party story, Meera in it
+    ("s03", "You put the",           0.50, 0.30),   # ghost copies, phone down / up, clock 11:47
+    ("s04", "Here's what nobody",    0.50, 0.45),   # tiny Minesh in a huge dark room
+    ("s05", "You're lonely because", 0.50, 0.30),   # heart held by hands from phone screens
+    ("s06", "They notice you",       0.50, 0.40),   # see-saw of notification hearts
+    ("s07", "Krishna describes",     0.45, 0.25),   # TURN: Krishna in the golden doorway
+    ("s08", "Bhagavad Gita",         0.40, 0.20),   # Krishna teaching at Kurukshetra (2.55)
+    ("s09", "Not by likes",          0.50, 0.35),   # Minesh calm, lamp glowing in his chest
+    ("s10", "And in chapter",        0.50, 0.35),   # Krishna + Minesh, inner sun rising (5.21)
+    ("s11", "So start tonight",      0.50, 0.35),   # step 1: alone at the chai stall
+    ("s12", "Two, one",              0.50, 0.40),   # step 2: phone face-down, journaling
+    ("s13", "Three, do",             0.50, 0.35),   # step 3: guitar on the rooftop
+    ("s14", "Alone isn't empty",     0.50, 0.35),   # hilltop sunrise, Krishna's light; close + CTA
 ]
 
 starts = []
@@ -67,11 +66,11 @@ for img, cue, fx, fy in SHOTS:
 # ---------- titles (top) ----------
 TITLES = [  # (from cue, until cue/None=end, small line, big line)
     (None, "Krishna describes", "", "HOW TO BE\\NHAPPY ALONE"),
-    ("Bhagavad Gita", "Krishna never asked", "BHAGAVAD GITA 12.15", "NOT DISTURBED"),
-    ("don't reply", "Two, say", "STEP 1", "DON'T REPLY BURNING"),
-    ("Two, say", "Three, walk", "STEP 2", "SAY LESS"),
-    ("Three, walk", "Peace doesn't come", "STEP 3", "WALK AWAY"),
-    ("If someone came", None, "", "COMMENT\\N\"KRISHNA\""),
+    ("Bhagavad Gita", "Not by likes", "BHAGAVAD GITA 2.55", "SATISFIED\\NIN THE SELF"),
+    ("So start tonight", "Two, one", "STEP 1", "GO OUT ALONE"),
+    ("Two, one", "Three, do", "STEP 2", "ONE HOUR\\NNO SCROLL"),
+    ("Three, do", "Alone isn't empty", "STEP 3", "DO WHAT YOU LOVE"),
+    ("If you needed", None, "", "COMMENT\\N\"KRISHNA\""),
 ]
 
 def ts(t):
@@ -79,9 +78,7 @@ def ts(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-KEY = {"fire", "enemy.", "fuel,", "whole.", "louder.", "treadmill.", "empty?\"", "door.", "inward.",
-       "watch", "grip.", "job.", "create.", "own", "understand", "giver.", "else's.", "ocean.",
-       "still.", "peace", "desire.", "way.", "stage", "honest."}
+KEY = {"alone.", "hands.", "self.", "within...", "out.", "watching.", "yourself."}
 
 def chunks():
     out, cur = [], []
@@ -131,7 +128,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for frm, til, small, big in TITLES:
         s = 0.0 if frm is None else find(frm) - LEAD
         e = END if til is None else find(til) - LEAD
-        if frm in ("Bhagavad Gita", "If someone came"):   # keep Krishna's face clear: verse title sits over his shawl, not his face
+        if frm in ("Bhagavad Gita", "If you needed"):   # keep Krishna's face clear: verse title sits over his shawl, not his face
             ev.append(f"Dialogue: 0,{ts(s)},{ts(e)},Small,,0,0,0,,{{\\fad(250,200)\\an8\\pos(540,1560)}}{small}")
             ev.append(f"Dialogue: 0,{ts(s)},{ts(e)},Big,,0,0,0,,{{\\fad(250,200)\\an8\\pos(540,1610)}}{big}")
         elif small:
