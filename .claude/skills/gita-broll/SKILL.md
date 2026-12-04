@@ -100,7 +100,17 @@ For problem → solution reels whose turn can't land at 0:28–0:36, use the ree
 (a tense bed, then the bansuri starting at track 0:28 on the solution line). On a finished reel, apply the
 music with `reel-music-kit/bgmusic.py`, using the `ep02-lock` values from `reel-music-kit/moods.json`.
 
-## 4. The "Gita Messages" series cast (from 2026-12-04)
+## 4. The "Gita Messages" series cast (LOCKED: approved by mp on 2026-12-04)
+mp approved EP04 "How to Deal With Toxic People": "i like the image of me… music is good too". Keep these exactly
+for every Gita-message reel:
+- **Minesh** = `gita-reels/characters/minesh-sheet.jpg` (the man; young, athletic, smooth skin, no wrinkles, all-black hair)
+- **Meera** = `gita-reels/characters/meera-sheet.jpg` (the woman; kind friend, never the villain)
+- **Krishna** = `gita-reels/characters/krishna-master.jpg` (mp's own image; `krishna-sheet.jpg` for extra angles)
+- **Music** = `gita-reels/music/gita-bansuri-89s.mp3` as mixed in `ep04-toxic-people/build.py` (track from 0:09, opening 0.45 → 0.16 by 0:20)
+- **Prompt lines that worked:** see the scene prompts summarised in `ep04-toxic-people/KIT.md`; refs passed in this order: Minesh sheet, Meera sheet, Krishna master.
+- **Flow (Google):** if the `flow` MCP server (flow-mcp) is connected, it can make these stills in Google Flow with the same
+  sheets as ingredients instead of vidIQ; check `Check my Flow session` first.
+
 For the 30-reel series in `gita-reels/SERIES-30-MESSAGES.md`, mp asked for **himself (Minesh)** as the man,
 **Meera** as the woman and an **adult Krishna**, in this same painterly style. Attach these sheets instead of Aarav's:
 `gita-reels/characters/minesh-sheet.jpg` (mp's approved v3: youthful, athletic, smooth skin with **no wrinkles**,
