@@ -103,7 +103,11 @@ music with `reel-music-kit/bgmusic.py`, using the `ep02-lock` values from `reel-
 ## 4. The "Gita Messages" series cast (from 2026-12-04)
 For the 30-reel series in `gita-reels/SERIES-30-MESSAGES.md`, mp asked for **himself (Minesh)** as the man,
 **Meera** as the woman and an **adult Krishna**, in this same painterly style. Attach these sheets instead of Aarav's:
-`gita-reels/characters/minesh-sheet.jpg` (all-black hair, never grey; spell out non-smiling expressions),
-`meera-sheet.jpg`, `krishna-adult-sheet.jpg`. Template episode: `gita-reels/ep03-no-reply/` (build.py with
+`gita-reels/characters/minesh-sheet.jpg` (mp's approved v3: youthful, athletic, smooth skin with **no wrinkles**,
+all-black hair, never grey; say "smooth youthful skin, no wrinkles" in every prompt and spell out non-smiling expressions),
+`meera-sheet.jpg`, and for Krishna **mp's own image `krishna-master.jpg`** (pass it as the reference and say "Krishna
+exactly as in the reference image"; `krishna-sheet.jpg` gives extra angles). Older sheets (`minesh-sheet-v1-old`,
+`krishna-adult-sheet`) are retired. Messages: use @hinduismlessons' own top messages in the series list, in our own words.
+Template episode: `gita-reels/ep04-toxic-people/` (build.py with
 `MUSIC_START = 9` so the bansuri swell lands on a turn at ~0:19, and a lifted opening for phone speakers; `make_cover.py`).
 Krishna's casting rules above still apply.
